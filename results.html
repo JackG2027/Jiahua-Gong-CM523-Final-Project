@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Your picks | GameMatch</title>
+
+    <meta name="description"
+        content="Explore Steam game recommendations based on your time, company, mood, and effort." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Big+Shoulders+Display:wght@700&amp;display=swap"
+        rel="stylesheet" />
+
+    <!-- Shared styles -->
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <link rel="stylesheet" href="styles/styles.css" />
+
+    <script src="scripts/scripts.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="index.html">GameMatch.</a>
+
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+                    <li>
+                        <a href="quiz.html">Find a game</a>
+                    </li>
+                    <li>
+                        <a href="how-it-works.html">How it works</a>
+                    </li>
+                    <li>
+                        <a href="about.html">About</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container results-page" tabindex="-1">
+        <h1>Your picks</h1>
+        <p id="results-status" role="status"></p>
+
+        <ul class="game-grid" id="game-results"></ul>
+
+        <template id="game-card-template">
+            <li>
+                <article class="game-card">
+                    <h2 class="game-title"></h2>
+
+                    <p class="game-description"></p>
+
+                    <p class="game-tags game-reviews"></p>
+
+                    <p class="game-tags">
+                        Review data checked
+                        <time class="game-review-date"></time>.
+                    </p>
+
+                    <a class="primary-link game-steam-link">
+                        View on Steam
+                    </a>
+                </article>
+            </li>
+        </template>
+
+        <div class="results-actions">
+            <a class="secondary-link" href="quiz.html">
+                ← Back to quiz
+            </a>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <p>Created by Jack Gong for CM523.</p>
+
+            <p>
+                <a href="about.html#project-documents">Project documents</a>
+            </p>
+
+            <p>
+                GameMatch is an independent student project and is not
+                affiliated with Valve or Steam.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

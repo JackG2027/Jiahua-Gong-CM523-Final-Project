@@ -1,0 +1,16 @@
+[
+  {
+    "id": 620,
+    "name": "Portal 2",
+    "description": "Solve first-person puzzles using portals, with a single-player story and a separate two-player cooperative campaign.",
+    "steamUrl": "https://store.steampowered.com/app/620/Portal_2/",
+    "mood": ["immersive"],
+    "time": ["hour", "long"],
+    "company": ["solo", "duo"],
+    "effort": ["medium"],
+    "reviewCount": 470295,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-11-28",
+    "reviewScope": "All languages, all purchase types"
+  }
+]

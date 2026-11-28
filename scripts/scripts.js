@@ -106,3 +106,67 @@ if (quizForm) {
 
   showQuestion(0, false);
 }
+
+// ===== LOAD GAME CARDS =====
+
+const resultsList = document.querySelector("#game-results");
+
+if (resultsList) {
+  const resultsStatus = document.querySelector("#results-status");
+  const cardTemplate = document.querySelector("#game-card-template");
+
+  async function loadGames() {
+    resultsStatus.textContent = "Loading game information…";
+
+    try {
+      const response = await fetch("data/games.json");
+
+      if (!response.ok) {
+        throw new Error(`Game data request failed: ${response.status}`);
+      }
+
+      const games = await response.json();
+
+      if (!Array.isArray(games)) {
+        throw new Error("Game data must be an array.");
+      }
+
+      resultsList.replaceChildren();
+
+      games.forEach((game) => {
+        const card = cardTemplate.content.cloneNode(true);
+
+        card.querySelector(".game-title").textContent = game.name;
+
+        card.querySelector(".game-description").textContent =
+          game.description;
+
+        card.querySelector(".game-reviews").textContent =
+          `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
+
+        const reviewDate = card.querySelector(".game-review-date");
+        reviewDate.dateTime = game.reviewsCheckedAt;
+        reviewDate.textContent = game.reviewsCheckedAt;
+
+        const steamLink = card.querySelector(".game-steam-link");
+        steamLink.href = game.steamUrl;
+        steamLink.textContent = `View ${game.name} on Steam`;
+
+        resultsList.append(card);
+      });
+
+      if (games.length === 0) {
+        resultsStatus.textContent = "No games are available right now.";
+      } else {
+        resultsStatus.textContent = "";
+      }
+    } catch (error) {
+      resultsStatus.textContent =
+        "Game information could not be loaded. Please try refreshing the page.";
+
+      console.error("Unable to load games:", error);
+    }
+  }
+
+  loadGames();
+}
