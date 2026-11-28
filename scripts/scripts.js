@@ -126,6 +126,18 @@ if (resultsList) {
   const cardTemplate = document.querySelector("#game-card-template");
 
   async function loadGames() {
+    if (
+      !quizAnswers.time ||
+      !quizAnswers.company ||
+      !quizAnswers.mood ||
+      !quizAnswers.effort
+    ) {
+      resultsStatus.textContent =
+        "Complete the quiz to get recommendations. Use Back to quiz to begin.";
+      return;
+    }
+
+    document.documentElement.dataset.mood = quizAnswers.mood;
     resultsStatus.textContent = "Loading game information…";
 
     try {
@@ -141,9 +153,23 @@ if (resultsList) {
         throw new Error("Game data must be an array.");
       }
 
+      const matchingGames = games.filter((game) => {
+        const moodMatches = game.mood.includes(quizAnswers.mood);
+
+        const companyMatches =
+          quizAnswers.company === "any" ||
+          game.company.includes(quizAnswers.company);
+
+        const enoughReviews = game.reviewCount >= 5000;
+
+        return moodMatches && companyMatches && enoughReviews;
+      });
+
+      const displayedGames = matchingGames.slice(0, 3);
+
       resultsList.replaceChildren();
 
-      games.forEach((game) => {
+      displayedGames.forEach((game) => {
         const card = cardTemplate.content.cloneNode(true);
 
         card.querySelector(".game-title").textContent = game.name;
@@ -165,8 +191,9 @@ if (resultsList) {
         resultsList.append(card);
       });
 
-      if (games.length === 0) {
-        resultsStatus.textContent = "No games are available right now.";
+      if (displayedGames.length === 0) {
+        resultsStatus.textContent =
+          "No games in our current collection match your mood and company preferences with at least 5,000 reviews. Try changing your answers.";
       } else {
         resultsStatus.textContent = "";
       }
