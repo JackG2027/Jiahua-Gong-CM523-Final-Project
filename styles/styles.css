@@ -6,6 +6,11 @@
   box-sizing: border-box;
 }
 
+/* Keep hidden elements hidden even when other rules set display. */
+[hidden] {
+  display: none !important;
+}
+
 :root {
   color-scheme: dark;
 
@@ -225,9 +230,9 @@ input {
   color: var(--text);
 }
 
-/* ===== SECONDARY LINKS ===== */
+/* ===== SECONDARY LINKS AND BUTTONS ===== */
 
-.secondary-link {
+.secondary-link, .secondary-button{
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -241,9 +246,15 @@ input {
   line-height: 1.4;
   text-align: center;
   text-decoration: none;
+  background-color: transparent;
+  cursor: pointer;
 }
 
-.secondary-link:hover {
+#quiz-home {
+  border-color: var(--accent);
+}
+
+.secondary-link:hover, .secondary-button {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -376,6 +387,12 @@ input {
   min-height: 3rem;
   border-bottom: 2px solid var(--surface);
   text-decoration: none;
+}
+
+.quiz-progress a[aria-current="step"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+  font-weight: 700;
 }
 
 .quiz-progress a:hover {
