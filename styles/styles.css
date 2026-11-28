@@ -225,6 +225,29 @@ input {
   color: var(--text);
 }
 
+/* ===== SECONDARY LINKS ===== */
+
+.secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--muted);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.secondary-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 
 /* ===== HOMEPAGE INTRO ===== */
 
@@ -324,6 +347,16 @@ input {
   padding-block: 3rem;
 }
 
+.quiz-page h1 {
+  margin: 0 0 1rem;
+  font-size: 3rem;
+}
+
+.quiz-page > p {
+  margin: 0 0 2rem;
+  max-width: 50ch;
+}
+
 
 /* ===== QUIZ: PROGRESS ROUTE ===== */
 
@@ -345,6 +378,10 @@ input {
   text-decoration: none;
 }
 
+.quiz-progress a:hover {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
 
 /* ===== QUIZ: QUESTION GROUPS ===== */
 
@@ -353,6 +390,7 @@ input {
   margin: 0 0 2.5rem;
   padding: 0;
   border: 0;
+  scroll-margin-top: 2rem;
 }
 
 .quiz-question legend {
@@ -383,6 +421,10 @@ input {
   border-radius: 8px;
   background-color: var(--surface);
   cursor: pointer;
+}
+
+.quiz-option:hover {
+  border-color: var(--accent);
 }
 
 .quiz-option input {
@@ -451,6 +493,23 @@ input {
 
   .quiz-options {
     grid-template-columns: 1fr;
+  }
+    .quiz-page {
+    padding-block: 2rem;
+  }
+
+  .quiz-page h1 {
+    font-size: 2.5rem;
+  }
+   .quiz-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .quiz-actions > * {
+    min-width: 0;
+    padding-inline: 0.75rem;
   }
 }
 
