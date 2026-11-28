@@ -112,6 +112,16 @@ if (quizForm) {
 const resultsList = document.querySelector("#game-results");
 
 if (resultsList) {
+  const quizParams = new URLSearchParams(window.location.search);
+
+  const quizAnswers = {
+    time: quizParams.get("time"),
+    company: quizParams.get("company"),
+    mood: quizParams.get("mood"),
+    effort: quizParams.get("effort")
+  };
+
+  console.log("Quiz answers:", quizAnswers);
   const resultsStatus = document.querySelector("#results-status");
   const cardTemplate = document.querySelector("#game-card-template");
 
