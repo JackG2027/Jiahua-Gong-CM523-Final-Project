@@ -233,6 +233,19 @@ if (resultsList) {
       displayedGames.forEach((game) => {
         const card = cardTemplate.content.cloneNode(true);
 
+
+        const image = card.querySelector(".game-image");
+
+        image.addEventListener("error", () => {
+          image.hidden = true;
+        });
+
+        if (game.headerImage) {
+          image.src = game.headerImage;
+        } else {
+          image.hidden = true;
+        }
+
         card.querySelector(".game-title").textContent = game.name;
         const score = getMatchScore(game);
 

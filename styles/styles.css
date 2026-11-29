@@ -540,6 +540,16 @@ input {
   font-size: 1rem;
 }
 
+/* ===== GAME ARTWORK ===== */
+
+.game-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.25rem;
+  border-radius: 6px;
+}
+
 @media (max-width: 768px) {
   .header-content {
     flex-direction: column;
