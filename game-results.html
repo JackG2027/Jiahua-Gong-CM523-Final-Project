@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Game details | GameMatch</title>
+
+    <meta name="description"
+        content="Explore game information, artwork, and Steam reviews before choosing what to play." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Big+Shoulders+Display:wght@700&amp;display=swap"
+        rel="stylesheet" />
+
+    <!-- Shared styles -->
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <link rel="stylesheet" href="styles/styles.css" />
+
+    <script src="scripts/scripts.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="index.html">GameMatch.</a>
+
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+                    <li>
+                        <a href="quiz.html">Find a game</a>
+                    </li>
+                    <li>
+                        <a href="how-it-works.html">How it works</a>
+                    </li>
+                    <li>
+                        <a href="about.html">About</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container game-details-page" tabindex="-1">
+        <p id="game-details-status" role="status"></p>
+
+        <div id="game-details"></div>
+
+        <template id="game-details-template">
+            <article class="game-details-content">
+                <h1 class="game-title"></h1>
+
+                <div class="game-details-layout">
+                    <div class="game-gallery">
+                        <img class="gallery-main-image" alt="" width="920" height="430" />
+
+                        <ul class="gallery-thumbnails"></ul>
+                    </div>
+
+                    <div class="game-info">
+                        <p class="game-description"></p>
+
+                        <h2>Steam reviews</h2>
+
+                        <p class="game-reviews"></p>
+
+                        <p>
+                            Review data checked
+                            <time class="game-review-date"></time>.
+                        </p>
+
+                        <a class="primary-link game-steam-link">
+                            View on Steam
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </template>
+
+        <div class="details-actions">
+            <a class="secondary-link" id="back-to-results" href="results.html">
+                ← Back to results
+            </a>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <p>Created by Jack Gong for CM523.</p>
+
+            <p>
+                <a href="about.html#project-documents">Project documents</a>
+            </p>
+
+            <p>
+                GameMatch is an independent student project and is not
+                affiliated with Valve or Steam.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -263,9 +263,17 @@ if (resultsList) {
         reviewDate.dateTime = game.reviewsCheckedAt;
         reviewDate.textContent = game.reviewsCheckedAt;
 
-        const steamLink = card.querySelector(".game-steam-link");
-        steamLink.href = game.steamUrl;
-        steamLink.textContent = `View ${game.name} on Steam`;
+        const detailsLink = card.querySelector(".game-details-link");
+
+        const detailsUrl = new URL(
+          "game-details.html",
+          window.location.href
+        );
+
+        detailsUrl.search = window.location.search;
+        detailsUrl.searchParams.set("id", game.id);
+
+        detailsLink.href = detailsUrl.href;
 
         resultsList.append(card);
       });
@@ -284,4 +292,98 @@ if (resultsList) {
   }
 
   loadGames();
+}
+
+// ===== GAME DETAILS =====
+
+const detailsContainer = document.querySelector("#game-details");
+
+if (detailsContainer) {
+  const detailsStatus = document.querySelector("#game-details-status");
+  const detailsTemplate = document.querySelector("#game-details-template");
+  const backLink = document.querySelector("#back-to-results");
+
+  const detailsParams = new URLSearchParams(window.location.search);
+  const gameId = Number(detailsParams.get("id"));
+
+  // Return to the same quiz answers without keeping the game ID.
+  detailsParams.delete("id");
+
+  const resultsUrl = new URL("results.html", window.location.href);
+  resultsUrl.search = detailsParams.toString();
+  backLink.href = resultsUrl.href;
+
+  const mood = detailsParams.get("mood");
+
+  if (mood) {
+    document.documentElement.dataset.mood = mood;
+  }
+
+  async function loadGameDetails() {
+    if (!gameId) {
+      detailsStatus.textContent =
+        "Choose a game from your results to view its details.";
+      return;
+    }
+
+    detailsStatus.textContent = "Loading game information…";
+
+    try {
+      const response = await fetch("data/games.json");
+
+      if (!response.ok) {
+        throw new Error(`Game data request failed: ${response.status}`);
+      }
+
+      const games = await response.json();
+      const game = games.find((item) => item.id === gameId);
+
+      if (!game) {
+        detailsStatus.textContent =
+          "This game could not be found. Return to your results to choose another.";
+        return;
+      }
+
+      const content = detailsTemplate.content.cloneNode(true);
+
+      content.querySelector(".game-title").textContent = game.name;
+      content.querySelector(".game-description").textContent =
+        game.description;
+
+      content.querySelector(".game-reviews").textContent =
+        `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
+
+      const reviewDate = content.querySelector(".game-review-date");
+      reviewDate.dateTime = game.reviewsCheckedAt;
+      reviewDate.textContent = game.reviewsCheckedAt;
+
+      const image = content.querySelector(".gallery-main-image");
+
+      image.addEventListener("error", () => {
+        image.hidden = true;
+      });
+
+      if (game.headerImage) {
+        image.src = game.headerImage;
+        image.alt = `${game.name} cover artwork`;
+      } else {
+        image.hidden = true;
+      }
+
+      const steamLink = content.querySelector(".game-steam-link");
+      steamLink.href = game.steamUrl;
+      steamLink.textContent = `View ${game.name} on Steam`;
+
+      detailsContainer.replaceChildren(content);
+      detailsStatus.textContent = "";
+      document.title = `${game.name} | GameMatch`;
+    } catch (error) {
+      detailsStatus.textContent =
+        "Game information could not be loaded. Please try refreshing the page.";
+
+      console.error("Unable to load game details:", error);
+    }
+  }
+
+  loadGameDetails();
 }

@@ -550,6 +550,25 @@ input {
   border-radius: 6px;
 }
 
+#results-status {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+#results-status:empty {
+  margin: 0;
+}
+
+/* ===== GAME DETAILS GALLERY ===== */
+
+.gallery-main-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 @media (max-width: 768px) {
   .header-content {
     flex-direction: column;
