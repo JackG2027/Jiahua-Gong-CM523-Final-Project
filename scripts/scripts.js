@@ -377,6 +377,74 @@ if (detailsContainer) {
       reviewDate.textContent = game.reviewsCheckedAt;
 
       const image = content.querySelector(".gallery-main-image");
+      const thumbnails = content.querySelector(".gallery-thumbnails");
+      const galleryStatus = content.querySelector(".gallery-status");
+
+      const galleryImages = [];
+
+      if (game.headerImage) {
+        galleryImages.push({
+          thumbnail: game.headerImage,
+          full: game.headerImage,
+          alt: `${game.name} cover artwork`
+        });
+      }
+
+      if (Array.isArray(game.screenshots)) {
+        galleryImages.push(...game.screenshots);
+      }
+
+      function showImage(index) {
+        const selectedImage = galleryImages[index];
+
+        image.hidden = false;
+        image.alt = selectedImage.alt;
+        galleryStatus.textContent = "";
+        image.src = selectedImage.full;
+
+        thumbnails.querySelectorAll("button").forEach((button, buttonIndex) => {
+          button.setAttribute("aria-pressed", String(buttonIndex === index));
+        });
+      }
+
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        galleryStatus.textContent =
+          "This image could not be loaded. Choose another thumbnail if available.";
+      });
+
+      galleryImages.forEach((galleryImage, index) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        const thumbnail = document.createElement("img");
+
+        button.type = "button";
+        button.className = "gallery-thumbnail";
+        button.setAttribute("aria-label", `Show ${galleryImage.alt}`);
+
+        thumbnail.src = galleryImage.thumbnail;
+        thumbnail.alt = "";
+        thumbnail.width = 160;
+        thumbnail.height = 90;
+        thumbnail.loading = "lazy";
+
+        button.addEventListener("click", () => {
+          showImage(index);
+        });
+
+        button.append(thumbnail);
+        item.append(button);
+        thumbnails.append(item);
+      });
+
+      thumbnails.hidden = galleryImages.length < 2;
+
+      if (galleryImages.length > 0) {
+        showImage(0);
+      } else {
+        image.hidden = true;
+        galleryStatus.textContent = "No images are available for this game.";
+      }
 
       image.addEventListener("error", () => {
         image.hidden = true;

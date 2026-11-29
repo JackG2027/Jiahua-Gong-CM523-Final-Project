@@ -1,82 +1,151 @@
 [
-  {
-    "id": 620,
-    "name": "Portal 2",
-    "summary": "Portal puzzles, solo or with a friend.",
-    "description": "Solve first-person puzzles using portals, with a single-player story and a separate two-player cooperative campaign.",
-    "steamUrl": "https://store.steampowered.com/app/620/",
-    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/faffc0f560786e2f05104a8d2fac837c6969bf13/header.jpg?t=1790187113",
-    "mood": ["immersive"],
-    "time": ["hour", "long"],
-    "company": ["solo", "duo"],
-    "effort": ["medium"],
-    "reviewCount": 470297,
-    "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-11-28",
-    "reviewScope": "All languages, all purchase types"
-  },
-  {
-    "id": 400,
-    "name": "Portal",
-    "summary": "First-person portal puzzles.",
-    "description": "Use a portal device to solve puzzles and navigate the mysterious Aperture Science testing facility.",
-    "steamUrl": "https://store.steampowered.com/app/400/",
-    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/header.jpg?t=1745368554",
-    "mood": ["immersive"],
-    "time": ["hour", "long"],
-    "company": ["solo"],
-    "effort": ["medium"],
-    "reviewCount": 201716,
-    "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-11-28",
-    "reviewScope": "All languages, all purchase types"
-  },
-  {
-    "id": 383870,
-    "name": "Firewatch",
-    "summary": "A wilderness mystery told over radio.",
-    "description": "Explore the Wyoming wilderness as a fire lookout and uncover a mystery through conversations over a handheld radio.",
-    "steamUrl": "https://store.steampowered.com/app/383870/",
-    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383870/41a7d0ff4c2dab4ed69c53c9a29c931e6f62948d/header.jpg?t=1755789801",
-    "mood": ["immersive"],
-    "time": ["hour", "long"],
-    "company": ["solo"],
-    "effort": ["low"],
-    "reviewCount": 100370,
-    "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-11-28",
-    "reviewScope": "All languages, all purchase types"
-  },
-  {
-    "id": 632470,
-    "name": "Disco Elysium - The Final Cut",
-    "summary": "A detective RPG shaped by your choices.",
-    "description": "Investigate a murder through conversations, exploration, and choices in a story-focused detective role-playing game.",
-    "steamUrl": "https://store.steampowered.com/app/632470/",
-    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/816ea59d6d8ac525f79a07c3a7afa94eddb3437c/header.jpg?t=1780913406",
-    "mood": ["immersive"],
-    "time": ["hour", "long"],
-    "company": ["solo"],
-    "effort": ["high"],
-    "reviewCount": 133183,
-    "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-11-28",
-    "reviewScope": "All languages, all purchase types"
-  },
-  {
-    "id": 1055540,
-    "name": "A Short Hike",
-    "summary": "Peaceful exploration on a small island.",
-    "description": "Hike, climb, and glide around a peaceful island while exploring at your own pace.",
-    "steamUrl": "https://store.steampowered.com/app/1055540/",
-    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/header.jpg?t=1777758958",
-    "mood": ["relaxing", "immersive"],
-    "time": ["quick", "hour"],
-    "company": ["solo"],
-    "effort": ["low"],
-    "reviewCount": 23116,
-    "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-11-28",
-    "reviewScope": "All languages, all purchase types"
-  }
+    {
+        "id": 620,
+        "name": "Portal 2",
+        "summary": "Portal puzzles, solo or with a friend.",
+        "description": "Solve first-person puzzles using portals, with a single-player story and a separate two-player cooperative campaign.",
+        "steamUrl": "https://store.steampowered.com/app/620/",
+        "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/faffc0f560786e2f05104a8d2fac837c6969bf13/header.jpg?t=1790187113",
+        "mood": [
+            "immersive"
+        ],
+        "time": [
+            "hour",
+            "long"
+        ],
+        "company": [
+            "solo",
+            "duo"
+        ],
+        "effort": [
+            "medium"
+        ],
+        "reviewCount": 470297,
+        "reviewLabel": "Overwhelmingly Positive",
+        "reviewsCheckedAt": "2026-11-28",
+        "reviewScope": "All languages, all purchase types"
+    },
+    {
+        "id": 400,
+        "name": "Portal",
+        "summary": "First-person portal puzzles.",
+        "description": "Use a portal device to solve puzzles and navigate the mysterious Aperture Science testing facility.",
+        "steamUrl": "https://store.steampowered.com/app/400/",
+        "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/header.jpg?t=1745368554",
+        "screenshots": [
+            {
+                "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/0000002582.600x338.jpg?t=1745368554",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/0000002582.1920x1080.jpg?t=1745368554",
+                "alt": "Portal gun aimed toward an exit in a dark test chamber."
+            },
+            {
+                "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/0000002583.600x338.jpg?t=1745368554",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/0000002583.1920x1080.jpg?t=1745368554",
+                "alt": "A red floor button beside a glass-walled test chamber."
+            },
+            {
+                "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/0000002584.600x338.jpg?t=1745368554",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/0000002584.1920x1080.jpg?t=1745368554",
+                "alt": "A blue portal below a raised exit platform."
+            },
+            {
+                "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/0000002585.600x338.jpg?t=1745368554",
+                "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/0000002585.1920x1080.jpg?t=1745368554",
+                "alt": "Blue and orange portals connecting separate areas of a test chamber."
+            }
+        ],
+        "mood": [
+            "immersive"
+        ],
+        "time": [
+            "hour",
+            "long"
+        ],
+        "company": [
+            "solo"
+        ],
+        "effort": [
+            "medium"
+        ],
+        "reviewCount": 201716,
+        "reviewLabel": "Overwhelmingly Positive",
+        "reviewsCheckedAt": "2026-11-28",
+        "reviewScope": "All languages, all purchase types"
+    },
+    {
+        "id": 383870,
+        "name": "Firewatch",
+        "summary": "A wilderness mystery told over radio.",
+        "description": "Explore the Wyoming wilderness as a fire lookout and uncover a mystery through conversations over a handheld radio.",
+        "steamUrl": "https://store.steampowered.com/app/383870/",
+        "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383870/41a7d0ff4c2dab4ed69c53c9a29c931e6f62948d/header.jpg?t=1755789801",
+        "mood": [
+            "immersive"
+        ],
+        "time": [
+            "hour",
+            "long"
+        ],
+        "company": [
+            "solo"
+        ],
+        "effort": [
+            "low"
+        ],
+        "reviewCount": 100370,
+        "reviewLabel": "Very Positive",
+        "reviewsCheckedAt": "2026-11-28",
+        "reviewScope": "All languages, all purchase types"
+    },
+    {
+        "id": 632470,
+        "name": "Disco Elysium - The Final Cut",
+        "summary": "A detective RPG shaped by your choices.",
+        "description": "Investigate a murder through conversations, exploration, and choices in a story-focused detective role-playing game.",
+        "steamUrl": "https://store.steampowered.com/app/632470/",
+        "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/816ea59d6d8ac525f79a07c3a7afa94eddb3437c/header.jpg?t=1780913406",
+        "mood": [
+            "immersive"
+        ],
+        "time": [
+            "hour",
+            "long"
+        ],
+        "company": [
+            "solo"
+        ],
+        "effort": [
+            "high"
+        ],
+        "reviewCount": 133183,
+        "reviewLabel": "Very Positive",
+        "reviewsCheckedAt": "2026-11-28",
+        "reviewScope": "All languages, all purchase types"
+    },
+    {
+        "id": 1055540,
+        "name": "A Short Hike",
+        "summary": "Peaceful exploration on a small island.",
+        "description": "Hike, climb, and glide around a peaceful island while exploring at your own pace.",
+        "steamUrl": "https://store.steampowered.com/app/1055540/",
+        "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/header.jpg?t=1777758958",
+        "mood": [
+            "relaxing",
+            "immersive"
+        ],
+        "time": [
+            "quick",
+            "hour"
+        ],
+        "company": [
+            "solo"
+        ],
+        "effort": [
+            "low"
+        ],
+        "reviewCount": 23116,
+        "reviewLabel": "Overwhelmingly Positive",
+        "reviewsCheckedAt": "2026-11-28",
+        "reviewScope": "All languages, all purchase types"
+    }
 ]
