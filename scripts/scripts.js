@@ -1,12 +1,35 @@
 /* WRITE YOUR JS HERE... YOU MAY REQUIRE MORE THAN ONE JS FILE. IF SO SAVE IT SEPARATELY IN THE SCRIPTS DIRECTORY */
 // ===== MOOD COLORS =====
+
 const moodInputs = document.querySelectorAll('input[name="mood"]');
 
+function updateMoodColor() {
+  // Other pages set their mood color from the URL.
+  if (moodInputs.length === 0) {
+    return;
+  }
+
+  const selectedMood = document.querySelector(
+    'input[name="mood"]:checked'
+  );
+
+  if (selectedMood) {
+    document.documentElement.dataset.mood = selectedMood.value;
+  } else {
+    delete document.documentElement.dataset.mood;
+  }
+}
+
 moodInputs.forEach((input) => {
-  input.addEventListener("change", () => {
-    document.documentElement.dataset.mood = input.value;
-  });
+  input.addEventListener("change", updateMoodColor);
 });
+
+window.addEventListener("pageshow", () => {
+  // Allow the browser to finish restoring form selections.
+  setTimeout(updateMoodColor, 0);
+});
+
+updateMoodColor();
 
 // ===== QUIZ NAVIGATION =====
 
