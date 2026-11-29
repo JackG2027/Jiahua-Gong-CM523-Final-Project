@@ -528,6 +528,11 @@ input {
   font-size: 0.875rem;
 }
 
+.game-card .game-summary {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
 /* Align card links at the bottom when descriptions differ in length. */
 .game-card .primary-link {
   align-self: flex-start;
@@ -723,7 +728,7 @@ input {
   .game-card {
     padding: 1.25rem;
   }
-  
+
     .game-details-page {
     padding-block: 2rem;
   }
