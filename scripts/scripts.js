@@ -125,6 +125,30 @@ if (resultsList) {
   const resultsStatus = document.querySelector("#results-status");
   const cardTemplate = document.querySelector("#game-card-template");
 
+  // ===== MATCH SCORING =====
+
+  function getMatchScore(game) {
+    let score = 0;
+
+    const timeMatches =
+      quizAnswers.time === "any" ||
+      game.time.includes(quizAnswers.time);
+
+    const effortMatches =
+      quizAnswers.effort === "any" ||
+      game.effort.includes(quizAnswers.effort);
+
+    if (timeMatches) {
+      score += 3;
+    }
+
+    if (effortMatches) {
+      score += 1;
+    }
+
+    return score;
+  }
+
   async function loadGames() {
     if (
       !quizAnswers.time ||
@@ -165,15 +189,35 @@ if (resultsList) {
         return moodMatches && companyMatches && enoughReviews;
       });
 
-      const displayedGames = matchingGames.slice(0, 3);
+      matchingGames.sort((firstGame, secondGame) => {
+        const scoreDifference =
+          getMatchScore(secondGame) - getMatchScore(firstGame);
 
+        if (scoreDifference !== 0) {
+          return scoreDifference;
+        }
+
+        const nameDifference =
+          firstGame.name.localeCompare(secondGame.name);
+
+        if (nameDifference !== 0) {
+          return nameDifference;
+        }
+
+        return firstGame.id - secondGame.id;
+      });
+
+      const displayedGames = matchingGames.slice(0, 3);
       resultsList.replaceChildren();
 
       displayedGames.forEach((game) => {
         const card = cardTemplate.content.cloneNode(true);
 
         card.querySelector(".game-title").textContent = game.name;
+        const score = getMatchScore(game);
 
+        card.querySelector(".game-match-score").textContent =
+          `Time and effort fit: ${score}/4 points`;
         card.querySelector(".game-description").textContent =
           game.description;
 
@@ -193,7 +237,7 @@ if (resultsList) {
 
       if (displayedGames.length === 0) {
         resultsStatus.textContent =
-          "No games in our current collection match your mood and company preferences with at least 5,000 reviews. Try changing your answers.";
+          "No games in our current collection match your mood and group size. preferences with at least 5,000 reviews. Try changing your answers.";
       } else {
         resultsStatus.textContent = "";
       }
