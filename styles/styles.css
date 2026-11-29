@@ -534,6 +534,12 @@ input {
   margin-top: auto;
 }
 
+.game-card .game-match-reason {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid var(--accent);
+  font-size: 1rem;
+}
+
 @media (max-width: 768px) {
   .header-content {
     flex-direction: column;

@@ -125,6 +125,26 @@ if (resultsList) {
   const resultsStatus = document.querySelector("#results-status");
   const cardTemplate = document.querySelector("#game-card-template");
 
+  // ===== MATCH EXPLANATIONS =====
+
+  function getMatchExplanation(game) {
+    const score = getMatchScore(game);
+
+    if (score === 4) {
+      return "Fits your mood and group size, with a session length and effort level that suit your answers.";
+    }
+
+    if (score === 3) {
+      return "Fits your mood, group size, and available time. Its effort level differs from your preference.";
+    }
+
+    if (score === 1) {
+      return "Fits your mood, group size, and effort preference. Its suggested session length differs from your available time.";
+    }
+
+    return "Fits your mood and group size. Its suggested session length and effort level differ from your preferences.";
+  }
+
   // ===== MATCH SCORING =====
 
   function getMatchScore(game) {
@@ -218,6 +238,8 @@ if (resultsList) {
 
         card.querySelector(".game-match-score").textContent =
           `Time and effort fit: ${score}/4 points`;
+        card.querySelector(".game-match-reason").textContent =
+          `Why it fits: ${getMatchExplanation(game)}`;
         card.querySelector(".game-description").textContent =
           game.description;
 
@@ -237,8 +259,7 @@ if (resultsList) {
 
       if (displayedGames.length === 0) {
         resultsStatus.textContent =
-          "No games in our current collection match your mood and group size. preferences with at least 5,000 reviews. Try changing your answers.";
-      } else {
+          "No games in our current collection match your mood and group size preferences with at least 5,000 reviews. Try changing your answers.";
         resultsStatus.textContent = "";
       }
     } catch (error) {
