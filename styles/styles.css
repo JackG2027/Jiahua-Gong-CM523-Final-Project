@@ -458,22 +458,29 @@ input {
   color: var(--text);
 }
 
+.quiz-progress a.is-complete {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
 .quiz-progress a.is-complete::before {
   content: "✓";
   border-color: var(--accent);
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.quiz-progress a[aria-current="step"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.quiz-progress a[aria-current="step"]::before {
+  border-color: var(--accent);
   background-color: var(--accent);
   color: var(--background);
-}
-
-.quiz-progress a[aria-current="step"]::before {
-  border-color: var(--accent);
-  border-width: 3px;
-}
-
-.quiz-progress a[aria-current="step"]::before {
-  border-color: var(--accent);
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: none;
 }
 
 .quiz-progress a:hover {
