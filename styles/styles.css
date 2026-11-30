@@ -729,6 +729,29 @@ input {
   margin-top: 2rem;
 }
 
+/* ===== RESULTS FILTER ===== */
+
+.results-filters {
+  margin: 1rem 0 1.5rem;
+}
+
+.results-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.results-filter input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
 @media (max-width: 768px) {
   .header-content {
     flex-direction: column;
@@ -760,7 +783,7 @@ input {
     max-width: 38rem;
   }
 
-  Ï .content-page {
+  .content-page {
     padding-block: 2rem;
   }
 

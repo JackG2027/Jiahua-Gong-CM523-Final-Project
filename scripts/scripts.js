@@ -45,7 +45,7 @@ if (quizForm) {
   const resultsButton = document.querySelector("#show-results");
 
   let currentQuestion = 0;
-  
+
   // ===== RESTORE ANSWERS FROM THE URL =====
 
   const savedAnswers = new URLSearchParams(window.location.search);
@@ -156,6 +156,7 @@ if (resultsList) {
     const quizUrl = new URL("quiz.html", window.location.href);
 
     quizUrl.search = quizParams.toString();
+    quizUrl.searchParams.delete("exact");
     backToQuiz.href = quizUrl.href;
   }
 
@@ -166,9 +167,13 @@ if (resultsList) {
     effort: quizParams.get("effort")
   };
 
-  console.log("Quiz answers:", quizAnswers);
   const resultsStatus = document.querySelector("#results-status");
   const cardTemplate = document.querySelector("#game-card-template");
+  const exactMatches = document.querySelector("#exact-matches");
+
+  let cachedGames = null;
+
+  exactMatches.checked = quizParams.get("exact") === "1";
 
   // ===== MATCH EXPLANATIONS =====
 
@@ -195,6 +200,7 @@ if (resultsList) {
 
     return "Fits your mood and group size; session length and effort differ.";
   }
+
   // ===== MATCH SCORING =====
 
   function getMatchScore(game) {
@@ -234,6 +240,8 @@ if (resultsList) {
     return score;
   }
 
+  // ===== LOAD AND DISPLAY MATCHES =====
+
   async function loadGames() {
     if (
       !quizAnswers.time ||
@@ -245,23 +253,33 @@ if (resultsList) {
         "Complete the quiz to get recommendations. Use Back to quiz to begin.";
       return;
     }
+
     document.documentElement.dataset.mood = quizAnswers.mood;
     resultsStatus.textContent = "Loading game information…";
 
     try {
-      const response = await fetch("data/games.json");
+      // Fetch once, then reuse the data when the filter changes.
+      if (cachedGames === null) {
+        const response = await fetch("data/games.json");
 
-      if (!response.ok) {
-        throw new Error(`Game data request failed: ${response.status}`);
+        if (!response.ok) {
+          throw new Error(`Game data request failed: ${response.status}`);
+        }
+
+        const games = await response.json();
+
+        if (!Array.isArray(games)) {
+          throw new Error("Game data must be an array.");
+        }
+
+        cachedGames = games;
       }
 
-      const games = await response.json();
+      exactMatches.disabled = false;
 
-      if (!Array.isArray(games)) {
-        throw new Error("Game data must be an array.");
-      }
+      const minimumScore = exactMatches.checked ? 4 : 3;
 
-      const matchingGames = games.filter((game) => {
+      const matchingGames = cachedGames.filter((game) => {
         const moodMatches = game.mood.includes(quizAnswers.mood);
 
         const companyMatches =
@@ -274,7 +292,7 @@ if (resultsList) {
           moodMatches &&
           companyMatches &&
           enoughReviews &&
-          getMatchScore(game) > 2
+          getMatchScore(game) >= minimumScore
         );
       });
 
@@ -297,12 +315,11 @@ if (resultsList) {
       });
 
       const displayedGames = matchingGames.slice(0, 3);
+
       resultsList.replaceChildren();
 
       displayedGames.forEach((game) => {
         const card = cardTemplate.content.cloneNode(true);
-
-
         const image = card.querySelector(".game-image");
 
         image.addEventListener("error", () => {
@@ -342,10 +359,15 @@ if (resultsList) {
       });
 
       if (displayedGames.length === 0) {
-        resultsStatus.textContent =
-          "No games in our current collection match your mood and group size preferences with at least 5,000 reviews. Try changing your answers.";
+        resultsStatus.textContent = exactMatches.checked
+          ? "No games match all four preferences yet. Uncheck the filter to include close matches, or change your answers."
+          : "No suitable games found in our current collection. Try changing your answers.";
       } else {
-        resultsStatus.textContent = "";
+        const matchLabel =
+          matchingGames.length === 1 ? "match" : "matches";
+
+        resultsStatus.textContent =
+          `Showing ${displayedGames.length} of ${matchingGames.length} ${matchLabel}.`;
       }
     } catch (error) {
       resultsStatus.textContent =
@@ -354,6 +376,22 @@ if (resultsList) {
       console.error("Unable to load games:", error);
     }
   }
+
+  // ===== EXACT-MATCH FILTER =====
+
+  exactMatches.addEventListener("change", () => {
+    const resultsUrl = new URL(window.location.href);
+
+    if (exactMatches.checked) {
+      resultsUrl.searchParams.set("exact", "1");
+    } else {
+      resultsUrl.searchParams.delete("exact");
+    }
+
+    window.history.replaceState(null, "", resultsUrl.href);
+
+    loadGames();
+  });
 
   loadGames();
 }
