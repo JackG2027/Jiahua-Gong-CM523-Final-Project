@@ -157,6 +157,8 @@ if (resultsList) {
 
     quizUrl.search = quizParams.toString();
     quizUrl.searchParams.delete("exact");
+    quizUrl.searchParams.delete("set");
+
     backToQuiz.href = quizUrl.href;
   }
 
@@ -170,6 +172,19 @@ if (resultsList) {
   const resultsStatus = document.querySelector("#results-status");
   const cardTemplate = document.querySelector("#game-card-template");
   const exactMatches = document.querySelector("#exact-matches");
+
+  const setNavigation = document.querySelector("#results-pagination");
+  const previousSetButton = document.querySelector("#previous-set");
+  const nextSetButton = document.querySelector("#next-set");
+  const setCount = document.querySelector("#results-set-count");
+
+  const gamesPerSet = 3;
+  const requestedSet = Number(quizParams.get("set"));
+
+  let currentSet =
+    Number.isInteger(requestedSet) && requestedSet > 0
+      ? requestedSet
+      : 1;
 
   let cachedGames = null;
 
@@ -240,6 +255,35 @@ if (resultsList) {
     return score;
   }
 
+  // ===== RESULTS URL AND FOCUS =====
+
+  function updateResultsUrl() {
+    const resultsUrl = new URL(window.location.href);
+
+    if (exactMatches.checked) {
+      resultsUrl.searchParams.set("exact", "1");
+    } else {
+      resultsUrl.searchParams.delete("exact");
+    }
+
+    if (currentSet > 1) {
+      resultsUrl.searchParams.set("set", currentSet);
+    } else {
+      resultsUrl.searchParams.delete("set");
+    }
+
+    window.history.replaceState(null, "", resultsUrl.href);
+  }
+
+  function focusFirstResult() {
+    const firstTitle = resultsList.querySelector(".game-title");
+
+    if (firstTitle) {
+      firstTitle.tabIndex = -1;
+      firstTitle.focus();
+    }
+  }
+
   // ===== LOAD AND DISPLAY MATCHES =====
 
   async function loadGames() {
@@ -251,6 +295,7 @@ if (resultsList) {
     ) {
       resultsStatus.textContent =
         "Complete the quiz to get recommendations. Use Back to quiz to begin.";
+
       return;
     }
 
@@ -258,12 +303,13 @@ if (resultsList) {
     resultsStatus.textContent = "Loading game information…";
 
     try {
-      // Fetch once, then reuse the data when the filter changes.
       if (cachedGames === null) {
         const response = await fetch("data/games.json");
 
         if (!response.ok) {
-          throw new Error(`Game data request failed: ${response.status}`);
+          throw new Error(
+            `Game data request failed: ${response.status}`
+          );
         }
 
         const games = await response.json();
@@ -280,7 +326,8 @@ if (resultsList) {
       const minimumScore = exactMatches.checked ? 4 : 3;
 
       const matchingGames = cachedGames.filter((game) => {
-        const moodMatches = game.mood.includes(quizAnswers.mood);
+        const moodMatches =
+          game.mood.includes(quizAnswers.mood);
 
         const companyMatches =
           quizAnswers.company === "any" ||
@@ -314,8 +361,36 @@ if (resultsList) {
         return firstGame.id - secondGame.id;
       });
 
-      const displayedGames = matchingGames.slice(0, 3);
+      const totalSets = Math.max(
+        1,
+        Math.ceil(matchingGames.length / gamesPerSet)
+      );
 
+      currentSet = Math.max(
+        1,
+        Math.min(currentSet, totalSets)
+      );
+
+      const startIndex = (currentSet - 1) * gamesPerSet;
+
+      const displayedGames = matchingGames.slice(
+        startIndex,
+        startIndex + gamesPerSet
+      );
+
+      setNavigation.hidden =
+        matchingGames.length <= gamesPerSet;
+
+      previousSetButton.disabled =
+        currentSet === 1;
+
+      nextSetButton.disabled =
+        currentSet === totalSets;
+
+      setCount.textContent =
+        `Set ${currentSet} of ${totalSets}`;
+
+      updateResultsUrl();
       resultsList.replaceChildren();
 
       displayedGames.forEach((game) => {
@@ -332,8 +407,11 @@ if (resultsList) {
           image.hidden = true;
         }
 
-        card.querySelector(".game-title").textContent = game.name;
-        card.querySelector(".game-summary").textContent = game.summary;
+        card.querySelector(".game-title").textContent =
+          game.name;
+
+        card.querySelector(".game-summary").textContent =
+          game.summary;
 
         const score = getMatchScore(game);
 
@@ -343,7 +421,8 @@ if (resultsList) {
         card.querySelector(".game-reviews").textContent =
           `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
 
-        const detailsLink = card.querySelector(".game-details-link");
+        const detailsLink =
+          card.querySelector(".game-details-link");
 
         const detailsUrl = new URL(
           "game-details.html",
@@ -367,7 +446,7 @@ if (resultsList) {
           matchingGames.length === 1 ? "match" : "matches";
 
         resultsStatus.textContent =
-          `Showing ${displayedGames.length} of ${matchingGames.length} ${matchLabel}.`;
+          `Showing ${startIndex + 1}–${startIndex + displayedGames.length} of ${matchingGames.length} ${matchLabel}.`;
       }
     } catch (error) {
       resultsStatus.textContent =
@@ -377,20 +456,25 @@ if (resultsList) {
     }
   }
 
-  // ===== EXACT-MATCH FILTER =====
+  // ===== RESULTS CONTROLS =====
 
   exactMatches.addEventListener("change", () => {
-    const resultsUrl = new URL(window.location.href);
-
-    if (exactMatches.checked) {
-      resultsUrl.searchParams.set("exact", "1");
-    } else {
-      resultsUrl.searchParams.delete("exact");
-    }
-
-    window.history.replaceState(null, "", resultsUrl.href);
-
+    currentSet = 1;
     loadGames();
+  });
+
+  nextSetButton.addEventListener("click", async () => {
+    currentSet += 1;
+
+    await loadGames();
+    focusFirstResult();
+  });
+
+  previousSetButton.addEventListener("click", async () => {
+    currentSet -= 1;
+
+    await loadGames();
+    focusFirstResult();
   });
 
   loadGames();
