@@ -226,10 +226,10 @@ input {
 }
 
 .primary-link:active,
-.primary-button:active {
+.primary-button:not(:disabled):active {
   border-color: var(--accent);
-  background-color: var(--surface);
-  color: var(--text);
+  background-color: var(--accent);
+  color: var(--background);
 }
 
 /* ===== SECONDARY LINKS AND BUTTONS ===== */
@@ -258,7 +258,7 @@ input {
 }
 
 .secondary-link:hover,
-.secondary-button {
+.secondary-button:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -408,7 +408,7 @@ input {
 
 
 /* ===== QUIZ: PROGRESS ROUTE ===== */
-.quiz-progress > p {
+.quiz-progress>p {
   margin: 0;
   color: var(--muted);
   font-size: 1rem;
@@ -465,10 +465,9 @@ input {
   color: var(--background);
 }
 
-.quiz-progress a[aria-current="step"] {
-  border-bottom-color: var(--accent);
-  color: var(--text);
-  font-weight: 700;
+.quiz-progress a[aria-current="step"]::before {
+  border-color: var(--accent);
+  border-width: 3px;
 }
 
 .quiz-progress a[aria-current="step"]::before {
@@ -566,9 +565,31 @@ input {
 }
 
 .results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
   margin-top: 2rem;
 }
 
+/* ===== RESULTS TOOLBAR ===== */
+
+.results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.results-toolbar #results-status {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.results-toolbar .results-filters {
+  margin: 0;
+}
 
 /* ===== GAME CARDS ===== */
 
@@ -957,5 +978,84 @@ input {
   .results-pagination button {
     min-width: 0;
     padding-inline: 0.75rem;
+  }
+}
+
+/* ===== INTERACTION MOTION ===== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .primary-link,
+  .primary-button,
+  .secondary-link,
+  .secondary-button,
+  .gallery-thumbnail {
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease,
+      transform 100ms ease;
+  }
+
+  .site-header nav a,
+  .site-footer a,
+  .document-link,
+  .quiz-progress a {
+    transition:
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .quiz-option {
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .quiz-progress a::before {
+    transition:
+      border-color 160ms ease,
+      outline-color 160ms ease;
+  }
+
+  .game-card {
+    transition:
+      transform 240ms ease-out,
+      box-shadow 240ms ease-out,
+      border-color 160ms ease;
+  }
+
+  .primary-link:active,
+  .primary-button:not(:disabled):active,
+  .secondary-link:active,
+  .secondary-button:not(:disabled):active,
+  .gallery-thumbnail:not(:disabled):active {
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .game-grid>li:hover .game-card {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 20%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .primary-link,
+  .primary-button,
+  .secondary-link,
+  .secondary-button,
+  .gallery-thumbnail,
+  .site-header nav a,
+  .site-footer a,
+  .document-link,
+  .quiz-progress a,
+  .quiz-progress a::before,
+  .quiz-option,
+  .game-card {
+    transition: none;
   }
 }

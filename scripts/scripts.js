@@ -80,16 +80,31 @@ if (quizForm) {
 
   const savedAnswers = new URLSearchParams(window.location.search);
 
-  quizForm.querySelectorAll('input[type="radio"]').forEach((input) => {
-    const savedValue = savedAnswers.get(input.name);
+  if (savedAnswers.get("fresh") === "1") {
+    quizForm.reset();
 
-    if (savedValue === input.value) {
-      input.checked = true;
-    }
-  });
+    window.addEventListener("pageshow", () => {
+      setTimeout(() => {
+        quizForm.reset();
+        showQuestion(0, false);
+        updateMoodColor();
+        updateQuizProgress();
+
+        const cleanUrl = new URL("quiz.html", window.location.href);
+        window.history.replaceState(null, "", cleanUrl.href);
+      }, 0);
+    }, { once: true });
+  } else {
+    quizForm.querySelectorAll('input[type="radio"]').forEach((input) => {
+      const savedValue = savedAnswers.get(input.name);
+
+      if (savedValue === input.value) {
+        input.checked = true;
+      }
+    });
+  }
 
   updateMoodColor();
-
   function showQuestion(index, moveFocus = true) {
     currentQuestion = index;
 
@@ -482,8 +497,10 @@ if (resultsList) {
         const matchLabel =
           matchingGames.length === 1 ? "match" : "matches";
 
+        const exactLabel = exactMatches.checked ? "exact " : "";
+
         resultsStatus.textContent =
-          `Showing ${startIndex + 1}–${startIndex + displayedGames.length} of ${matchingGames.length} ${matchLabel}.`;
+          `Showing ${startIndex + 1}–${startIndex + displayedGames.length} of ${matchingGames.length} ${exactLabel}${matchLabel}.`;
       }
     } catch (error) {
       resultsStatus.textContent =

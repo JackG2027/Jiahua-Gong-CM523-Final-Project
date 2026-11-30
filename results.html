@@ -6,12 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Your picks | GameMatch</title>
-    <div class="results-filters">
-        <label class="results-filter">
-            <input type="checkbox" id="exact-matches" disabled />
-            <span>Only show 4/4 matches</span>
-        </label>
-    </div>
 
     <meta name="description"
         content="Explore Steam game recommendations based on your time, company, mood, and effort." />
@@ -58,8 +52,17 @@
 
     <main id="main" class="container results-page" tabindex="-1">
         <h1>Your picks</h1>
-        <p id="results-status" role="status"></p>
 
+        <div class="results-toolbar">
+            <p id="results-status" role="status"></p>
+
+            <div class="results-filters">
+                <label class="results-filter">
+                    <input type="checkbox" id="exact-matches" disabled />
+                    <span>Only show 4/4 matches</span>
+                </label>
+            </div>
+        </div>
         <ul class="game-grid" id="game-results"></ul>
         <nav class="results-pagination" id="results-pagination" aria-label="Recommendation sets" hidden>
             <button class="secondary-button" id="previous-set" type="button" disabled>
@@ -96,6 +99,10 @@
         <div class="results-actions">
             <a class="secondary-link" id="back-to-quiz" href="quiz.html">
                 ← Back to quiz
+            </a>
+
+            <a class="secondary-link" href="quiz.html?fresh=1">
+                Start fresh quiz
             </a>
         </div>
     </main>
