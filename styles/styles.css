@@ -567,8 +567,26 @@ input {
 .results-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
   margin-top: 2rem;
+}
+
+.results-reset-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  margin-inline-start: auto;
+  padding-inline: 0.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.results-reset-link:hover {
+  color: var(--text);
 }
 
 /* ===== RESULTS TOOLBAR ===== */
