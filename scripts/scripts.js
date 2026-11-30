@@ -38,6 +38,36 @@ const quizForm = document.querySelector("#game-quiz");
 if (quizForm) {
   const questions = [...quizForm.querySelectorAll(".quiz-question")];
   const progressLinks = document.querySelectorAll(".quiz-progress a");
+  const progressStatus = document.querySelector("#quiz-progress-status");
+
+  // ===== ANSWERED QUESTION STATES =====
+
+  function updateQuizProgress() {
+    let answeredCount = 0;
+
+    progressLinks.forEach((link, index) => {
+      const isAnswered =
+        questions[index].querySelector("input:checked") !== null;
+
+      link.classList.toggle("is-complete", isAnswered);
+
+      if (isAnswered) {
+        answeredCount += 1;
+      }
+
+      const label = link.textContent.trim();
+      const answerState = isAnswered ? "answered" : "not answered";
+
+      link.setAttribute("aria-label", `${label}, ${answerState}`);
+    });
+
+    const message =
+      `${answeredCount} of ${questions.length} questions answered.`;
+
+    if (progressStatus.textContent !== message) {
+      progressStatus.textContent = message;
+    }
+  }
 
   const homeLink = document.querySelector("#quiz-home");
   const backButton = document.querySelector("#previous-question");
@@ -141,7 +171,14 @@ if (quizForm) {
   // Reveal unanswered questions before showing validation messages.
   quizForm.noValidate = true;
 
+  quizForm.addEventListener("change", updateQuizProgress);
+
+  window.addEventListener("pageshow", () => {
+    setTimeout(updateQuizProgress, 0);
+  });
+
   showQuestion(0, false);
+  updateQuizProgress();
 }
 
 // ===== LOAD GAME CARDS =====

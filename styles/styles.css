@@ -408,23 +408,61 @@ input {
 
 
 /* ===== QUIZ: PROGRESS ROUTE ===== */
+.quiz-progress > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
 
 .quiz-progress ol {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4rem), 1fr));
   gap: 0.5rem;
-  margin: 2rem 0;
+  margin: 1rem 0 2rem;
   padding: 0;
   list-style: none;
+  counter-reset: quiz-step;
+}
+
+.quiz-progress li {
+  counter-increment: quiz-step;
 }
 
 .quiz-progress a {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   min-height: 3rem;
-  border-bottom: 2px solid var(--surface);
+  padding: 0.5rem 0.25rem;
+  border-bottom: 3px solid var(--border);
+  color: var(--muted);
+  text-align: center;
   text-decoration: none;
+}
+
+.quiz-progress a::before {
+  content: counter(quiz-step);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.quiz-progress a.is-complete {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+.quiz-progress a.is-complete::before {
+  content: "✓";
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--background);
 }
 
 .quiz-progress a[aria-current="step"] {
@@ -433,8 +471,13 @@ input {
   font-weight: 700;
 }
 
+.quiz-progress a[aria-current="step"]::before {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .quiz-progress a:hover {
-  border-bottom-color: var(--accent);
   color: var(--accent);
 }
 
