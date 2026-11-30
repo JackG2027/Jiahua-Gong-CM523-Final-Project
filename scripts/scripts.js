@@ -45,6 +45,20 @@ if (quizForm) {
   const resultsButton = document.querySelector("#show-results");
 
   let currentQuestion = 0;
+  
+  // ===== RESTORE ANSWERS FROM THE URL =====
+
+  const savedAnswers = new URLSearchParams(window.location.search);
+
+  quizForm.querySelectorAll('input[type="radio"]').forEach((input) => {
+    const savedValue = savedAnswers.get(input.name);
+
+    if (savedValue === input.value) {
+      input.checked = true;
+    }
+  });
+
+  updateMoodColor();
 
   function showQuestion(index, moveFocus = true) {
     currentQuestion = index;
@@ -136,6 +150,14 @@ const resultsList = document.querySelector("#game-results");
 
 if (resultsList) {
   const quizParams = new URLSearchParams(window.location.search);
+  const backToQuiz = document.querySelector("#back-to-quiz");
+
+  if (backToQuiz) {
+    const quizUrl = new URL("quiz.html", window.location.href);
+
+    quizUrl.search = quizParams.toString();
+    backToQuiz.href = quizUrl.href;
+  }
 
   const quizAnswers = {
     time: quizParams.get("time"),
