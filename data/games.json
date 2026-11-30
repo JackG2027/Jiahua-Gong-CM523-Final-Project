@@ -42,7 +42,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 470365,
+    "reviewCount": 470369,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
@@ -89,7 +89,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 201754,
+    "reviewCount": 201753,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
@@ -231,7 +231,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 23125,
+    "reviewCount": 23124,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
@@ -260,7 +260,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 1055086,
+    "reviewCount": 1055091,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
@@ -286,7 +286,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 385394,
+    "reviewCount": 385400,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
@@ -311,7 +311,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 311541,
+    "reviewCount": 311548,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
@@ -337,8 +337,169 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 10010131,
+    "reviewCount": 10010159,
     "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-11-30",
+    "reviewScope": "All languages, all purchase types"
+  },
+  {
+    "id": 291550,
+    "name": "Brawlhalla",
+    "summary": "Platform battles, with friends or through matchmaking.",
+    "description": "Battle on platforms in casual or ranked matches. Join online matchmaking on your own, team up with a friend, or create a private room for up to eight players. Casual play and ranked matches demand different levels of focus.",
+    "steamUrl": "https://store.steampowered.com/app/291550/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/291550/9b8872bfc11df391e8eb3c1194a38a7bee4529e9/header_alt_assets_13.jpg?t=1795011072",
+    "mood": [
+      "competitive",
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 417332,
+    "reviewLabel": "Mostly Positive",
+    "reviewsCheckedAt": "2026-11-30",
+    "reviewScope": "All languages, all purchase types"
+  },
+  {
+    "id": 431240,
+    "name": "Golf With Your Friends",
+    "summary": "Minigolf alone or with friends.",
+    "description": "Practise minigolf alone or play simultaneous rounds with up to twelve players. Classic rounds offer a slower pace, while collision and power-up modes can make the competition more chaotic.",
+    "steamUrl": "https://store.steampowered.com/app/431240/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431240/header.jpg?t=1789740480",
+    "mood": [
+      "relaxing",
+      "competitive"
+    ],
+    "time": [
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 76414,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-11-30",
+    "reviewScope": "All languages, all purchase types"
+  },
+  {
+    "id": 728880,
+    "name": "Overcooked! 2",
+    "summary": "Chaotic cooking in short kitchen challenges.",
+    "description": "Prepare, cook, and serve orders against the clock. Play alone by switching between chefs, or coordinate with up to four players in local or online co-op. Short levels suit quick sessions, but the kitchens demand attention and teamwork.",
+    "steamUrl": "https://store.steampowered.com/app/728880/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/9305414f49b2f7aee7f7198dc507d6b66383fdd6/header.jpg?t=1789548883",
+    "mood": [
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 85701,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-11-30",
+    "reviewScope": "All languages, all purchase types"
+  },
+  {
+    "id": 1455840,
+    "name": "Dorfromantik",
+    "summary": "Build peaceful landscapes one tile at a time.",
+    "description": "Place landscape tiles to create villages, forests, and rivers in this single-player puzzle game. Play at your own pace, complete placement tasks, or choose Quick Mode for a shorter session.",
+    "steamUrl": "https://store.steampowered.com/app/1455840/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1455840/header.jpg?t=1786951108",
+    "mood": [
+      "relaxing"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 29799,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-11-30",
+    "reviewScope": "All languages, all purchase types"
+  },
+  {
+    "id": 753640,
+    "name": "Outer Wilds",
+    "summary": "Explore a mysterious solar system caught in a time loop.",
+    "description": "Explore a changing solar system, follow clues, and uncover its mysteries in a single-player adventure. The time-loop structure supports shorter trips, while navigation and connecting discoveries reward close attention.",
+    "steamUrl": "https://store.steampowered.com/app/753640/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/079ae4a7ff4b5875adc5c63c4c0b84e5a3e6966b/header.jpg?t=1785424341",
+    "mood": [
+      "immersive"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 111207,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-11-30",
+    "reviewScope": "All languages, all purchase types"
+  },
+  {
+    "id": 1290000,
+    "name": "PowerWash Simulator",
+    "summary": "Wash away dirt at your own pace.",
+    "description": "Clean vehicles, buildings, and other spaces with a power washer. Play alone or with one friend in Career Mode. Groups can join Free Play on jobs the host has already completed. Cleaning progress lets you break larger jobs into shorter sessions.",
+    "steamUrl": "https://store.steampowered.com/app/1290000/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1290000/header.jpg?t=1795772985",
+    "mood": [
+      "relaxing"
+    ],
+    "time": [
+      "quick",
+      "hour",
+      "long"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 59089,
+    "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
   }
