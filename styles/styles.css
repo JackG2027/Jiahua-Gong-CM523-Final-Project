@@ -15,9 +15,11 @@
   color-scheme: dark;
 
   --background: #0f1a33;
-  --surface: #16233f;
+  --surface: #1b2b49;
+  --muted: #c1cbe0;
+  --border: #7386a5;
   --text: #f4f1ea;
-  --muted: #a9b4cc;
+
   --accent: #ffc53d;
 
   --relaxing: #3dd68c;
@@ -262,62 +264,96 @@ input {
 }
 
 
-/* ===== HOMEPAGE INTRO ===== */
+/* ===== HOMEPAGE LAYOUT ===== */
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+  padding-block: 5rem;
+}
 
 .intro {
-  max-width: 48rem;
-  padding-block: 5rem 2rem;
+  min-width: 0;
 }
 
 .intro h1 {
+  max-width: 10ch;
   margin: 0 0 1.5rem;
-  font-size: 4rem;
+  font-size: clamp(3.5rem, 6.5vw, 6rem);
+  line-height: 1;
 }
 
 .intro p {
-  max-width: 50ch;
+  max-width: 44ch;
   margin: 0 0 2rem;
+  color: var(--muted);
   font-size: 1.25rem;
 }
 
-
-/* ===== ABOUT AND HOW IT WORKS ===== */
-
-.content-page {
-  padding-block: 3rem;
+.intro .primary-link {
+  min-width: 12rem;
 }
 
-.content-page h1 {
-  margin: 0 0 1.5rem;
-  font-size: 3rem;
+.intro .intro-note {
+  margin: 1rem 0 0;
+  font-size: 1rem;
 }
 
-.content-page section {
-  margin-top: 2.5rem;
+/* ===== HOMEPAGE GAME PREVIEWS ===== */
+
+.home-previews {
+  min-width: 0;
 }
 
-.content-page h2 {
+.home-previews>h2 {
   margin: 0 0 1rem;
-  font-size: 2rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-.content-page p {
-  margin: 0 0 1rem;
+.home-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
-.content-page ol {
-  margin: 1rem 0 1.5rem;
-  padding-inline-start: 1.5rem;
+.home-preview-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
 }
 
-.content-page ol li+li {
-  margin-top: 0.5rem;
+.home-preview-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 460 / 215;
+  object-fit: contain;
+  background-color: var(--background);
 }
 
-.content-page>.primary-link {
-  margin-top: 1.5rem;
+.home-preview-copy {
+  padding: 1rem;
 }
 
+.home-preview-copy h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.home-preview-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
 
 /* ===== ABOUT: PROJECT DOCUMENTS ===== */
 
@@ -337,7 +373,7 @@ input {
   min-height: 7rem;
   height: 100%;
   padding: 1.25rem;
-  border: 1px solid var(--muted);
+  border: 1px solid var(--border);
   border-radius: 8px;
   background-color: var(--surface);
   color: var(--text);
@@ -511,7 +547,7 @@ input {
   flex-direction: column;
   height: 100%;
   padding: 1.5rem;
-  border: 1px solid var(--muted);
+  border: 1px solid var(--border);
   border-radius: 8px;
   background-color: var(--surface);
 }
@@ -664,7 +700,7 @@ input {
 .game-info {
   min-width: 0;
   padding: 1.5rem;
-  border: 1px solid var(--muted);
+  border: 1px solid var(--border);
   border-radius: 8px;
   background-color: var(--surface);
 }
@@ -709,19 +745,22 @@ input {
     padding-block: 1.5rem;
   }
 
-  .intro {
-    padding-block: 3rem 1rem;
-  }
-
-  .intro h1 {
-    font-size: 3rem;
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: 3rem;
   }
 
   .intro p {
     font-size: 1.125rem;
   }
 
-  .content-page {
+  .home-previews {
+    width: 100%;
+    max-width: 38rem;
+  }
+
+  Ï .content-page {
     padding-block: 2rem;
   }
 
@@ -800,6 +839,19 @@ input {
   }
 
   .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero {
+    padding-block: 2.5rem;
+  }
+
+  .intro .primary-link {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .home-preview-grid {
     grid-template-columns: 1fr;
   }
 }
