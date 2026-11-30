@@ -151,28 +151,6 @@ if (resultsList) {
   // ===== MATCH EXPLANATIONS =====
 
   function getMatchExplanation(game) {
-    const score = getMatchScore(game);
-
-    if (score === 4) {
-      return "Fits your time and effort.";
-    }
-
-    if (score === 3) {
-      return "Fits your time; effort differs.";
-    }
-
-    if (score === 1) {
-      return "Fits your effort; session length differs.";
-    }
-
-    return "Session length and effort differ.";
-  }
-
-  // ===== MATCH SCORING =====
-
-  function getMatchScore(game) {
-    let score = 0;
-
     const timeMatches =
       quizAnswers.time === "any" ||
       game.time.includes(quizAnswers.time);
@@ -181,136 +159,133 @@ if (resultsList) {
       quizAnswers.effort === "any" ||
       game.effort.includes(quizAnswers.effort);
 
+    if (timeMatches && effortMatches) {
+      return "Fits all four preferences.";
+    }
+
     if (timeMatches) {
-      score += 3;
+      return "Fits your mood, group size, and time; effort differs.";
     }
 
     if (effortMatches) {
-      score += 1;
+      return "Fits your mood, group size, and effort; session length differs.";
     }
 
-    return score;
+    return "Fits your mood and group size; session length and effort differ.";
   }
 
-  async function loadGames() {
-    if (
-      !quizAnswers.time ||
-      !quizAnswers.company ||
-      !quizAnswers.mood ||
-      !quizAnswers.effort
-    ) {
-      resultsStatus.textContent =
-        "Complete the quiz to get recommendations. Use Back to quiz to begin.";
-      return;
+  document.documentElement.dataset.mood = quizAnswers.mood;
+  resultsStatus.textContent = "Loading game information…";
+
+  try {
+    const response = await fetch("data/games.json");
+
+    if (!response.ok) {
+      throw new Error(`Game data request failed: ${response.status}`);
     }
 
-    document.documentElement.dataset.mood = quizAnswers.mood;
-    resultsStatus.textContent = "Loading game information…";
+    const games = await response.json();
 
-    try {
-      const response = await fetch("data/games.json");
+    if (!Array.isArray(games)) {
+      throw new Error("Game data must be an array.");
+    }
 
-      if (!response.ok) {
-        throw new Error(`Game data request failed: ${response.status}`);
+    const matchingGames = games.filter((game) => {
+      const moodMatches = game.mood.includes(quizAnswers.mood);
+
+      const companyMatches =
+        quizAnswers.company === "any" ||
+        game.company.includes(quizAnswers.company);
+
+      const enoughReviews = game.reviewCount >= 5000;
+
+      return (
+        moodMatches &&
+        companyMatches &&
+        enoughReviews &&
+        getMatchScore(game) > 2
+      );
+    });
+
+    matchingGames.sort((firstGame, secondGame) => {
+      const scoreDifference =
+        getMatchScore(secondGame) - getMatchScore(firstGame);
+
+      if (scoreDifference !== 0) {
+        return scoreDifference;
       }
 
-      const games = await response.json();
+      const nameDifference =
+        firstGame.name.localeCompare(secondGame.name);
 
-      if (!Array.isArray(games)) {
-        throw new Error("Game data must be an array.");
+      if (nameDifference !== 0) {
+        return nameDifference;
       }
 
-      const matchingGames = games.filter((game) => {
-        const moodMatches = game.mood.includes(quizAnswers.mood);
+      return firstGame.id - secondGame.id;
+    });
 
-        const companyMatches =
-          quizAnswers.company === "any" ||
-          game.company.includes(quizAnswers.company);
+    const displayedGames = matchingGames.slice(0, 3);
+    resultsList.replaceChildren();
 
-        const enoughReviews = game.reviewCount >= 5000;
+    displayedGames.forEach((game) => {
+      const card = cardTemplate.content.cloneNode(true);
 
-        return moodMatches && companyMatches && enoughReviews;
+
+      const image = card.querySelector(".game-image");
+
+      image.addEventListener("error", () => {
+        image.hidden = true;
       });
 
-      matchingGames.sort((firstGame, secondGame) => {
-        const scoreDifference =
-          getMatchScore(secondGame) - getMatchScore(firstGame);
-
-        if (scoreDifference !== 0) {
-          return scoreDifference;
-        }
-
-        const nameDifference =
-          firstGame.name.localeCompare(secondGame.name);
-
-        if (nameDifference !== 0) {
-          return nameDifference;
-        }
-
-        return firstGame.id - secondGame.id;
-      });
-
-      const displayedGames = matchingGames.slice(0, 3);
-      resultsList.replaceChildren();
-
-      displayedGames.forEach((game) => {
-        const card = cardTemplate.content.cloneNode(true);
-
-
-        const image = card.querySelector(".game-image");
-
-        image.addEventListener("error", () => {
-          image.hidden = true;
-        });
-
-        if (game.headerImage) {
-          image.src = game.headerImage;
-        } else {
-          image.hidden = true;
-        }
-
-        card.querySelector(".game-title").textContent = game.name;
-
-        card.querySelector(".game-summary").textContent = game.summary;
-
-        const score = getMatchScore(game);
-
-        card.querySelector(".game-match-reason").textContent =
-          `${score}/4 · ${getMatchExplanation(game)}`;
-
-        card.querySelector(".game-reviews").textContent =
-          `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
-
-        const detailsLink = card.querySelector(".game-details-link");
-
-        const detailsUrl = new URL(
-          "game-details.html",
-          window.location.href
-        );
-
-        detailsUrl.search = window.location.search;
-        detailsUrl.searchParams.set("id", game.id);
-
-        detailsLink.href = detailsUrl.href;
-
-        resultsList.append(card);
-      });
-
-      if (displayedGames.length === 0) {
-        resultsStatus.textContent =
-          "No games in our current collection match your mood and group size preferences with at least 5,000 reviews. Try changing your answers.";
+      if (game.headerImage) {
+        image.src = game.headerImage;
       } else {
-        resultsStatus.textContent = "";
+        image.hidden = true;
       }
-    } catch (error) {
+
+      card.querySelector(".game-title").textContent = game.name;
+      function getMatchScore
+      card.querySelector(".game-summary").textContent = game.summary;
+
+      const score = getMatchScore(game);
+
+      card.querySelector(".game-match-reason").textContent =
+        `${score}/4 · ${getMatchExplanation(game)}`;
+
+      card.querySelector(".game-reviews").textContent =
+        `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
+
+      const detailsLink = card.querySelector(".game-details-link");
+
+      const detailsUrl = new URL(
+        "game-details.html",
+        window.location.href
+      );
+
+      detailsUrl.search = window.location.search;
+      detailsUrl.searchParams.set("id", game.id);
+
+      detailsLink.href = detailsUrl.href;
+
+      resultsList.append(card);
+    });
+
+    if (displayedGames.length === 0) {
       resultsStatus.textContent =
-        "Game information could not be loaded. Please try refreshing the page.";
-
-      console.error("Unable to load games:", error);
+        "No games in our current collection match your mood and group size preferences with at least 5,000 reviews. Try changing your answers.";
+    } else {
+      resultsStatus.textContent = "";
     }
-  }
+  } catch (error) {
+    resultsStatus.textContent =
+      "Game information could not be loaded. Please try refreshing the page.";
 
-  loadGames();
+    console.error("Unable to load games:", error);
+  }
+}
+
+loadGames();
 }
 
 // ===== GAME DETAILS =====
