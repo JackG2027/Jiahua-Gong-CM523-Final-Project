@@ -42,7 +42,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 470363,
+    "reviewCount": 470365,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
@@ -89,7 +89,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 201749,
+    "reviewCount": 201754,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
@@ -136,7 +136,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 100389,
+    "reviewCount": 100388,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
@@ -183,7 +183,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 133243,
+    "reviewCount": 133246,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
@@ -231,8 +231,114 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 23122,
+    "reviewCount": 23125,
     "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-11-30",
+    "reviewScope": "All languages, all purchase types"
+  },
+  {
+    "id": 413150,
+    "name": "Stardew Valley",
+    "summary": "Grow a farm, explore, and unwind solo or with friends.",
+    "description": "Grow crops, fish, explore the mines, and build relationships in a small town. Play solo or share a farm with up to eight players online on PC.",
+    "steamUrl": "https://store.steampowered.com/app/413150/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
+    "mood": [
+      "relaxing",
+      "immersive"
+    ],
+    "time": [
+      "quick",
+      "hour",
+      "long"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 1055086,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-11-30",
+    "reviewScope": "All languages, all purchase types"
+  },
+  {
+    "id": 548430,
+    "name": "Deep Rock Galactic",
+    "summary": "Mine alien caves and survive together.",
+    "description": "Explore destructible caves, collect minerals, and fight alien swarms in co-op missions. Play alone with a robot companion or team up with friends in a party of up to four players.",
+    "steamUrl": "https://store.steampowered.com/app/548430/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/548430/37b58a6c4816ee60b0ca97cb6724d6e904c58c41/header.jpg?t=1794917410",
+    "mood": [
+      "energetic"
+    ],
+    "time": [
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium"
+    ],
+    "reviewCount": 385394,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-11-30",
+    "reviewScope": "All languages, all purchase types"
+  },
+  {
+    "id": 1145360,
+    "name": "Hades",
+    "summary": "Fast-paced solo battles through the Underworld.",
+    "description": "Fight through the Underworld in fast-paced single-player runs, choosing upgrades and uncovering the story between attempts.",
+    "steamUrl": "https://store.steampowered.com/app/1145360/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg?t=1758127023",
+    "mood": [
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 311541,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-11-30",
+    "reviewScope": "All languages, all purchase types"
+  },
+  {
+    "id": 730,
+    "name": "Counter-Strike 2",
+    "summary": "An online tactical shooter for focused team play.",
+    "description": "Compete in online five-a-side matches built around aiming, positioning, and teamwork. Queue alone to join a team, or play with friends in a party of up to five.",
+    "steamUrl": "https://store.steampowered.com/app/730/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
+    "mood": [
+      "competitive"
+    ],
+    "time": [
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 10010131,
+    "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-11-30",
     "reviewScope": "All languages, all purchase types"
   }
