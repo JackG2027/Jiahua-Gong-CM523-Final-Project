@@ -1080,6 +1080,18 @@ input {
     min-width: 0;
     padding-inline: 0.75rem;
   }
+
+    .results-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .results-reset-link {
+    align-self: flex-start;
+    margin-inline-start: 0;
+    padding-inline: 0;
+  }
 }
 
 /* ===== INTERACTION MOTION ===== */
