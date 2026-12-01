@@ -20,7 +20,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 470369,
+    "reviewCount": 470386,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -67,7 +67,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 201753,
+    "reviewCount": 201765,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -114,7 +114,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 100388,
+    "reviewCount": 100391,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -161,7 +161,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 133246,
+    "reviewCount": 133259,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -209,7 +209,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 23124,
+    "reviewCount": 23123,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -260,7 +260,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 1055090,
+    "reviewCount": 1055184,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -308,7 +308,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 385400,
+    "reviewCount": 385422,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -355,7 +355,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 311550,
+    "reviewCount": 311584,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -403,7 +403,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 10010200,
+    "reviewCount": 10010868,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -454,7 +454,7 @@
       "medium",
       "high"
     ],
-    "reviewCount": 417333,
+    "reviewCount": 417341,
     "reviewLabel": "Mostly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -503,7 +503,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 76414,
+    "reviewCount": 76419,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -552,7 +552,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 85701,
+    "reviewCount": 85705,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -599,7 +599,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 29799,
+    "reviewCount": 29800,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -646,7 +646,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 111208,
+    "reviewCount": 111236,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -696,7 +696,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 59089,
+    "reviewCount": 59090,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -720,6 +720,838 @@
         "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1290000/ss_49aeb7a5528416c4e830740f0258206ec04510e2.600x338.jpg?t=1795772985",
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1290000/ss_49aeb7a5528416c4e830740f0258206ec04510e2.1920x1080.jpg?t=1795772985",
         "alt": "Cleaning the front of a red steam locomotive in the desert."
+      }
+    ]
+  },
+  {
+    "id": 105600,
+    "name": "Terraria",
+    "summary": "Dig, build, craft, and explore a shared world.",
+    "description": "Explore a side-scrolling world, build shelters, craft equipment, and battle enemies and bosses. Play alone or share the adventure with friends online; building and exploration offer a different pace from combat.",
+    "steamUrl": "https://store.steampowered.com/app/105600/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg?t=1792530636",
+    "mood": [
+      "immersive",
+      "energetic"
+    ],
+    "time": [
+      "hour",
+      "long"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 1571795,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/ss_8c03886f214d2108cafca13845533eaa3d87d83f.600x338.jpg?t=1792530636",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/ss_8c03886f214d2108cafca13845533eaa3d87d83f.1920x1080.jpg?t=1792530636",
+        "alt": "Wooden houses and gardens in a sunny side-scrolling landscape."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/ss_9edd98caaf9357c2f40758f354475a56e356e8b0.600x338.jpg?t=1792530636",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/ss_9edd98caaf9357c2f40758f354475a56e356e8b0.1920x1080.jpg?t=1792530636",
+        "alt": "A character exploring a dark underground cavern with glowing objects."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/ss_75ea9a7e39eb34b40efa1e6dfd2536098dc4734b.600x338.jpg?t=1792530636",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/ss_75ea9a7e39eb34b40efa1e6dfd2536098dc4734b.1920x1080.jpg?t=1792530636",
+        "alt": "A character standing on a floating cloud island high above the ground."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/ss_782374517c1792debd74d24856203b876eba3a5d.600x338.jpg?t=1792530636",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/ss_782374517c1792debd74d24856203b876eba3a5d.1920x1080.jpg?t=1792530636",
+        "alt": "A character exploring a blue underground cave beside glowing pools."
+      }
+    ]
+  },
+  {
+    "id": 1135690,
+    "name": "Unpacking",
+    "summary": "Turn moving boxes into a comfortable home.",
+    "description": "Unpack possessions and arrange them across a series of homes in this single-player puzzle game. There are no timers, and the objects gradually reveal clues about the life of the person moving in.",
+    "steamUrl": "https://store.steampowered.com/app/1135690/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/header.jpg?t=1789426289",
+    "mood": [
+      "relaxing"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 41410,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_b32bfdd3f68e1f9e264bd37e10a464629ca034f8.600x338.jpg?t=1789426289",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_b32bfdd3f68e1f9e264bd37e10a464629ca034f8.1920x1080.jpg?t=1789426289",
+        "alt": "Moving boxes and scattered belongings in a small bedroom."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_9b358510285a4b70e446237de5996bc434415c01.600x338.jpg?t=1789426289",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_9b358510285a4b70e446237de5996bc434415c01.1920x1080.jpg?t=1789426289",
+        "alt": "A bedroom with a bunk bed, desk, and open moving boxes."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_8ad1858b98d2a04212a44b65ce2ae199e02a87cd.600x338.jpg?t=1789426289",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_8ad1858b98d2a04212a44b65ce2ae199e02a87cd.1920x1080.jpg?t=1789426289",
+        "alt": "Bathroom shelves and a bathtub ready to be filled with belongings."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_2066e90763952aac24e03657038977abcf1f7453.600x338.jpg?t=1789426289",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_2066e90763952aac24e03657038977abcf1f7453.1920x1080.jpg?t=1789426289",
+        "alt": "Kitchen counters, cupboards, and an open box of household items."
+      }
+    ]
+  },
+  {
+    "id": 433340,
+    "name": "Slime Rancher",
+    "summary": "Collect colourful slimes and build a ranch.",
+    "description": "Explore the Far, Far Range, collect slimes, grow food, and improve your ranch in a single-player adventure. Casual Mode removes the hostile Tarr slimes for a quieter experience, while the usual mode adds more threats to manage.",
+    "steamUrl": "https://store.steampowered.com/app/433340/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/header.jpg?t=1758651509",
+    "mood": [
+      "relaxing",
+      "immersive"
+    ],
+    "time": [
+      "hour",
+      "long"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "low",
+      "medium"
+    ],
+    "reviewCount": 159251,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/ss_5339a74c4563d40a1d8a5638db2a9ed59c5b883b.600x338.jpg?t=1758651509",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/ss_5339a74c4563d40a1d8a5638db2a9ed59c5b883b.1920x1080.jpg?t=1758651509",
+        "alt": "Pink slimes bouncing inside a fenced ranch enclosure."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/ss_58bea16c1d3147c47b0b36cef82008b949c18d97.600x338.jpg?t=1758651509",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/ss_58bea16c1d3147c47b0b36cef82008b949c18d97.1920x1080.jpg?t=1758651509",
+        "alt": "Pink cat-like slimes beside a rocky path and a vacuum tool."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/ss_d923566424cee1c6d82ccde7336b02057d3409fc.600x338.jpg?t=1758651509",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/ss_d923566424cee1c6d82ccde7336b02057d3409fc.1920x1080.jpg?t=1758651509",
+        "alt": "A vacuum tool aimed across a dark blue landscape."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/ss_633faaacb74e2da5baa356e0f18f9f73e777c4d2.600x338.jpg?t=1758651509",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/ss_633faaacb74e2da5baa356e0f18f9f73e777c4d2.1920x1080.jpg?t=1758651509",
+        "alt": "A vacuum tool lifting objects above grass near a ranch."
+      }
+    ]
+  },
+  {
+    "id": 2707930,
+    "name": "Palia",
+    "summary": "Craft, garden, and explore a shared fantasy world.",
+    "description": "Gather materials, fish, cook, decorate a home, and meet villagers in an online fantasy life simulation. Pursue your own activities or join friends in a party of up to four players.",
+    "steamUrl": "https://store.steampowered.com/app/2707930/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/9684b2812591bfafc0085adfd1e7128e9203385e/header.jpg?t=1778603601",
+    "mood": [
+      "relaxing",
+      "immersive"
+    ],
+    "time": [
+      "hour",
+      "long"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 45538,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/6752d60d70558b1635e4c4e20bc78f949a93a53d/ss_6752d60d70558b1635e4c4e20bc78f949a93a53d.600x338.jpg?t=1778603601",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/6752d60d70558b1635e4c4e20bc78f949a93a53d/ss_6752d60d70558b1635e4c4e20bc78f949a93a53d.1920x1080.jpg?t=1778603601",
+        "alt": "A character riding along a sunlit path toward village buildings."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/d2110664bb348384fd4ef6d7b7159893544ed2c8/ss_d2110664bb348384fd4ef6d7b7159893544ed2c8.600x338.jpg?t=1778603601",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/d2110664bb348384fd4ef6d7b7159893544ed2c8/ss_d2110664bb348384fd4ef6d7b7159893544ed2c8.1920x1080.jpg?t=1778603601",
+        "alt": "A character beside a chest in a leafy village courtyard."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/daf3295808c15c3e7e5791308121b4d1369f3d19/ss_daf3295808c15c3e7e5791308121b4d1369f3d19.600x338.jpg?t=1778603601",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/daf3295808c15c3e7e5791308121b4d1369f3d19/ss_daf3295808c15c3e7e5791308121b4d1369f3d19.1920x1080.jpg?t=1778603601",
+        "alt": "A character inside a decorated home with patterned floors."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/f8b8298d4e9558f87b62be9d4eae718a3331c5c9/ss_f8b8298d4e9558f87b62be9d4eae718a3331c5c9.600x338.jpg?t=1778603601",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/f8b8298d4e9558f87b62be9d4eae718a3331c5c9/ss_f8b8298d4e9558f87b62be9d4eae718a3331c5c9.1920x1080.jpg?t=1778603601",
+        "alt": "An overhead view of a house and gardens surrounded by trees."
+      }
+    ]
+  },
+  {
+    "id": 1794680,
+    "name": "Vampire Survivors",
+    "summary": "Survive swarms with automatic attacks and upgrades.",
+    "description": "Move through waves of creatures while weapons attack automatically, then choose upgrades as you level up. Play alone or in local co-op with up to four players. Automatic attacks simplify the controls, but surviving still requires attention and movement.",
+    "steamUrl": "https://store.steampowered.com/app/1794680/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/2ca07b690dde645771125ed9d9206c4c5fde4dd4/header.jpg?t=1794307910",
+    "mood": [
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium"
+    ],
+    "reviewCount": 268948,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/ss_6c55afe36be2a7784bf18cb9b3218321ae2d10e5.600x338.jpg?t=1794307910",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/ss_6c55afe36be2a7784bf18cb9b3218321ae2d10e5.1920x1080.jpg?t=1794307910",
+        "alt": "A survivor surrounded by dense waves of creatures on a grassy field."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/ss_6105ad3d6af52593c31d915bf39e91512611ea8e.600x338.jpg?t=1794307910",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/ss_6105ad3d6af52593c31d915bf39e91512611ea8e.1920x1080.jpg?t=1794307910",
+        "alt": "A survivor fighting enemies in a long indoor hall."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/ss_054159adc52856d066d48bda02866da524c43439.600x338.jpg?t=1794307910",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/ss_054159adc52856d066d48bda02866da524c43439.1920x1080.jpg?t=1794307910",
+        "alt": "Bright attacks and crowds of enemies filling a blue arena."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/ss_01ec75b8055dbaa6895a0be127508ff569917a1e.600x338.jpg?t=1794307910",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/ss_01ec75b8055dbaa6895a0be127508ff569917a1e.1920x1080.jpg?t=1794307910",
+        "alt": "Beams of light crossing an arena crowded with enemies."
+      }
+    ]
+  },
+  {
+    "id": 632360,
+    "name": "Risk of Rain 2",
+    "summary": "Build powerful combinations while fighting alien hordes.",
+    "description": "Fight through changing stages, collect items, and combine their effects as enemies become stronger over time. Play solo or team up with up to three friends online. Runs can become long and demand sustained attention.",
+    "steamUrl": "https://store.steampowered.com/app/632360/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/header.jpg?t=1791475448",
+    "mood": [
+      "energetic"
+    ],
+    "time": [
+      "hour",
+      "long"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 357870,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/ss_2bb49071317f7b241a527cf6e7aabd2cb6af055b.600x338.jpg?t=1791475448",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/ss_2bb49071317f7b241a527cf6e7aabd2cb6af055b.1920x1080.jpg?t=1791475448",
+        "alt": "An armoured character on a grassy alien landscape."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/ss_328d6fcb223f848c2a1047bb86702c4175d92317.600x338.jpg?t=1791475448",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/ss_328d6fcb223f848c2a1047bb86702c4175d92317.1920x1080.jpg?t=1791475448",
+        "alt": "A survivor aiming toward enemies near blue stone platforms."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/ss_dc777b5c583794c99440b196cd1d26884fb1720b.600x338.jpg?t=1791475448",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/ss_dc777b5c583794c99440b196cd1d26884fb1720b.1920x1080.jpg?t=1791475448",
+        "alt": "A survivor exploring a forested landscape beneath an orange sky."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/ss_85548e86c50ff654c6a49235ea686a956f8ee9ec.600x338.jpg?t=1791475448",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/ss_85548e86c50ff654c6a49235ea686a956f8ee9ec.1920x1080.jpg?t=1791475448",
+        "alt": "A survivor crossing grassy terrain beneath large stone arches."
+      }
+    ]
+  },
+  {
+    "id": 550,
+    "name": "Left 4 Dead 2",
+    "summary": "Survive zombie campaigns with a team.",
+    "description": "Travel through zombie-filled campaign chapters as one of four survivors. Play alone with AI teammates or join friends online in a team of up to four. A single chapter can fit a shorter session, while complete campaigns take longer.",
+    "steamUrl": "https://store.steampowered.com/app/550/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg?t=1772742214",
+    "mood": [
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 1072279,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/ss_2eae29fbdfe8e5e8999b96d8bb28c5db70507968.600x338.jpg?t=1772742214",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/ss_2eae29fbdfe8e5e8999b96d8bb28c5db70507968.1920x1080.jpg?t=1772742214",
+        "alt": "Survivors confronting a crowd of infected people at night."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/ss_6ec4ee04d4924b099e25ce79f3d6571c3b623b3b.600x338.jpg?t=1772742214",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/ss_6ec4ee04d4924b099e25ce79f3d6571c3b623b3b.1920x1080.jpg?t=1772742214",
+        "alt": "Three survivors holding weapons in a foggy outdoor area."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/ss_73ad69168a263ce585e4823d9607d901719ca3c5.600x338.jpg?t=1772742214",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/ss_73ad69168a263ce585e4823d9607d901719ca3c5.1920x1080.jpg?t=1772742214",
+        "alt": "Survivors facing infected people in a swamp settlement."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/ss_67275710127ce20b62015718dbf84147fde7fc17.600x338.jpg?t=1772742214",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/ss_67275710127ce20b62015718dbf84147fde7fc17.1920x1080.jpg?t=1772742214",
+        "alt": "A survivor firing from a bridge beneath a tall metal tower."
+      }
+    ]
+  },
+  {
+    "id": 204360,
+    "name": "Castle Crashers",
+    "summary": "A colourful arcade adventure for solo or co-op play.",
+    "description": "Fight through side-scrolling levels, collect weapons, and develop your character. Play alone or with up to four players in local or online co-op. The regular adventure offers short stages; harder modes demand more precision.",
+    "steamUrl": "https://store.steampowered.com/app/204360/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204360/header.jpg?t=1764096331",
+    "mood": [
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium"
+    ],
+    "reviewCount": 141778,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204360/ss_aa619ba113280fd78ddb6a6c36a435a1bd673773.600x338.jpg?t=1764096331",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204360/ss_aa619ba113280fd78ddb6a6c36a435a1bd673773.1920x1080.jpg?t=1764096331",
+        "alt": "Colourful knights fighting a large enemy beside wooden walls."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204360/ss_bc95c01b383d89fea75ccc9c661c66f9d56b8330.600x338.jpg?t=1764096331",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204360/ss_bc95c01b383d89fea75ccc9c661c66f9d56b8330.1920x1080.jpg?t=1764096331",
+        "alt": "Knights confronting a crowd of enemies in a wooden arena."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204360/ss_9cf7ff6ba267da33e140f66c29f50fd2ed391da2.600x338.jpg?t=1764096331",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204360/ss_9cf7ff6ba267da33e140f66c29f50fd2ed391da2.1920x1080.jpg?t=1764096331",
+        "alt": "Four knights battling enemies in a dark forest."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204360/ss_2f53c16cb83d492cae0421ca090d2591f863e448.600x338.jpg?t=1764096331",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204360/ss_2f53c16cb83d492cae0421ca090d2591f863e448.1920x1080.jpg?t=1764096331",
+        "alt": "Knights and small creatures fighting on a sandy battlefield."
+      }
+    ]
+  },
+  {
+    "id": 1361510,
+    "name": "Teenage Mutant Ninja Turtles: Shredder's Revenge",
+    "summary": "Team up for colourful arcade brawls.",
+    "description": "Fight the Foot Clan across side-scrolling stages inspired by the Teenage Mutant Ninja Turtles cartoons. Play alone or with up to six players in local or online co-op. Individual stages suit shorter sessions.",
+    "steamUrl": "https://store.steampowered.com/app/1361510/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361510/header.jpg?t=1782982752",
+    "mood": [
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium"
+    ],
+    "reviewCount": 15154,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361510/ss_b02e0168a86d43489e65f8be98cd001f7c0491f0.600x338.jpg?t=1782982752",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361510/ss_b02e0168a86d43489e65f8be98cd001f7c0491f0.1920x1080.jpg?t=1782982752",
+        "alt": "The Ninja Turtles fighting enemies on a busy city street."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361510/ss_7ca10cb8a7de33eb53af128d333d2dd1a65bec27.600x338.jpg?t=1782982752",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361510/ss_7ca10cb8a7de33eb53af128d333d2dd1a65bec27.1920x1080.jpg?t=1782982752",
+        "alt": "A group of heroes battling beside a city sidewalk."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361510/ss_fc85a357383fc35dc1e63c87af8a7e7e7834770e.600x338.jpg?t=1782982752",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361510/ss_fc85a357383fc35dc1e63c87af8a7e7e7834770e.1920x1080.jpg?t=1782982752",
+        "alt": "Heroes fighting Foot Clan enemies inside a television studio."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361510/ss_b1a1570b341f0db716715b6cca5ba271c66d00b7.600x338.jpg?t=1782982752",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361510/ss_b1a1570b341f0db716715b6cca5ba271c66d00b7.1920x1080.jpg?t=1782982752",
+        "alt": "The Ninja Turtles and their allies confronting enemies in a dark room."
+      }
+    ]
+  },
+  {
+    "id": 570,
+    "name": "Dota 2",
+    "summary": "Deep tactical competition in five-player teams.",
+    "description": "Choose a hero and compete in online five-a-side matches that combine teamwork, positioning, and item choices. Join matchmaking alone or bring friends. Full matches require focused play, and their length can vary considerably.",
+    "steamUrl": "https://store.steampowered.com/app/570/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1791407503",
+    "mood": [
+      "competitive"
+    ],
+    "time": [
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 2840962,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_ad8eee787704745ccdecdfde3a5cd2733704898d.600x338.jpg?t=1791407503",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_ad8eee787704745ccdecdfde3a5cd2733704898d.1920x1080.jpg?t=1791407503",
+        "alt": "Heroes battling around a glowing purple dome."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_7ab506679d42bfc0c0e40639887176494e0466d9.600x338.jpg?t=1791407503",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_7ab506679d42bfc0c0e40639887176494e0466d9.1920x1080.jpg?t=1791407503",
+        "alt": "A hero moving across a dark stone lane near defensive structures."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_c9118375a2400278590f29a3537769c986ef6e39.600x338.jpg?t=1791407503",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_c9118375a2400278590f29a3537769c986ef6e39.1920x1080.jpg?t=1791407503",
+        "alt": "Heroes and units gathering beside stone steps in a green landscape."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_f9ebafedaf2d5cfb80ef1f74baa18eb08cad6494.600x338.jpg?t=1791407503",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_f9ebafedaf2d5cfb80ef1f74baa18eb08cad6494.1920x1080.jpg?t=1791407503",
+        "alt": "A group of heroes and units moving through a bright base area."
+      }
+    ]
+  },
+  {
+    "id": 440,
+    "name": "Team Fortress 2",
+    "summary": "Choose a class and jump into team-based battles.",
+    "description": "Choose from nine classes and compete in objective-based online matches. Join casual games alone or with friends. Short visits suit casual play, while learning class roles, aiming, and coordinating with teammates can take more focus.",
+    "steamUrl": "https://store.steampowered.com/app/440/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
+    "mood": [
+      "competitive",
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 1264824,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/0000002574.600x338.jpg?t=1757348372",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/0000002574.1920x1080.jpg?t=1757348372",
+        "alt": "An Engineer and teammates beside a sentry gun outside wooden buildings."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/0000002576.600x338.jpg?t=1757348372",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/0000002576.1920x1080.jpg?t=1757348372",
+        "alt": "A Heavy firing a minigun with a Medic standing behind him."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/0000002580.600x338.jpg?t=1757348372",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/0000002580.1920x1080.jpg?t=1757348372",
+        "alt": "A Soldier airborne above a sandy battlefield."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/0000002581.600x338.jpg?t=1757348372",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/0000002581.1920x1080.jpg?t=1757348372",
+        "alt": "A Sniper holding a rifle with a Spy nearby inside a building."
+      }
+    ]
+  },
+  {
+    "id": 207140,
+    "name": "SpeedRunners",
+    "summary": "Race, jump, and grapple to stay on screen.",
+    "description": "Race against up to three opponents, using grappling hooks, shortcuts, and power-ups to avoid being eliminated. Play alone against bots or with others locally or online. Short races reward quick reactions and route knowledge.",
+    "steamUrl": "https://store.steampowered.com/app/207140/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/header.jpg?t=1785515932",
+    "mood": [
+      "competitive",
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium"
+    ],
+    "reviewCount": 37231,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/ss_abffe8a3421836849b3c11ec5d04b469e23f8569.600x338.jpg?t=1785515932",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/ss_abffe8a3421836849b3c11ec5d04b469e23f8569.1920x1080.jpg?t=1785515932",
+        "alt": "Four runners racing through a dark platform course."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/ss_73d9c1e6158ad8da10d87d57f7887845e7f88d6f.600x338.jpg?t=1785515932",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/ss_73d9c1e6158ad8da10d87d57f7887845e7f88d6f.1920x1080.jpg?t=1785515932",
+        "alt": "Runners jumping between platforms in a brown industrial course."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/ss_acc4042e5a39a80147b24259f167fe6d83ae1bd5.600x338.jpg?t=1785515932",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/ss_acc4042e5a39a80147b24259f167fe6d83ae1bd5.1920x1080.jpg?t=1785515932",
+        "alt": "Runners navigating a yellow course with ramps and obstacles."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/ss_50d5ce858ad67550755ef98d21bb237ef458ec98.600x338.jpg?t=1785515932",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/ss_50d5ce858ad67550755ef98d21bb237ef458ec98.1920x1080.jpg?t=1785515932",
+        "alt": "Runners racing across platforms beneath an orange sky."
+      }
+    ]
+  },
+  {
+    "id": 386940,
+    "name": "Ultimate Chicken Horse",
+    "summary": "Build the obstacle course, then try to survive it.",
+    "description": "Place platforms and traps, then race to the finish across the course everyone helped build. Play with up to four players locally or online. You can join public online lobbies on your own; the main party mode is multiplayer.",
+    "steamUrl": "https://store.steampowered.com/app/386940/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/header.jpg?t=1765298731",
+    "mood": [
+      "competitive",
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium"
+    ],
+    "reviewCount": 53985,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/ss_37241b90656a823b63934ee996bb81efd9fc8468.600x338.jpg?t=1765298731",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/ss_37241b90656a823b63934ee996bb81efd9fc8468.1920x1080.jpg?t=1765298731",
+        "alt": "Animal characters jumping between platforms beside a large wave."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/ss_808712896e499b291b913abf5cf30c736f0d6ea0.600x338.jpg?t=1765298731",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/ss_808712896e499b291b913abf5cf30c736f0d6ea0.1920x1080.jpg?t=1765298731",
+        "alt": "Animal characters navigating traps in a warehouse course."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/ss_eebaadf226741a95895e07edebab32b9416aa20b.600x338.jpg?t=1765298731",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/ss_eebaadf226741a95895e07edebab32b9416aa20b.1920x1080.jpg?t=1765298731",
+        "alt": "Animal characters crossing a course filled with moving platforms and hazards."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/ss_c69d36aea0cc8e9a6168734104efdd34ef14ebd4.600x338.jpg?t=1765298731",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/ss_c69d36aea0cc8e9a6168734104efdd34ef14ebd4.1920x1080.jpg?t=1765298731",
+        "alt": "Animal characters jumping between platforms on a sandy pyramid course."
+      }
+    ]
+  },
+  {
+    "id": 264710,
+    "name": "Subnautica",
+    "summary": "Explore and survive beneath an alien ocean.",
+    "description": "Dive through an alien ocean, collect resources, craft equipment, and build underwater bases. This single-player survival adventure combines discovery with resource management and encounters with dangerous wildlife.",
+    "steamUrl": "https://store.steampowered.com/app/264710/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg?t=1777456112",
+    "mood": [
+      "immersive"
+    ],
+    "time": [
+      "hour",
+      "long"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 384425,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/ss_e182b6b20bb797500f9f63c561586d920d44e37c.600x338.jpg?t=1777456112",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/ss_e182b6b20bb797500f9f63c561586d920d44e37c.1920x1080.jpg?t=1777456112",
+        "alt": "A diver using a handheld tool above a colourful underwater reef."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/ss_970a13f246e33e0df26d93baf9f8e975732adb4b.600x338.jpg?t=1777456112",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/ss_970a13f246e33e0df26d93baf9f8e975732adb4b.1920x1080.jpg?t=1777456112",
+        "alt": "A vehicle cockpit overlooking glowing lava in a deep underwater cavern."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/ss_cebc378d2f7bc78978c21db4e3c5e12ccd067349.600x338.jpg?t=1777456112",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/ss_cebc378d2f7bc78978c21db4e3c5e12ccd067349.1920x1080.jpg?t=1777456112",
+        "alt": "An illuminated underwater base with connected rooms and walkways."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/ss_f0eeabe108c2bc2b3e370b9828fb280035b50db2.600x338.jpg?t=1777456112",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/ss_f0eeabe108c2bc2b3e370b9828fb280035b50db2.1920x1080.jpg?t=1777456112",
+        "alt": "A vehicle cockpit overlooking underwater structures and marine life."
+      }
+    ]
+  },
+  {
+    "id": 1332010,
+    "name": "Stray",
+    "summary": "Explore a mysterious city through a cat’s eyes.",
+    "description": "Explore a forgotten cybercity as a stray cat, solve environmental puzzles, and meet its robotic inhabitants. This single-player story includes quieter exploration alongside chase sequences that require movement and timing.",
+    "steamUrl": "https://store.steampowered.com/app/1332010/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/71daca1910d664d31240b9623a495e0c0828807f/header.jpg?t=1785424330",
+    "mood": [
+      "immersive"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "medium"
+    ],
+    "reviewCount": 181080,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/ss_88e209a90c2039fa76bca6fa08c641365be38d50.600x338.jpg?t=1785424330",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/ss_88e209a90c2039fa76bca6fa08c641365be38d50.1920x1080.jpg?t=1785424330",
+        "alt": "A cat standing in a narrow city street lit by colourful neon signs."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/ss_e8f0cbd5efdba352e89c4cfcee3fe991a1e1be8a.600x338.jpg?t=1785424330",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/ss_e8f0cbd5efdba352e89c4cfcee3fe991a1e1be8a.1920x1080.jpg?t=1785424330",
+        "alt": "A cat jumping between rooftops in a tall enclosed city."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/ss_3fdd04a5418293864bf82d33c75f833121e63804.600x338.jpg?t=1785424330",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/ss_3fdd04a5418293864bf82d33c75f833121e63804.1920x1080.jpg?t=1785424330",
+        "alt": "A cat walking past a brightly lit shop window and a parked bicycle."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/ss_a697971e484b3deef50153a13f2afd0539347d23.600x338.jpg?t=1785424330",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/ss_a697971e484b3deef50153a13f2afd0539347d23.1920x1080.jpg?t=1785424330",
+        "alt": "A cat sitting in a dark alley beneath glowing red signs."
+      }
+    ]
+  },
+  {
+    "id": 501300,
+    "name": "What Remains of Edith Finch",
+    "summary": "Explore a family’s history through unusual short stories.",
+    "description": "Explore the Finch family home and experience a series of short, imaginative stories about its former residents. This single-player narrative adventure focuses on discovery rather than challenging combat, though its themes include death and loss.",
+    "steamUrl": "https://store.steampowered.com/app/501300/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501300/header.jpg?t=1785424558",
+    "mood": [
+      "immersive"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 53957,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501300/ss_5e17b98cf2effabcb74aedc537ef3d68578b5c66.600x338.jpg?t=1785424558",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501300/ss_5e17b98cf2effabcb74aedc537ef3d68578b5c66.1920x1080.jpg?t=1785424558",
+        "alt": "A brightly coloured miniature kingdom beside a dim room."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501300/ss_b33a742463deb8564a382e1744febceaa91a5bab.600x338.jpg?t=1785424558",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501300/ss_b33a742463deb8564a382e1744febceaa91a5bab.1920x1080.jpg?t=1785424558",
+        "alt": "A room filled with framed photographs beside an open doorway."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501300/ss_cc50bb10f1858d16a4df684f4dd264bda5d432ba.600x338.jpg?t=1785424558",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501300/ss_cc50bb10f1858d16a4df684f4dd264bda5d432ba.1920x1080.jpg?t=1785424558",
+        "alt": "Characters standing in a warmly lit royal hall."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501300/ss_77ebb61562a25dbcd0c4cc1c5090b76a76a055b2.600x338.jpg?t=1785424558",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501300/ss_77ebb61562a25dbcd0c4cc1c5090b76a76a055b2.1920x1080.jpg?t=1785424558",
+        "alt": "A character working beside a conveyor in a dark room."
+      }
+    ]
+  },
+  {
+    "id": 1426210,
+    "name": "It Takes Two",
+    "summary": "A varied adventure built for exactly two players.",
+    "description": "Work together through platforming challenges, puzzles, and changing abilities in a story about two people transformed into dolls. Requires exactly two players, either in local split-screen or online co-op; it cannot be played solo.",
+    "steamUrl": "https://store.steampowered.com/app/1426210/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1777395376",
+    "mood": [
+      "immersive",
+      "energetic"
+    ],
+    "time": [
+      "hour",
+      "long"
+    ],
+    "company": [
+      "duo"
+    ],
+    "effort": [
+      "medium"
+    ],
+    "reviewCount": 275961,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-01",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/ss_3e59753eefaba9a7704a18e902b48e8d38e95e0b.600x338.jpg?t=1777395376",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/ss_3e59753eefaba9a7704a18e902b48e8d38e95e0b.1920x1080.jpg?t=1777395376",
+        "alt": "Two small characters standing beside a television displaying a bar chart."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/ss_fdac523e3ea4d2f32a44449bb8c224857563bd7d.600x338.jpg?t=1777395376",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/ss_fdac523e3ea4d2f32a44449bb8c224857563bd7d.1920x1080.jpg?t=1777395376",
+        "alt": "A split-screen view of two players facing a fiery challenge."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/ss_a15164ddd357ab3c0b2aff575a6b215b2d91b406.600x338.jpg?t=1777395376",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/ss_a15164ddd357ab3c0b2aff575a6b215b2d91b406.1920x1080.jpg?t=1777395376",
+        "alt": "Two characters riding large frogs beside a wooden sign."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/ss_d7a931229cbf1cc25975bb5860cbde5b9bbc826a.600x338.jpg?t=1777395376",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/ss_d7a931229cbf1cc25975bb5860cbde5b9bbc826a.1920x1080.jpg?t=1777395376",
+        "alt": "Two characters exploring a colourful garden with giant plants."
       }
     ]
   }
