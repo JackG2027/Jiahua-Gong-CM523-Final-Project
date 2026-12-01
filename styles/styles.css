@@ -458,11 +458,6 @@ input {
   color: var(--text);
 }
 
-.quiz-progress a.is-complete {
-  border-bottom-color: var(--accent);
-  color: var(--text);
-}
-
 .quiz-progress a.is-complete::before {
   content: "✓";
   border-color: var(--accent);
@@ -698,7 +693,7 @@ input {
   padding-block: 3rem;
 }
 
-.game-details-content>h1 {
+.game-details-page > .game-title {
   margin: 0 0 2rem;
   font-size: 3rem;
 }
@@ -880,6 +875,12 @@ input {
   border-color: var(--border);
   color: var(--muted);
   cursor: default;
+}
+
+/* ===== INFORMATION PAGES ===== */
+
+.content-page {
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 768px) {

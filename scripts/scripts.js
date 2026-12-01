@@ -486,6 +486,11 @@ if (resultsList) {
 
         detailsLink.href = detailsUrl.href;
 
+        detailsLink.setAttribute(
+          "aria-label",
+          `View game details: ${game.name}`
+        );
+
         resultsList.append(card);
       });
 
@@ -542,7 +547,7 @@ if (detailsContainer) {
   const detailsStatus = document.querySelector("#game-details-status");
   const detailsTemplate = document.querySelector("#game-details-template");
   const backLink = document.querySelector("#back-to-results");
-
+  const detailsTitle = document.querySelector("#game-details-title");
   const detailsParams = new URLSearchParams(window.location.search);
   const gameId = Number(detailsParams.get("id"));
 
@@ -586,7 +591,7 @@ if (detailsContainer) {
 
       const content = detailsTemplate.content.cloneNode(true);
 
-      content.querySelector(".game-title").textContent = game.name;
+      detailsTitle.textContent = game.name;
       content.querySelector(".game-description").textContent =
         game.description;
 
