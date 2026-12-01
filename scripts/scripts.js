@@ -680,7 +680,7 @@ if (detailsContainer) {
 
       const steamLink = content.querySelector(".game-steam-link");
       steamLink.href = game.steamUrl;
-      steamLink.textContent = `View ${game.name} on Steam`;
+      steamLink.textContent = "View on Steam";
 
       detailsContainer.replaceChildren(content);
       detailsStatus.textContent = "";
