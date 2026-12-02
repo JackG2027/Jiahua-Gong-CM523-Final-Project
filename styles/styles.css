@@ -624,15 +624,34 @@ button:disabled {
   opacity: 1;
 }
 /* Character-select dimming: once a choice is locked in, the other
-   cards step back. 0.72 keeps every label at large-text contrast
-   (3:1+) and the radio rings at 3:1, so they still read as clickable.
+   cards step back hard. They fade to 0.66 and lose most of their
+   colour, which keeps every 20px bold label at 3:1 or better (the
+   mood names are the lowest, at about 3.5:1). Their radio circles shrink
+   and fade further, while the picked circle gains a soft halo.
    Hover or focus brings a card back to full strength. */
 .quiz-options:has(input:checked) .quiz-option:not(:has(input:checked)) {
-  opacity: 0.72;
+  opacity: 0.66;
+  filter: saturate(0.3);
+}
+.quiz-options:has(input:checked)
+  .quiz-option:not(:has(input:checked))
+  input[type="radio"] {
+  opacity: 0.6;
+  transform: scale(0.82);
 }
 .quiz-options:has(input:checked) .quiz-option:not(:has(input:checked)):hover,
 .quiz-options:has(input:checked) .quiz-option:not(:has(input:checked)):focus-within {
   opacity: 1;
+  filter: none;
+}
+.quiz-options:has(input:checked)
+  .quiz-option:not(:has(input:checked)):is(:hover, :focus-within)
+  input[type="radio"] {
+  opacity: 1;
+  transform: none;
+}
+.quiz-option input[type="radio"]:checked {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--option-colour) 28%, transparent);
 }
 /* Keep real radios; CSS replaces only their visual appearance. */
 .quiz-option input[type="radio"] {
@@ -1098,6 +1117,12 @@ button:disabled {
   padding-block: var(--space-24);
   overflow-wrap: anywhere;
 }
+/* The intro stays in view while the reading column scrolls past it,
+   so the left column never sits empty. */
+.page-intro {
+  position: sticky;
+  top: var(--space-8);
+}
 .page-intro h1 {
   margin-bottom: var(--space-6);
   font-size: 4rem;
@@ -1129,22 +1154,78 @@ button:disabled {
 .reading-content > .primary-link {
   margin-top: var(--space-8);
 }
-.question-guide {
+/* How it works: the homepage's stage path turned vertical, so the
+   four stages look the same here as they do on the way in. */
+.stage-guide {
+  position: relative;
   display: grid;
-  gap: var(--space-4);
-  margin: var(--space-6) 0;
-  padding-left: var(--space-6);
+  gap: var(--space-6);
+  margin: var(--space-6) 0 var(--space-8);
+  padding: 0;
+  list-style: none;
 }
-.question-guide li {
-  padding-left: var(--space-2);
+/* Each stage draws the track down to the next node's centre, so the
+   line stops at the last node however long its text runs. */
+.stage-guide li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  bottom: calc(-1 * (var(--space-6) + 1.25rem));
+  left: calc(1.25rem - 1.5px);
+  width: 3px;
+  background: var(--border);
 }
-.question-guide li::marker {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.stage-guide li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: var(--space-4);
+  align-items: start;
 }
-.question-guide strong {
+.stage-guide .stage-node {
+  position: relative;
+  z-index: 1;
+}
+.stage-guide li:first-child .stage-node {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--background);
+}
+.stage-guide li > div {
+  padding-top: 0.5rem;
+}
+.stage-guide .stage-name {
   display: block;
   margin-bottom: var(--space-1);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.stage-guide p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+/* After the quiz: three short steps, each topped with a segment of
+   the quiz's progress bar. */
+.next-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-6);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.next-steps li {
+  padding-top: var(--space-4);
+  border-top: 3px solid var(--border);
+}
+.next-steps strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: 1.125rem;
+}
+.next-steps p {
+  color: var(--muted);
+  font-size: 1rem;
 }
 .document-grid {
   margin: var(--space-6) 0 0;
@@ -1201,6 +1282,40 @@ button:disabled {
     background-color: color-mix(in srgb, var(--option-colour) 12%, transparent);
   }
 }
+/* Stage enter: the node pops in and sends out a ring of accent. */
+@keyframes stage-node-enter {
+  0% {
+    transform: scale(0.55);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  55% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+/* The current stage's charged track draws in from the left. */
+@keyframes stage-track-charge {
+  from {
+    background-size: 0% 3px, 0% 3px;
+  }
+  to {
+    background-size: 0% 3px, 100% 3px;
+  }
+}
+/* Stage cleared: the check pops in once the bar has filled. */
+@keyframes stage-check-in {
+  from {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .quiz-question.is-entering .quiz-options {
     animation: quiz-options-enter 240ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -1224,7 +1339,8 @@ button:disabled {
       border-color 160ms ease,
       box-shadow 160ms ease,
       transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 400ms ease;
+      opacity 400ms ease,
+      filter 400ms ease;
   }
   .quiz-option:has(input:checked),
   .quiz-option:hover,
@@ -1235,7 +1351,8 @@ button:disabled {
       border-color 160ms ease,
       box-shadow 160ms ease,
       transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 160ms ease;
+      opacity 160ms ease,
+      filter 160ms ease;
   }
   /* Press: the card gives a little under the pointer, so the
      lock-in below rises out of a real press. */
@@ -1259,6 +1376,15 @@ button:disabled {
   .quiz-option:not(:has(input:checked)) .option-selected {
     transition: none;
   }
+  /* Unpicked circles shrink and fade with their cards; the picked
+     circle's halo arrives with the lock-in. */
+  .quiz-option input[type="radio"] {
+    transition:
+      border-color 160ms ease,
+      box-shadow 200ms ease,
+      opacity 400ms ease,
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
   /* The radio dot pops in with a slight overshoot. */
   .quiz-option input[type="radio"]::before {
     transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1266,12 +1392,26 @@ button:disabled {
   .quiz-progress a {
     transition:
       color 160ms ease,
-      background-size 480ms cubic-bezier(0.16, 1, 0.3, 1);
+      background-size 640ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   /* The XP bar fills as a result of the pick, a beat after the
-     card locks in. */
+     card locks in, and the check lands once it is full. */
   .quiz-progress a.is-complete {
     transition-delay: 0ms, 140ms;
+  }
+  .quiz-progress a.is-complete::after {
+    animation: stage-check-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 420ms
+      both;
+  }
+  /* Moving to a stage: its node pops with a ring, and its charged
+     track draws in toward the next stage. */
+  .quiz-progress a[aria-current="step"]::before {
+    animation: stage-node-enter 560ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  /* No fill mode: once the charge ends it lets go of background-size,
+     so the XP fill transition still runs when the stage is cleared. */
+  .quiz-progress a[aria-current="step"]:not(.is-complete) {
+    animation: stage-track-charge 700ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1304,6 +1444,17 @@ button:disabled {
   }
   .game-details-layout {
     gap: var(--space-8);
+  }
+}
+/* Below 900px the stage map is too narrow to sit beside the headline:
+   its nodes crowd and the stage names collide, so the hero stacks. */
+@media (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+  .home-intro h1 {
+    max-width: none;
   }
 }
 @media (max-width: 768px) {
@@ -1446,6 +1597,9 @@ button:disabled {
     gap: var(--space-12);
     padding-block: var(--space-12);
   }
+  .page-intro {
+    position: static;
+  }
   .page-intro h1 {
     font-size: 3rem;
   }
@@ -1518,12 +1672,17 @@ button:disabled {
 }
 @media (forced-colors: active) {
   /* The stage track is a drawn line; keep it visible. */
-  .stage-path::before {
+  .stage-path::before,
+  .stage-guide li::before {
     background: CanvasText;
     forced-color-adjust: none;
   }
-  .stage-path li:first-child .stage-node {
+  .stage-path li:first-child .stage-node,
+  .stage-guide li:first-child .stage-node {
     border-color: Highlight;
+  }
+  .next-steps li {
+    border-top-color: CanvasText;
   }
   .quiz-option input[type="radio"] {
     appearance: auto;
