@@ -44,7 +44,14 @@ const labelsById = {
   1127500: ["Puzzle", "City builder"],
   477160: ["Physics puzzle", "Platformer"],
   1942280: ["Arena shooter", "Roguelite"],
-  285900: ["Party game", "Brawler"]
+  285900: ["Party game", "Brawler"],
+  526870: ["Factory builder", "Exploration", "Automation"],
+  427520: ["Factory builder", "Automation", "Strategy"],
+  255710: ["City builder", "Management"],
+  1677740: ["Party royale", "Platformer"],
+  437920: ["Puzzle", "Party game", "Physics"],
+  736260: ["Puzzle", "Logic"],
+  1003590: ["Puzzle", "Rhythm"]
 };
 
 async function addGenreLabels() {

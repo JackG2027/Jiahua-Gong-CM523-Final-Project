@@ -1037,23 +1037,6 @@ button:disabled {
 .gallery-status:empty {
   margin: 0;
 }
-.game-genres {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-6);
-  padding: 0;
-  list-style: none;
-}
-.game-genres li {
-  max-width: 100%;
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
 .game-info .game-description {
   margin: 0;
   font-size: 1.125rem;
@@ -1069,6 +1052,11 @@ button:disabled {
 }
 .game-facts > div {
   min-width: 0;
+}
+/* Genres and developer share the first row; the price, the one
+   number a player compares, gets the full width beneath them. */
+.game-facts .game-price-row {
+  grid-column: 1 / -1;
 }
 .game-facts dt {
   margin-bottom: var(--space-2);
@@ -1256,6 +1244,65 @@ button:disabled {
   height: 1.125rem;
 }
 
+/* ===== PAGE TRANSITIONS ===== */
+/* Moving between pages, the header stays put while the old page
+   lifts away and the new one rises in. Like the quiz feedback, the
+   whole handoff fits the Doherty threshold: out by 140ms, in by
+   320ms. Browsers without cross-document view transitions simply
+   load the page as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  main {
+    view-transition-name: page;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) {
+    animation-duration: 160ms;
+  }
+  /* The page swaps in place rather than stretching between the old
+     and new heights. */
+  ::view-transition-group(page) {
+    animation: none;
+  }
+  ::view-transition-old(page) {
+    animation: page-out 140ms ease-in both;
+  }
+  ::view-transition-new(page) {
+    animation: page-in 260ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+  }
+  /* Content that arrives after the data loads (result cards, a game's
+     details) rises in the same way, with the cards a beat apart. */
+  #game-results > li,
+  #game-details > * {
+    animation: page-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  #game-results > li:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  #game-results > li:nth-child(3) {
+    animation-delay: 100ms;
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
 /* ===== ONE PURPOSEFUL MOTION: QUESTION OPTIONS ===== */
 @keyframes quiz-options-enter {
   from {
@@ -1331,7 +1378,10 @@ button:disabled {
       background-color 160ms ease,
       border-color 160ms ease;
   }
-  /* The other cards fade slowly; the picked one answers fast. */
+  /* Doherty threshold: every piece of feedback from a pick, the
+     fade, the lock-in, and the bar fill with its tick, finishes
+     within 400ms, so the quiz keeps pace with the player.
+     The other cards fade a touch slower than the picked one answers. */
   .quiz-option {
     transition:
       color 160ms ease,
@@ -1339,8 +1389,8 @@ button:disabled {
       border-color 160ms ease,
       box-shadow 160ms ease,
       transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 400ms ease,
-      filter 400ms ease;
+      opacity 320ms ease,
+      filter 320ms ease;
   }
   .quiz-option:has(input:checked),
   .quiz-option:hover,
@@ -1360,15 +1410,15 @@ button:disabled {
     transform: scale(0.985);
   }
   .quiz-option.is-locking-in {
-    animation: quiz-option-lock-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: quiz-option-lock-in 360ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   /* "Selected" slides in just behind the card's flash. */
   .option-selected {
     transform: translateX(-0.375rem);
     transition:
-      opacity 200ms ease 80ms,
-      transform 320ms cubic-bezier(0.16, 1, 0.3, 1) 80ms,
-      visibility 0s linear 80ms;
+      opacity 200ms ease 60ms,
+      transform 280ms cubic-bezier(0.16, 1, 0.3, 1) 60ms,
+      visibility 0s linear 60ms;
   }
   .quiz-option:has(input:checked) .option-selected {
     transform: translateX(0);
@@ -1382,8 +1432,8 @@ button:disabled {
     transition:
       border-color 160ms ease,
       box-shadow 200ms ease,
-      opacity 400ms ease,
-      transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 320ms ease,
+      transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   /* The radio dot pops in with a slight overshoot. */
   .quiz-option input[type="radio"]::before {
@@ -1392,26 +1442,26 @@ button:disabled {
   .quiz-progress a {
     transition:
       color 160ms ease,
-      background-size 640ms cubic-bezier(0.16, 1, 0.3, 1);
+      background-size 260ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  /* The XP bar fills as a result of the pick, a beat after the
-     card locks in, and the check lands once it is full. */
+  /* The XP bar fills a beat after the pick (done by 320ms) and the
+     tick lands as it finishes (done by 380ms). */
   .quiz-progress a.is-complete {
-    transition-delay: 0ms, 140ms;
+    transition-delay: 0ms, 60ms;
   }
   .quiz-progress a.is-complete::after {
-    animation: stage-check-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 420ms
+    animation: stage-check-in 180ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms
       both;
   }
   /* Moving to a stage: its node pops with a ring, and its charged
      track draws in toward the next stage. */
   .quiz-progress a[aria-current="step"]::before {
-    animation: stage-node-enter 560ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: stage-node-enter 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   /* No fill mode: once the charge ends it lets go of background-size,
      so the XP fill transition still runs when the stage is cleared. */
   .quiz-progress a[aria-current="step"]:not(.is-complete) {
-    animation: stage-track-charge 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: stage-track-charge 380ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 @media (prefers-reduced-motion: reduce) {

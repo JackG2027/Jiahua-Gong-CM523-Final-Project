@@ -742,7 +742,7 @@ if (detailsContainer) {
       content.querySelector(".game-developers").textContent =
         developers.join(", ");
 
-      const genreList = content.querySelector(".game-genres");
+      const genreValue = content.querySelector(".game-genres");
       const excludedGenres = ["indie", "free to play", "early access"];
 
       const sourceGenres =
@@ -764,13 +764,10 @@ if (detailsContainer) {
           .map((name) => name.trim())
       )].slice(0, 3);
 
-      genreList.hidden = genres.length === 0;
-
-      genres.forEach((genre) => {
-        const item = document.createElement("li");
-        item.textContent = genre;
-        genreList.append(item);
-      });
+      // Genres read as plain facts beside the developer, not as pills,
+      // so nothing on the page looks like a filter that can be tapped.
+      content.querySelector(".game-genre-row").hidden = genres.length === 0;
+      genreValue.textContent = genres.join(", ");
 
       const priceValue = content.querySelector(".game-price");
       const priceDate = content.querySelector(".game-price-date");

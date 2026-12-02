@@ -2819,5 +2819,481 @@
       "Party game",
       "Brawler"
     ]
+  },
+  {
+    "id": 526870,
+    "name": "Satisfactory",
+    "summary": "Build sprawling factories on an alien planet.",
+    "description": "Explore an alien world and build multi-story factories joined by conveyor belts, automating more of the work as you go. Play alone or online with friends.",
+    "steamUrl": "https://store.steampowered.com/app/526870/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/header.jpg?t=1791192059",
+    "mood": [
+      "relaxing",
+      "immersive"
+    ],
+    "time": [
+      "hour",
+      "long"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 285991,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-02",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_9083ccf8fbb22c4068a6e233e3de343f815f9dc1.600x338.jpg?t=1791192059",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_9083ccf8fbb22c4068a6e233e3de343f815f9dc1.1920x1080.jpg?t=1791192059",
+        "alt": "A sprawling factory of conveyor lines under a purple sky with a giant rock spire."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_6f456011887f970dc230af5e1720065ca3430aae.600x338.jpg?t=1791192059",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_6f456011887f970dc230af5e1720065ca3430aae.1920x1080.jpg?t=1791192059",
+        "alt": "Raised conveyor bridges crossing a pale desert with planets in the sky."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_b1104309f1c22c85de6ad6c401e6d889411c14d2.600x338.jpg?t=1791192059",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_b1104309f1c22c85de6ad6c401e6d889411c14d2.1920x1080.jpg?t=1791192059",
+        "alt": "A mining drill on a resource node in a green valley, feeding a conveyor."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_077e7ea98621faeb5b4a73ea0aaa91f41c6f66c9.600x338.jpg?t=1791192059",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/ss_077e7ea98621faeb5b4a73ea0aaa91f41c6f66c9.1920x1080.jpg?t=1791192059",
+        "alt": "Inside a multi-level factory full of orange and gray machines."
+      }
+    ],
+    "developers": [
+      "Coffee Stain Studios"
+    ],
+    "steamGenres": [
+      "Adventure",
+      "Indie",
+      "Simulation",
+      "Strategy"
+    ],
+    "storeCheckedAt": "2026-12-02",
+    "isFree": false,
+    "priceCents": 3999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-02",
+    "genres": [
+      "Factory builder",
+      "Exploration",
+      "Automation"
+    ]
+  },
+  {
+    "id": 427520,
+    "name": "Factorio",
+    "summary": "Automate a factory that keeps growing.",
+    "description": "Start from a crash landing and design ever larger automated factories, combining simple machines into complex production lines. Play alone or online with others.",
+    "steamUrl": "https://store.steampowered.com/app/427520/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/ab9a2df0a77caebde20dc45adc021de8cdcf7cc5/header.jpg?t=1792752343",
+    "mood": [
+      "relaxing",
+      "immersive"
+    ],
+    "time": [
+      "hour",
+      "long"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 238159,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-02",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/ss_36e4d8e5540805f5ed492d24d784ed9ba661752b.600x338.jpg?t=1792752343",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/ss_36e4d8e5540805f5ed492d24d784ed9ba661752b.1920x1080.jpg?t=1792752343",
+        "alt": "A burning, crashed spaceship in a brown desert at the start of the game."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/ss_171f398a8e347fad650a9c1b6c3b77c612781510.600x338.jpg?t=1792752343",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/ss_171f398a8e347fad650a9c1b6c3b77c612781510.1920x1080.jpg?t=1792752343",
+        "alt": "A top-down factory of belts and machines wrapped around a glowing furnace."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/ss_2533e54b0bd90a29adbedb60108ed277536ad445.600x338.jpg?t=1792752343",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/ss_2533e54b0bd90a29adbedb60108ed277536ad445.1920x1080.jpg?t=1792752343",
+        "alt": "Long rows of assembling machines connected by colored belts and pipes."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/ss_e301bde0fc0e996ba93e92639cd49dd90ae47b36.600x338.jpg?t=1792752343",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427520/ss_e301bde0fc0e996ba93e92639cd49dd90ae47b36.1920x1080.jpg?t=1792752343",
+        "alt": "A dense factory block at night with blue lights glowing along one edge."
+      }
+    ],
+    "developers": [
+      "Wube Software LTD."
+    ],
+    "steamGenres": [
+      "Casual",
+      "Indie",
+      "Simulation",
+      "Strategy"
+    ],
+    "storeCheckedAt": "2026-12-02",
+    "isFree": false,
+    "priceCents": 3500,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-02",
+    "genres": [
+      "Factory builder",
+      "Automation",
+      "Strategy"
+    ]
+  },
+  {
+    "id": 255710,
+    "name": "Cities: Skylines",
+    "summary": "Plan and run a growing city.",
+    "description": "Lay out roads, zones, and services, then keep traffic, budgets, and citizens happy as your city grows from a small town into a skyline.",
+    "steamUrl": "https://store.steampowered.com/app/255710/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/header.jpg?t=1795512447",
+    "mood": [
+      "relaxing"
+    ],
+    "time": [
+      "hour",
+      "long"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 292677,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-02",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/ss_0754001c88ad4dbfff92faf9a97e8d87cf3f8840.600x338.jpg?t=1795512447",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/ss_0754001c88ad4dbfff92faf9a97e8d87cf3f8840.1920x1080.jpg?t=1795512447",
+        "alt": "A leafy suburb of small houses with high-rise towers across the water."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/ss_e0f842c9327df9defabf120b6c59e1ba42f54a75.600x338.jpg?t=1795512447",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/ss_e0f842c9327df9defabf120b6c59e1ba42f54a75.1920x1080.jpg?t=1795512447",
+        "alt": "An aerial view of a dense city grid around a large highway interchange."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/ss_b5a4b72062b8c4ad677b242963e88c2e624cb1f9.600x338.jpg?t=1795512447",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/ss_b5a4b72062b8c4ad677b242963e88c2e624cb1f9.1920x1080.jpg?t=1795512447",
+        "alt": "A city at dusk with lit towers beside a bay and dark mountains."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/ss_a4ebf2b3ad46e620d99fa471708d68b28ea4d7d1.600x338.jpg?t=1795512447",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/ss_a4ebf2b3ad46e620d99fa471708d68b28ea4d7d1.1920x1080.jpg?t=1795512447",
+        "alt": "A train station and tracks surrounded by trees and a paved plaza."
+      }
+    ],
+    "developers": [
+      "Colossal Order"
+    ],
+    "steamGenres": [
+      "Simulation",
+      "Strategy"
+    ],
+    "storeCheckedAt": "2026-12-02",
+    "isFree": false,
+    "priceCents": 2999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-02",
+    "genres": [
+      "City builder",
+      "Management"
+    ]
+  },
+  {
+    "id": 1677740,
+    "name": "Stumble Guys",
+    "summary": "Race and survive in quick party rounds.",
+    "description": "Dash, jump, and dodge through short obstacle-course rounds against up to 32 players until one is left standing. Free to play, alone or with friends.",
+    "steamUrl": "https://store.steampowered.com/app/1677740/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677740/header.jpg?t=1795767234",
+    "mood": [
+      "competitive",
+      "energetic"
+    ],
+    "time": [
+      "quick"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 140283,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-02",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677740/ab6bcc559f2f0941ff01f097ab4c102702b8fb02/ss_ab6bcc559f2f0941ff01f097ab4c102702b8fb02.600x338.jpg?t=1795767234",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677740/ab6bcc559f2f0941ff01f097ab4c102702b8fb02/ss_ab6bcc559f2f0941ff01f097ab4c102702b8fb02.1920x1080.jpg?t=1795767234",
+        "alt": "Players racing along a bright obstacle course above water toward the finish."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677740/a15d7c334801b6c95756b4b21bc51d4e15ff723a/ss_a15d7c334801b6c95756b4b21bc51d4e15ff723a.600x338.jpg?t=1795767234",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677740/a15d7c334801b6c95756b4b21bc51d4e15ff723a/ss_a15d7c334801b6c95756b4b21bc51d4e15ff723a.1920x1080.jpg?t=1795767234",
+        "alt": "Players trying not to fall from a floor of orange hexagon tiles."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677740/afa7dabefacda9de1fcf45d8430251e43ea35801/ss_afa7dabefacda9de1fcf45d8430251e43ea35801.600x338.jpg?t=1795767234",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677740/afa7dabefacda9de1fcf45d8430251e43ea35801/ss_afa7dabefacda9de1fcf45d8430251e43ea35801.1920x1080.jpg?t=1795767234",
+        "alt": "A purple night-time arena where players dodge obstacles to avoid falling."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677740/d3a63c76339634330d5b42642ed4d80f214dfc39/ss_d3a63c76339634330d5b42642ed4d80f214dfc39.600x338.jpg?t=1795767234",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677740/d3a63c76339634330d5b42642ed4d80f214dfc39/ss_d3a63c76339634330d5b42642ed4d80f214dfc39.1920x1080.jpg?t=1795767234",
+        "alt": "Players battling in a colorful street arena to knock each other out."
+      }
+    ],
+    "developers": [
+      "Scopely"
+    ],
+    "steamGenres": [
+      "Action",
+      "Casual",
+      "Indie",
+      "Massively Multiplayer",
+      "Racing",
+      "Free To Play"
+    ],
+    "storeCheckedAt": "2026-12-02",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-02",
+    "genres": [
+      "Party royale",
+      "Platformer"
+    ]
+  },
+  {
+    "id": 437920,
+    "name": "Tricky Towers",
+    "summary": "Stack wobbly brick towers against friends.",
+    "description": "Race other wizards to stack falling bricks into a tower that stays standing, using magic to help yourself or trouble your rivals. Play alone, locally, or online.",
+    "steamUrl": "https://store.steampowered.com/app/437920/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437920/b36fdd1a692a6602a7ba77dae4ab5c04ec11e4f4/header.jpg?t=1764332173",
+    "mood": [
+      "competitive"
+    ],
+    "time": [
+      "quick"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low",
+      "medium"
+    ],
+    "reviewCount": 16569,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-02",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437920/ss_c6b902a57834cf3d86ac3298671590e4d6800ead.600x338.jpg?t=1764332173",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437920/ss_c6b902a57834cf3d86ac3298671590e4d6800ead.1920x1080.jpg?t=1764332173",
+        "alt": "Three wizards stacking brick towers under a dark red sky with an eclipse."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437920/ss_4639cd76c0675f8400eda2b72954cc8a99fd7978.600x338.jpg?t=1764332173",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437920/ss_4639cd76c0675f8400eda2b72954cc8a99fd7978.1920x1080.jpg?t=1764332173",
+        "alt": "Two towers of colorful bricks rising toward a finish line in a daytime sky."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437920/ss_07caed261e7cf891c48e817e01b1dac1bc441331.600x338.jpg?t=1764332173",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437920/ss_07caed261e7cf891c48e817e01b1dac1bc441331.1920x1080.jpg?t=1764332173",
+        "alt": "A tower race at night under a crescent moon as one wizard is knocked out."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437920/ss_c66132de16791216cd1b539ce3a286539d788446.600x338.jpg?t=1764332173",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437920/ss_c66132de16791216cd1b539ce3a286539d788446.1920x1080.jpg?t=1764332173",
+        "alt": "A single brick tower climbing into an orange sunset sky."
+      }
+    ],
+    "developers": [
+      "WeirdBeard"
+    ],
+    "steamGenres": [
+      "Casual",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-02",
+    "isFree": false,
+    "priceCents": 1499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-02",
+    "genres": [
+      "Puzzle",
+      "Party game",
+      "Physics"
+    ]
+  },
+  {
+    "id": 736260,
+    "name": "Baba Is You",
+    "summary": "Push words around to rewrite each puzzle's rules.",
+    "description": "Every level is built from word blocks that set its rules. Push them into new sentences to change what you control, what blocks you, and what counts as a win.",
+    "steamUrl": "https://store.steampowered.com/app/736260/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/header.jpg?t=1760102539",
+    "mood": [
+      "relaxing"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 24880,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-02",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/ss_908c8a4fd0ffec9f29341eb50eb7f074c105342f.600x338.jpg?t=1760102539",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/ss_908c8a4fd0ffec9f29341eb50eb7f074c105342f.1920x1080.jpg?t=1760102539",
+        "alt": "A dark puzzle level with blue water in one corner and word blocks scattered across it."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/ss_9eadb1cdc09f574d49d32a722d7bda5813c96a64.600x338.jpg?t=1760102539",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/ss_9eadb1cdc09f574d49d32a722d7bda5813c96a64.1920x1080.jpg?t=1760102539",
+        "alt": "Two walled rooms holding word blocks, a key, and round orange pieces."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/ss_e421ba3fb93e902eb4af05564ebf3afcabaae951.600x338.jpg?t=1760102539",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/ss_e421ba3fb93e902eb4af05564ebf3afcabaae951.1920x1080.jpg?t=1760102539",
+        "alt": "A brown level with a hedged square in the middle and word blocks around it."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/ss_4e489dcc482e3f094cd8caf0a10317fdc71345af.600x338.jpg?t=1760102539",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736260/ss_4e489dcc482e3f094cd8caf0a10317fdc71345af.1920x1080.jpg?t=1760102539",
+        "alt": "A maze outlined by rows of small white creatures, with a flag inside."
+      }
+    ],
+    "developers": [
+      "Hempuli Oy"
+    ],
+    "steamGenres": [
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-02",
+    "isFree": false,
+    "priceCents": 1499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-02",
+    "genres": [
+      "Puzzle",
+      "Logic"
+    ]
+  },
+  {
+    "id": 1003590,
+    "name": "Tetris Effect: Connected",
+    "summary": "Tetris set to music and light, solo or together.",
+    "description": "Clear lines as the music, sound, and visuals shift with every move. Play the calm solo Journey, or team up and compete with others locally or online.",
+    "steamUrl": "https://store.steampowered.com/app/1003590/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1003590/11d98bbb08ca8e16d015ae4a40b60920ae8dbe36/header.jpg?t=1774036904",
+    "mood": [
+      "relaxing",
+      "competitive"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 9140,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-02",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1003590/ss_8ba09dc00d14f6a454c5bd62e0166cd56176841a.600x338.jpg?t=1774036904",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1003590/ss_8ba09dc00d14f6a454c5bd62e0166cd56176841a.1920x1080.jpg?t=1774036904",
+        "alt": "A Tetris well floating inside a ring of glowing blue particles in space."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1003590/ss_b0ea46ab638043942f74f165a8f75ecd4a6a4a11.600x338.jpg?t=1774036904",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1003590/ss_b0ea46ab638043942f74f165a8f75ecd4a6a4a11.1920x1080.jpg?t=1774036904",
+        "alt": "A Tetris well framed by a large glowing triangle on a teal background."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1003590/ss_f0bf29b1f32dc996dc069981e4d8ec20f4de5604.600x338.jpg?t=1774036904",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1003590/ss_f0bf29b1f32dc996dc069981e4d8ec20f4de5604.1920x1080.jpg?t=1774036904",
+        "alt": "Orange blocks stacking inside a well surrounded by spinning red patterns."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1003590/ss_84450b142fa7680b267f00c90f5bdcfef92a6ecc.600x338.jpg?t=1774036904",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1003590/ss_84450b142fa7680b267f00c90f5bdcfef92a6ecc.1920x1080.jpg?t=1774036904",
+        "alt": "Two players' wells side by side in a versus match."
+      }
+    ],
+    "developers": [
+      "Monstars Inc.",
+      "Resonair",
+      "Stage Games"
+    ],
+    "steamGenres": [
+      "Casual",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-02",
+    "isFree": false,
+    "priceCents": 3999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-02",
+    "genres": [
+      "Puzzle",
+      "Rhythm"
+    ]
   }
 ]
