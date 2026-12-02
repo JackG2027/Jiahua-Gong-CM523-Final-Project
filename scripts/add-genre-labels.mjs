@@ -34,7 +34,17 @@ const labelsById = {
   264710: ["Survival", "Exploration", "Crafting"],
   1332010: ["Adventure", "Puzzle"],
   501300: ["Narrative adventure", "Exploration"],
-  1426210: ["Puzzle-platformer", "Adventure"]
+  1426210: ["Puzzle-platformer", "Adventure"],
+  1966720: ["Co-op horror", "Survival"],
+  739630: ["Co-op horror", "Investigation"],
+  892970: ["Survival", "Exploration", "Crafting"],
+  1086940: ["RPG", "Story-rich", "Turn-based"],
+  1621690: ["Sandbox", "Mining", "Crafting"],
+  972660: ["Management", "Adventure", "Story-rich"],
+  1127500: ["Puzzle", "City builder"],
+  477160: ["Physics puzzle", "Platformer"],
+  1942280: ["Arena shooter", "Roguelite"],
+  285900: ["Party game", "Brawler"]
 };
 
 async function addGenreLabels() {

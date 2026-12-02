@@ -317,16 +317,41 @@ if (resultsList) {
     answerSummary.hidden = false;
   }
 
+  // ===== TIME FIT =====
+  // Time is a ceiling, not a label: a game fits when its shortest
+  // good session fits in the time you have. More time never hides a
+  // game; games built for exactly your session length rank first.
+
+  const sessionLengths = ["quick", "hour", "long"];
+
+  function getTimeMatches(game) {
+    if (quizAnswers.time === "any") {
+      return true;
+    }
+
+    const shortestSession = Math.min(
+      ...game.time.map((length) => sessionLengths.indexOf(length))
+    );
+
+    return shortestSession <= sessionLengths.indexOf(quizAnswers.time);
+  }
+
+  function isIdealSessionLength(game) {
+    return quizAnswers.time === "any" || game.time.includes(quizAnswers.time);
+  }
+
+  function getEffortMatches(game) {
+    return (
+      quizAnswers.effort === "any" ||
+      game.effort.includes(quizAnswers.effort)
+    );
+  }
+
   // ===== MATCH EXPLANATIONS =====
 
   function getMatchExplanation(game) {
-    const timeMatches =
-      quizAnswers.time === "any" ||
-      game.time.includes(quizAnswers.time);
-
-    const effortMatches =
-      quizAnswers.effort === "any" ||
-      game.effort.includes(quizAnswers.effort);
+    const timeMatches = getTimeMatches(game);
+    const effortMatches = getEffortMatches(game);
 
     if (timeMatches && effortMatches) {
       return "Fits all four preferences.";
@@ -337,10 +362,10 @@ if (resultsList) {
     }
 
     if (effortMatches) {
-      return "Fits your mood, group size, and effort; session length differs.";
+      return "Fits your mood, group size, and effort; sessions run longer than your time.";
     }
 
-    return "Fits your mood and group size; session length and effort differ.";
+    return "Fits your mood and group size; sessions run longer and effort differs.";
   }
 
   // ===== MATCH SCORING =====
@@ -355,13 +380,8 @@ if (resultsList) {
       quizAnswers.company === "any" ||
       game.company.includes(quizAnswers.company);
 
-    const timeMatches =
-      quizAnswers.time === "any" ||
-      game.time.includes(quizAnswers.time);
-
-    const effortMatches =
-      quizAnswers.effort === "any" ||
-      game.effort.includes(quizAnswers.effort);
+    const timeMatches = getTimeMatches(game);
+    const effortMatches = getEffortMatches(game);
 
     if (moodMatches) {
       score += 1;
@@ -476,6 +496,15 @@ if (resultsList) {
 
         if (scoreDifference !== 0) {
           return scoreDifference;
+        }
+
+        // Prefer games built for the session length you picked.
+        const sessionDifference =
+          Number(isIdealSessionLength(secondGame)) -
+          Number(isIdealSessionLength(firstGame));
+
+        if (sessionDifference !== 0) {
+          return sessionDifference;
         }
 
         const nameDifference =
