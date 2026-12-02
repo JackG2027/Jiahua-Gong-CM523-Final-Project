@@ -144,8 +144,6 @@ if (quizForm) {
       }
     });
 
-    const isLastQuestion = currentQuestion === questions.length - 1;
-
     homeLink.hidden = currentQuestion !== 0;
     backButton.hidden = currentQuestion === 0;
     nextButton.hidden = isLastQuestion;
@@ -236,6 +234,7 @@ window.addEventListener("pageshow", () => {
 
 showQuestion(0, false);
 updateQuizProgress();
+}
 
 // ===== LOAD GAME CARDS =====
 
