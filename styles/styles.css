@@ -948,6 +948,26 @@ input {
   font-size: 0.875rem;
 }
 
+/* ===== QUIZ QUESTION ENTRANCE ===== */
+
+@keyframes quiz-options-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-question.is-entering .quiz-options {
+    animation: quiz-options-enter 240ms ease-out;
+  }
+}
+
 @media (max-width: 768px) {
   .header-content {
     flex-direction: column;

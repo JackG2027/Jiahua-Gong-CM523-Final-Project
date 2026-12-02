@@ -76,6 +76,27 @@ if (quizForm) {
 
   let currentQuestion = 0;
 
+  const motionPreference = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  function stopQuestionAnimation() {
+    questions.forEach((question) => {
+      question.classList.remove("is-entering");
+    });
+  }
+
+  motionPreference.addEventListener("change", stopQuestionAnimation);
+  quizForm.addEventListener("keydown", stopQuestionAnimation);
+  quizForm.addEventListener("change", stopQuestionAnimation);
+  window.addEventListener("pagehide", stopQuestionAnimation);
+
+  quizForm.addEventListener("animationend", (event) => {
+    if (event.animationName === "quiz-options-enter") {
+      event.target.closest(".quiz-question").classList.remove("is-entering");
+    }
+  });
+
   // ===== RESTORE ANSWERS FROM THE URL =====
 
   const savedAnswers = new URLSearchParams(window.location.search);
@@ -105,7 +126,10 @@ if (quizForm) {
   }
 
   updateMoodColor();
-  function showQuestion(index, moveFocus = true) {
+  function showQuestion(index, moveFocus = true, animate = false) {
+    const questionChanged = index !== currentQuestion;
+
+    stopQuestionAnimation();
     currentQuestion = index;
 
     questions.forEach((question, questionIndex) => {
@@ -127,74 +151,91 @@ if (quizForm) {
     nextButton.hidden = isLastQuestion;
     resultsButton.hidden = !isLastQuestion;
 
-    // Move focus to the newly displayed question.
     if (moveFocus) {
       const legend = questions[currentQuestion].querySelector("legend");
       legend.tabIndex = -1;
       legend.focus();
     }
+
+    if (animate && questionChanged && !motionPreference.matches) {
+      questions[currentQuestion].classList.add("is-entering");
+    }
   }
 
-  function nextQuestion() {
+  const isLastQuestion = currentQuestion === questions.length - 1;
+
+  homeLink.hidden = currentQuestion !== 0;
+  backButton.hidden = currentQuestion === 0;
+  nextButton.hidden = isLastQuestion;
+  resultsButton.hidden = !isLastQuestion;
+
+  // Move focus to the newly displayed question.
+  if (moveFocus) {
+    const legend = questions[currentQuestion].querySelector("legend");
+    legend.tabIndex = -1;
+    legend.focus();
+  }
+}
+
+  function nextQuestion(event) {
     const invalidInput =
       questions[currentQuestion].querySelector("input:invalid");
 
     if (invalidInput) {
+      stopQuestionAnimation();
       invalidInput.reportValidity();
       return;
     }
 
-    showQuestion(currentQuestion + 1);
+    showQuestion(currentQuestion + 1, true, event?.detail > 0);
   }
 
   nextButton.addEventListener("click", nextQuestion);
 
-  backButton.addEventListener("click", () => {
-    showQuestion(currentQuestion - 1);
+  backButton.addEventListener("click", (event) => {
+    showQuestion(currentQuestion - 1, true, event.detail > 0);
   });
 
-  // Reveal the question selected through the progress navigation.
   progressLinks.forEach((link, index) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      showQuestion(index);
+      showQuestion(index, true, event.detail > 0);
     });
   });
 
-  quizForm.addEventListener("submit", (event) => {
-    // Treat form submission before the final question as Next.
-    if (currentQuestion < questions.length - 1) {
-      event.preventDefault();
-      nextQuestion();
-      return;
-    }
+quizForm.addEventListener("submit", (event) => {
+  // Treat form submission before the final question as Next.
+  if (currentQuestion < questions.length - 1) {
+    event.preventDefault();
+    nextQuestion();
+    return;
+  }
 
-    const unansweredQuestion = questions.findIndex((question) => {
-      return question.querySelector("input:invalid") !== null;
-    });
-
-    if (unansweredQuestion !== -1) {
-      event.preventDefault();
-      showQuestion(unansweredQuestion);
-
-      questions[unansweredQuestion]
-        .querySelector("input:invalid")
-        .reportValidity();
-    }
+  const unansweredQuestion = questions.findIndex((question) => {
+    return question.querySelector("input:invalid") !== null;
   });
 
-  // Reveal unanswered questions before showing validation messages.
-  quizForm.noValidate = true;
+  if (unansweredQuestion !== -1) {
+    event.preventDefault();
+    showQuestion(unansweredQuestion);
 
-  quizForm.addEventListener("change", updateQuizProgress);
+    questions[unansweredQuestion]
+      .querySelector("input:invalid")
+      .reportValidity();
+  }
+});
 
-  window.addEventListener("pageshow", () => {
-    setTimeout(updateQuizProgress, 0);
-  });
+// Reveal unanswered questions before showing validation messages.
+quizForm.noValidate = true;
 
-  showQuestion(0, false);
-  updateQuizProgress();
-}
+quizForm.addEventListener("change", updateQuizProgress);
+
+window.addEventListener("pageshow", () => {
+  setTimeout(updateQuizProgress, 0);
+});
+
+showQuestion(0, false);
+updateQuizProgress();
 
 // ===== LOAD GAME CARDS =====
 
