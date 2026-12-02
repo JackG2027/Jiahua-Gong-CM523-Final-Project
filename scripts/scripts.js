@@ -594,7 +594,66 @@ if (detailsContainer) {
       detailsTitle.textContent = game.name;
       content.querySelector(".game-description").textContent =
         game.description;
+      const developers = Array.isArray(game.developers)
+        ? game.developers.filter((name) => {
+          return typeof name === "string" && name.trim() !== "";
+        })
+        : [];
 
+      content.querySelector(".game-developer-row").hidden =
+        developers.length === 0;
+
+      content.querySelector(".game-developers").textContent =
+        developers.join(", ");
+
+      const genreList = content.querySelector(".game-genres");
+      const excludedGenres = ["indie", "free to play", "early access"];
+
+      const genres = Array.isArray(game.steamGenres)
+        ? game.steamGenres.filter((name) => {
+          return (
+            typeof name === "string" &&
+            name.trim() !== "" &&
+            !excludedGenres.includes(name.toLowerCase())
+          );
+        }).slice(0, 2)
+        : [];
+
+      genreList.hidden = genres.length === 0;
+
+      genres.forEach((genre) => {
+        const item = document.createElement("li");
+        item.textContent = genre;
+        genreList.append(item);
+      });
+
+      const priceValue = content.querySelector(".game-price");
+      const priceDate = content.querySelector(".game-price-date");
+      const priceTime = content.querySelector(".game-price-checked");
+
+      const hasPrice =
+        typeof game.isFree === "boolean" &&
+        Number.isInteger(game.priceCents) &&
+        game.priceCents >= 0 &&
+        game.priceCurrency === "USD" &&
+        game.priceCountry === "US" &&
+        typeof game.priceCheckedAt === "string" &&
+        game.priceCheckedAt !== "";
+
+      if (hasPrice) {
+        priceValue.textContent = game.isFree
+          ? "Free to play"
+          : new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD"
+          }).format(game.priceCents / 100);
+
+        priceTime.dateTime = game.priceCheckedAt;
+        priceTime.textContent = game.priceCheckedAt;
+      } else {
+        priceValue.textContent = "Check price on Steam";
+        priceDate.hidden = true;
+      }
       content.querySelector(".game-reviews").textContent =
         `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
 
