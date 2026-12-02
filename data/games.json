@@ -58,7 +58,11 @@
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "First-person puzzle",
+      "Platformer"
+    ]
   },
   {
     "id": 400,
@@ -117,7 +121,11 @@
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "First-person puzzle",
+      "Platformer"
+    ]
   },
   {
     "id": 383870,
@@ -177,7 +185,12 @@
     "priceCents": 1999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Adventure",
+      "Exploration",
+      "Story-rich"
+    ]
   },
   {
     "id": 632470,
@@ -236,7 +249,12 @@
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "RPG",
+      "Detective",
+      "Story-rich"
+    ]
   },
   {
     "id": 1055540,
@@ -297,7 +315,12 @@
     "priceCents": 799,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Adventure",
+      "Exploration",
+      "Platformer"
+    ]
   },
   {
     "id": 413150,
@@ -362,7 +385,12 @@
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Farming sim",
+      "Life sim",
+      "RPG"
+    ]
   },
   {
     "id": 548430,
@@ -422,7 +450,11 @@
     "priceCents": 2999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "FPS",
+      "Co-op shooter"
+    ]
   },
   {
     "id": 1145360,
@@ -483,7 +515,11 @@
     "priceCents": 2499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Action RPG",
+      "Roguelite"
+    ]
   },
   {
     "id": 730,
@@ -544,7 +580,11 @@
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "FPS",
+      "Tactical shooter"
+    ]
   },
   {
     "id": 291550,
@@ -609,7 +649,11 @@
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Fighting",
+      "Platform fighter"
+    ]
   },
   {
     "id": 431240,
@@ -673,7 +717,11 @@
     "priceCents": 499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Sports",
+      "Mini golf"
+    ]
   },
   {
     "id": 728880,
@@ -737,7 +785,12 @@
     "priceCents": 2499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Cooking",
+      "Party game",
+      "Time management"
+    ]
   },
   {
     "id": 1455840,
@@ -799,7 +852,11 @@
     "priceCents": 1399,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Puzzle",
+      "Tile placement"
+    ]
   },
   {
     "id": 753640,
@@ -859,7 +916,12 @@
     "priceCents": 1249,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Adventure",
+      "Exploration",
+      "Mystery"
+    ]
   },
   {
     "id": 1290000,
@@ -923,7 +985,11 @@
     "priceCents": 2499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Simulation",
+      "Cleaning sim"
+    ]
   },
   {
     "id": 105600,
@@ -989,7 +1055,12 @@
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Sandbox",
+      "Survival",
+      "Action-adventure"
+    ]
   },
   {
     "id": 1135690,
@@ -1050,7 +1121,11 @@
     "priceCents": 1999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Puzzle",
+      "Simulation"
+    ]
   },
   {
     "id": 433340,
@@ -1114,7 +1189,11 @@
     "priceCents": 1999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Farming sim",
+      "Adventure"
+    ]
   },
   {
     "id": 2707930,
@@ -1181,7 +1260,11 @@
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Life sim",
+      "Social MMO"
+    ]
   },
   {
     "id": 1794680,
@@ -1245,7 +1328,11 @@
     "priceCents": 499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Bullet heaven",
+      "Roguelite"
+    ]
   },
   {
     "id": 632360,
@@ -1307,7 +1394,11 @@
     "priceCents": 824,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Third-person shooter",
+      "Roguelite"
+    ]
   },
   {
     "id": 550,
@@ -1369,7 +1460,12 @@
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "FPS",
+      "Co-op shooter",
+      "Horror"
+    ]
   },
   {
     "id": 204360,
@@ -1434,7 +1530,11 @@
     "priceCents": 449,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Beat 'em up",
+      "Action RPG"
+    ]
   },
   {
     "id": 1361510,
@@ -1498,7 +1598,11 @@
     "priceCents": 2499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Beat 'em up",
+      "Arcade"
+    ]
   },
   {
     "id": 570,
@@ -1560,7 +1664,11 @@
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "MOBA",
+      "Strategy"
+    ]
   },
   {
     "id": 440,
@@ -1624,7 +1732,11 @@
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "FPS",
+      "Class-based shooter"
+    ]
   },
   {
     "id": 207140,
@@ -1690,7 +1802,11 @@
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Racing",
+      "Platformer"
+    ]
   },
   {
     "id": 386940,
@@ -1754,7 +1870,11 @@
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Party game",
+      "Platformer"
+    ]
   },
   {
     "id": 264710,
@@ -1815,7 +1935,12 @@
     "priceCents": 2999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Survival",
+      "Exploration",
+      "Crafting"
+    ]
   },
   {
     "id": 1332010,
@@ -1875,7 +2000,11 @@
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Adventure",
+      "Puzzle"
+    ]
   },
   {
     "id": 501300,
@@ -1935,7 +2064,11 @@
     "priceCents": 499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Narrative adventure",
+      "Exploration"
+    ]
   },
   {
     "id": 1426210,
@@ -1996,6 +2129,10 @@
     "priceCents": 799,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01"
+    "priceCheckedAt": "2026-12-01",
+    "genres": [
+      "Puzzle-platformer",
+      "Adventure"
+    ]
   }
 ]

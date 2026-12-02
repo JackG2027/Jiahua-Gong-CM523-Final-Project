@@ -609,17 +609,32 @@ if (detailsContainer) {
       const genreList = content.querySelector(".game-genres");
       const excludedGenres = ["indie", "free to play", "early access"];
 
-      const genres = Array.isArray(game.steamGenres)
-        ? game.steamGenres.filter((name) => {
-          return (
-            typeof name === "string" &&
-            name.trim() !== "" &&
-            !excludedGenres.includes(name.toLowerCase())
-          );
-        }).slice(0, 2)
-        : [];
+      const sourceGenres =
+        Array.isArray(game.genres) && game.genres.length > 0
+          ? game.genres
+          : Array.isArray(game.steamGenres)
+            ? game.steamGenres
+            : [];
+
+      const genres = [...new Set(
+        sourceGenres
+          .filter((name) => {
+            return (
+              typeof name === "string" &&
+              name.trim() !== "" &&
+              !excludedGenres.includes(name.trim().toLowerCase())
+            );
+          })
+          .map((name) => name.trim())
+      )].slice(0, 3);
 
       genreList.hidden = genres.length === 0;
+
+      genres.forEach((genre) => {
+        const item = document.createElement("li");
+        item.textContent = genre;
+        genreList.append(item);
+      });
 
       genres.forEach((genre) => {
         const item = document.createElement("li");

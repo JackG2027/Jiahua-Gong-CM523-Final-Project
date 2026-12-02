@@ -693,7 +693,7 @@ input {
   padding-block: 3rem;
 }
 
-.game-details-page > .game-title {
+.game-details-page>.game-title {
   margin: 0 0 2rem;
   font-size: 3rem;
 }
@@ -780,6 +780,13 @@ input {
 
 .gallery-status:empty {
   margin: 0;
+}
+
+.gallery-credit {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 
@@ -914,7 +921,7 @@ input {
   border-block: 1px solid var(--border);
 }
 
-.game-facts > div {
+.game-facts>div {
   min-width: 0;
 }
 
@@ -1063,7 +1070,7 @@ input {
     margin-bottom: 0.5rem;
   }
 
-  .game-details-content>h1 {
+  .game-details-page>.game-title {
     margin-bottom: 1.25rem;
     font-size: clamp(2rem, 5vw, 2.5rem);
     overflow-wrap: anywhere;
@@ -1140,7 +1147,7 @@ input {
     padding-inline: 0.75rem;
   }
 
-    .results-actions {
+  .results-actions {
     flex-direction: column;
     align-items: stretch;
     gap: 0.25rem;
@@ -1151,7 +1158,8 @@ input {
     margin-inline-start: 0;
     padding-inline: 0;
   }
-    .game-facts {
+
+  .game-facts {
     grid-template-columns: 1fr;
   }
 }
