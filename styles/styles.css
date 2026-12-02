@@ -40,7 +40,8 @@
   --text: #f4f1ea;
   --muted: #c1cbe0;
   --border: #7386a5;
-  --rule: #34445f;
+  --rule-base: #34445f;
+  --rule: var(--rule-base);
   --accent: #ffc53d;
   --relaxing: #3dd68c;
   --energetic: #ff8b3e;
@@ -76,7 +77,16 @@
 :root[data-mood="competitive"] {
   --accent: var(--competitive);
 }
+/* Once a vibe is chosen its colour reaches the room itself: every
+   hairline divider (header, footer, section breaks) takes a quiet
+   share of the accent, while text and controls keep their contrast. */
+:root[data-mood] {
+  --rule: color-mix(in srgb, var(--accent) 30%, var(--rule-base));
+}
 
+html {
+  scrollbar-color: var(--border) var(--background);
+}
 body {
   margin: 0;
   background: var(--background);
@@ -1036,6 +1046,25 @@ button:disabled {
   max-width: 24ch;
   font-size: 4rem;
   overflow-wrap: anywhere;
+}
+/* The fit line from the results card, tucked under the title. */
+.game-details-page > .game-title:has(+ .details-fit:not([hidden])) {
+  margin-bottom: var(--space-3);
+}
+.details-fit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-8);
+  font-size: 1rem;
+}
+.details-fit .game-match-score {
+  font-size: 1.25rem;
+}
+.details-fit-reason {
+  flex: 1 1 10rem;
+  min-width: 0;
 }
 #game-details-status {
   margin: 0 0 var(--space-6);

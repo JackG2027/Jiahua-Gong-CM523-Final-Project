@@ -256,6 +256,95 @@ if (quizForm) {
   updateQuizProgress();
 }
 
+// ===== MATCHING (SHARED BY RESULTS AND DETAILS) =====
+// The results page ranks and explains every pick, and the details page
+// repeats the same fit, so the reason travels with the game.
+
+// ===== TIME FIT =====
+// Time is a ceiling, not a label: a game fits when its shortest
+// good session fits in the time you have. More time never hides a
+// game; games built for exactly your session length rank first.
+
+const sessionLengths = ["quick", "hour", "long"];
+
+function getTimeMatches(game, answers) {
+  if (answers.time === "any") {
+    return true;
+  }
+
+  const shortestSession = Math.min(
+    ...game.time.map((length) => sessionLengths.indexOf(length))
+  );
+
+  return shortestSession <= sessionLengths.indexOf(answers.time);
+}
+
+function isIdealSessionLength(game, answers) {
+  return answers.time === "any" || game.time.includes(answers.time);
+}
+
+function getEffortMatches(game, answers) {
+  return (
+    answers.effort === "any" ||
+    game.effort.includes(answers.effort)
+  );
+}
+
+// ===== MATCH EXPLANATIONS =====
+
+function getMatchExplanation(game, answers) {
+  const timeMatches = getTimeMatches(game, answers);
+  const effortMatches = getEffortMatches(game, answers);
+
+  if (timeMatches && effortMatches) {
+    return "Fits all four picks.";
+  }
+
+  if (timeMatches) {
+    return "Fits your vibe, party, and session; difficulty differs.";
+  }
+
+  if (effortMatches) {
+    return "Fits your vibe, party, and difficulty; sessions run longer than your time.";
+  }
+
+  return "Fits your vibe and party; sessions run longer and difficulty differs.";
+}
+
+// ===== MATCH SCORING =====
+
+function getMatchScore(game, answers) {
+  let score = 0;
+
+  const moodMatches =
+    game.mood.includes(answers.mood);
+
+  const companyMatches =
+    answers.company === "any" ||
+    game.company.includes(answers.company);
+
+  const timeMatches = getTimeMatches(game, answers);
+  const effortMatches = getEffortMatches(game, answers);
+
+  if (moodMatches) {
+    score += 1;
+  }
+
+  if (companyMatches) {
+    score += 1;
+  }
+
+  if (timeMatches) {
+    score += 1;
+  }
+
+  if (effortMatches) {
+    score += 1;
+  }
+
+  return score;
+}
+
 // ===== LOAD GAME CARDS =====
 
 const resultsList = document.querySelector("#game-results");
@@ -350,91 +439,6 @@ if (resultsList) {
     answerSummary.hidden = false;
   }
 
-  // ===== TIME FIT =====
-  // Time is a ceiling, not a label: a game fits when its shortest
-  // good session fits in the time you have. More time never hides a
-  // game; games built for exactly your session length rank first.
-
-  const sessionLengths = ["quick", "hour", "long"];
-
-  function getTimeMatches(game) {
-    if (quizAnswers.time === "any") {
-      return true;
-    }
-
-    const shortestSession = Math.min(
-      ...game.time.map((length) => sessionLengths.indexOf(length))
-    );
-
-    return shortestSession <= sessionLengths.indexOf(quizAnswers.time);
-  }
-
-  function isIdealSessionLength(game) {
-    return quizAnswers.time === "any" || game.time.includes(quizAnswers.time);
-  }
-
-  function getEffortMatches(game) {
-    return (
-      quizAnswers.effort === "any" ||
-      game.effort.includes(quizAnswers.effort)
-    );
-  }
-
-  // ===== MATCH EXPLANATIONS =====
-
-  function getMatchExplanation(game) {
-    const timeMatches = getTimeMatches(game);
-    const effortMatches = getEffortMatches(game);
-
-    if (timeMatches && effortMatches) {
-      return "Fits all four picks.";
-    }
-
-    if (timeMatches) {
-      return "Fits your vibe, party, and session; difficulty differs.";
-    }
-
-    if (effortMatches) {
-      return "Fits your vibe, party, and difficulty; sessions run longer than your time.";
-    }
-
-    return "Fits your vibe and party; sessions run longer and difficulty differs.";
-  }
-
-  // ===== MATCH SCORING =====
-
-  function getMatchScore(game) {
-    let score = 0;
-
-    const moodMatches =
-      game.mood.includes(quizAnswers.mood);
-
-    const companyMatches =
-      quizAnswers.company === "any" ||
-      game.company.includes(quizAnswers.company);
-
-    const timeMatches = getTimeMatches(game);
-    const effortMatches = getEffortMatches(game);
-
-    if (moodMatches) {
-      score += 1;
-    }
-
-    if (companyMatches) {
-      score += 1;
-    }
-
-    if (timeMatches) {
-      score += 1;
-    }
-
-    if (effortMatches) {
-      score += 1;
-    }
-
-    return score;
-  }
-
   // ===== RESULTS URL AND FOCUS =====
 
   function updateResultsUrl() {
@@ -520,13 +524,14 @@ if (resultsList) {
           moodMatches &&
           companyMatches &&
           enoughReviews &&
-          getMatchScore(game) >= minimumScore
+          getMatchScore(game, quizAnswers) >= minimumScore
         );
       });
 
       matchingGames.sort((firstGame, secondGame) => {
         const scoreDifference =
-          getMatchScore(secondGame) - getMatchScore(firstGame);
+          getMatchScore(secondGame, quizAnswers) -
+          getMatchScore(firstGame, quizAnswers);
 
         if (scoreDifference !== 0) {
           return scoreDifference;
@@ -534,8 +539,8 @@ if (resultsList) {
 
         // Prefer games built for the session length you picked.
         const sessionDifference =
-          Number(isIdealSessionLength(secondGame)) -
-          Number(isIdealSessionLength(firstGame));
+          Number(isIdealSessionLength(secondGame, quizAnswers)) -
+          Number(isIdealSessionLength(firstGame, quizAnswers));
 
         if (sessionDifference !== 0) {
           return sessionDifference;
@@ -609,11 +614,11 @@ if (resultsList) {
         card.querySelector(".game-summary").textContent =
           game.summary;
 
-        const score = getMatchScore(game);
+        const score = getMatchScore(game, quizAnswers);
 
         card.querySelector(".game-match-score").textContent = `${score}/4`;
         card.querySelector(".game-match-reason").textContent =
-          getMatchExplanation(game);
+          getMatchExplanation(game, quizAnswers);
 
         card.querySelector(".game-reviews").textContent =
           `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
@@ -740,6 +745,28 @@ if (detailsContainer) {
       const content = detailsTemplate.content.cloneNode(true);
 
       detailsTitle.textContent = game.name;
+
+      // Repeat the fit from the results card when the quiz answers came
+      // along and the game is one the results could have shown.
+      const answers = {
+        time: detailsParams.get("time"),
+        company: detailsParams.get("company"),
+        mood: detailsParams.get("mood"),
+        effort: detailsParams.get("effort")
+      };
+      const detailsFit = document.querySelector("#details-fit");
+      const canExplainFit =
+        Object.values(answers).every(Boolean) &&
+        game.mood.includes(answers.mood) &&
+        (answers.company === "any" || game.company.includes(answers.company));
+
+      if (canExplainFit) {
+        detailsFit.querySelector(".game-match-score").textContent =
+          `${getMatchScore(game, answers)}/4`;
+        detailsFit.querySelector(".details-fit-reason").textContent =
+          getMatchExplanation(game, answers);
+        detailsFit.hidden = false;
+      }
       content.querySelector(".game-description").textContent =
         game.description;
       const developers = Array.isArray(game.developers)
