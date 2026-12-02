@@ -160,15 +160,6 @@ if (quizForm) {
     }
   }
 
-
-  // Move focus to the newly displayed question.
-  if (moveFocus) {
-    const legend = questions[currentQuestion].querySelector("legend");
-    legend.tabIndex = -1;
-    legend.focus();
-  }
-}
-
 function nextQuestion(event) {
   const invalidInput =
     questions[currentQuestion].querySelector("input:invalid");
@@ -772,17 +763,6 @@ if (detailsContainer) {
       } else {
         image.hidden = true;
         galleryStatus.textContent = "No images are available for this game.";
-      }
-
-      image.addEventListener("error", () => {
-        image.hidden = true;
-      });
-
-      if (game.headerImage) {
-        image.src = game.headerImage;
-        image.alt = `${game.name} cover artwork`;
-      } else {
-        image.hidden = true;
       }
 
       const steamLink = content.querySelector(".game-steam-link");
