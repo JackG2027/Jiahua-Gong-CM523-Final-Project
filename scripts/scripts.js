@@ -62,7 +62,7 @@ if (quizForm) {
     });
 
     const message =
-      `${answeredCount} of ${questions.length} questions answered.`;
+      `${answeredCount} of ${questions.length} stages cleared.`;
 
     if (progressStatus.textContent !== message) {
       progressStatus.textContent = message;
@@ -95,6 +95,27 @@ if (quizForm) {
     if (event.animationName === "quiz-options-enter") {
       event.target.closest(".quiz-question").classList.remove("is-entering");
     }
+
+    if (event.animationName === "quiz-option-lock-in") {
+      event.target.classList.remove("is-locking-in");
+    }
+  });
+
+  // ===== LOCK-IN FEEDBACK =====
+  // Bump the card only when someone picks it, not when answers are
+  // restored from the URL or a question is shown again.
+
+  quizForm.addEventListener("change", (event) => {
+    const option = event.target.closest(".quiz-option");
+
+    if (!option || motionPreference.matches) {
+      return;
+    }
+
+    option.classList.remove("is-locking-in");
+    // Read layout so the animation restarts on a repeat pick.
+    void option.offsetWidth;
+    option.classList.add("is-locking-in");
   });
 
   // ===== RESTORE ANSWERS FROM THE URL =====
@@ -285,20 +306,20 @@ if (resultsList) {
       any: "No time limit"
     },
     company: {
-      solo: "Just me",
-      duo: "Me and a friend",
-      group: "Three or more",
-      any: "Solo or social"
+      solo: "Solo",
+      duo: "Duo",
+      group: "Squad of 3+",
+      any: "Any party size"
     },
     effort: {
-      low: "Keep it light",
-      medium: "A little engagement",
-      high: "Ready to focus",
-      any: "Any effort level"
+      low: "Easy",
+      medium: "Normal",
+      high: "Hard",
+      any: "Any difficulty"
     }
   };
   const answerNames = {
-    time: "Time", company: "Who", mood: "Mood", effort: "Effort"
+    time: "Session", company: "Party", mood: "Vibe", effort: "Difficulty"
   };
 
   if (
@@ -354,18 +375,18 @@ if (resultsList) {
     const effortMatches = getEffortMatches(game);
 
     if (timeMatches && effortMatches) {
-      return "Fits all four preferences.";
+      return "Fits all four picks.";
     }
 
     if (timeMatches) {
-      return "Fits your mood, group size, and time; effort differs.";
+      return "Fits your vibe, party, and session; difficulty differs.";
     }
 
     if (effortMatches) {
-      return "Fits your mood, group size, and effort; sessions run longer than your time.";
+      return "Fits your vibe, party, and difficulty; sessions run longer than your time.";
     }
 
-    return "Fits your mood and group size; sessions run longer and effort differs.";
+    return "Fits your vibe and party; sessions run longer and difficulty differs.";
   }
 
   // ===== MATCH SCORING =====
@@ -601,7 +622,7 @@ if (resultsList) {
 
       if (displayedGames.length === 0) {
         resultsStatus.textContent = exactMatches.checked
-          ? "No games match all four preferences yet. Uncheck the filter to include close matches, or change your answers."
+          ? "No games match all four picks yet. Uncheck the filter to include close matches, or change your answers."
           : "No suitable games found in our current collection. Try changing your answers.";
       } else {
         const matchLabel =
