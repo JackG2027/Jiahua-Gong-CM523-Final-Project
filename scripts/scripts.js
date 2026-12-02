@@ -353,7 +353,15 @@ if (resultsList) {
   const quizParams = new URLSearchParams(window.location.search);
   const backToQuiz = document.querySelector("#back-to-quiz");
 
-  if (backToQuiz) {
+  // "Surprise me" on the homepage skips the quiz: the page then shows
+  // three random games, says plainly that nothing was matched, and
+  // points back to the quiz for picks that fit.
+  const isSurprise = quizParams.get("surprise") === "1";
+
+  if (backToQuiz && isSurprise) {
+    backToQuiz.href = "quiz.html?fresh=1";
+    backToQuiz.textContent = "Take the quiz for picks that fit";
+  } else if (backToQuiz) {
     const quizUrl = new URL("quiz.html", window.location.href);
 
     quizUrl.search = quizParams.toString();
@@ -468,6 +476,76 @@ if (resultsList) {
     }
   }
 
+  // ===== GAME DATA AND CARDS =====
+
+  async function getGames() {
+    if (cachedGames === null) {
+      const response = await fetch("data/games.json");
+
+      if (!response.ok) {
+        throw new Error(`Game data request failed: ${response.status}`);
+      }
+
+      const games = await response.json();
+
+      if (!Array.isArray(games)) {
+        throw new Error("Game data must be an array.");
+      }
+
+      cachedGames = games;
+    }
+
+    return cachedGames;
+  }
+
+  function buildCard(game, index) {
+    const card = cardTemplate.content.cloneNode(true);
+    const image = card.querySelector(".game-image");
+
+    image.addEventListener("error", () => {
+      image.hidden = true;
+    });
+
+    // Only three cards show per set, so none load lazily; the first
+    // card's image is the largest thing on screen, so it goes first.
+    if (index === 0) {
+      image.fetchPriority = "high";
+    }
+
+    if (game.headerImage) {
+      image.src = game.headerImage;
+    } else {
+      image.hidden = true;
+    }
+
+    card.querySelector(".game-title").textContent = game.name;
+    card.querySelector(".game-summary").textContent = game.summary;
+
+    // Random picks were never matched, so they carry no score.
+    if (isSurprise) {
+      card.querySelector(".game-match").remove();
+    } else {
+      card.querySelector(".game-match-score").textContent =
+        `${getMatchScore(game, quizAnswers)}/4`;
+      card.querySelector(".game-match-reason").textContent =
+        getMatchExplanation(game, quizAnswers);
+    }
+
+    card.querySelector(".game-reviews").textContent =
+      `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
+
+    const detailsLink = card.querySelector(".game-details-link");
+    const detailsUrl = new URL("game-details.html", window.location.href);
+
+    detailsUrl.search = window.location.search;
+    detailsUrl.searchParams.set("id", game.id);
+
+    detailsLink.href = detailsUrl.href;
+    detailsLink.setAttribute("aria-label", `View game details: ${game.name}`);
+
+    return card;
+  }
+
   // ===== LOAD AND DISPLAY MATCHES =====
 
   async function loadGames() {
@@ -488,23 +566,7 @@ if (resultsList) {
     resultsStatus.textContent = "Loading game information…";
 
     try {
-      if (cachedGames === null) {
-        const response = await fetch("data/games.json");
-
-        if (!response.ok) {
-          throw new Error(
-            `Game data request failed: ${response.status}`
-          );
-        }
-
-        const games = await response.json();
-
-        if (!Array.isArray(games)) {
-          throw new Error("Game data must be an array.");
-        }
-
-        cachedGames = games;
-      }
+      await getGames();
 
       exactMatches.disabled = false;
 
@@ -589,59 +651,7 @@ if (resultsList) {
       resultsList.replaceChildren();
 
       displayedGames.forEach((game, index) => {
-        const card = cardTemplate.content.cloneNode(true);
-        const image = card.querySelector(".game-image");
-
-        image.addEventListener("error", () => {
-          image.hidden = true;
-        });
-
-        // Only three cards show per set, so none load lazily; the first
-        // card's image is the largest thing on screen, so it goes first.
-        if (index === 0) {
-          image.fetchPriority = "high";
-        }
-
-        if (game.headerImage) {
-          image.src = game.headerImage;
-        } else {
-          image.hidden = true;
-        }
-
-        card.querySelector(".game-title").textContent =
-          game.name;
-
-        card.querySelector(".game-summary").textContent =
-          game.summary;
-
-        const score = getMatchScore(game, quizAnswers);
-
-        card.querySelector(".game-match-score").textContent = `${score}/4`;
-        card.querySelector(".game-match-reason").textContent =
-          getMatchExplanation(game, quizAnswers);
-
-        card.querySelector(".game-reviews").textContent =
-          `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
-
-        const detailsLink =
-          card.querySelector(".game-details-link");
-
-        const detailsUrl = new URL(
-          "game-details.html",
-          window.location.href
-        );
-
-        detailsUrl.search = window.location.search;
-        detailsUrl.searchParams.set("id", game.id);
-
-        detailsLink.href = detailsUrl.href;
-
-        detailsLink.setAttribute(
-          "aria-label",
-          `View game details: ${game.name}`
-        );
-
-        resultsList.append(card);
+        resultsList.append(buildCard(game, index));
       });
 
       if (displayedGames.length === 0) {
@@ -667,28 +677,121 @@ if (resultsList) {
     }
   }
 
+  // ===== SURPRISE PICKS =====
+
+  const shuffleButton = document.querySelector("#shuffle-picks");
+  const picksPerSurprise = 3;
+
+  // Fisher–Yates: every game in the pool is equally likely.
+  function pickRandomGames(pool, count) {
+    const shuffled = [...pool];
+
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [shuffled[index], shuffled[swapIndex]] =
+        [shuffled[swapIndex], shuffled[index]];
+    }
+
+    return shuffled.slice(0, count);
+  }
+
+  // The picks live in the URL, so coming back from a game's details
+  // shows the same three instead of a fresh draw.
+  async function showSurprise(reshuffle = false) {
+    resultsStatus.textContent = "Picking three games…";
+
+    try {
+      const pool = (await getGames()).filter((game) => {
+        return game.reviewCount >= 5000;
+      });
+
+      const savedIds = (quizParams.get("picks") || "")
+        .split(",")
+        .map(Number);
+      const savedPicks = savedIds
+        .map((id) => pool.find((game) => game.id === id))
+        .filter(Boolean);
+
+      let picks = savedPicks;
+
+      if (reshuffle || picks.length !== picksPerSurprise) {
+        // A new draw avoids the games already on screen when it can.
+        const fresh = pool.filter((game) => !savedIds.includes(game.id));
+        picks = pickRandomGames(
+          fresh.length >= picksPerSurprise ? fresh : pool,
+          picksPerSurprise
+        );
+      }
+
+      quizParams.set("picks", picks.map((game) => game.id).join(","));
+      const surpriseUrl = new URL(window.location.href);
+      surpriseUrl.search = quizParams.toString();
+      window.history.replaceState(null, "", surpriseUrl.href);
+
+      resultsList.replaceChildren(
+        ...picks.map((game, index) => buildCard(game, index))
+      );
+
+      // The names repeat the cards, so they are for screen readers
+      // only: each shuffle is announced with what changed.
+      const pickedNames = document.createElement("span");
+      pickedNames.className = "visually-hidden";
+      pickedNames.textContent =
+        ` Now showing ${picks.map((game) => game.name).join(", ")}.`;
+
+      resultsStatus.replaceChildren(
+        `Picked at random from ${pool.length} games, not matched to you.`,
+        pickedNames
+      );
+    } catch (error) {
+      resultsStatus.textContent =
+        "Game information could not be loaded. Please try refreshing the page.";
+
+      console.error("Unable to load games:", error);
+    } finally {
+      resultsList.removeAttribute("aria-busy");
+    }
+  }
+
   // ===== RESULTS CONTROLS =====
 
-  exactMatches.addEventListener("change", () => {
-    currentSet = 1;
+  if (isSurprise) {
+    document.querySelector("#results-title").textContent =
+      "Three random games to try";
+    document.title = "Surprise picks | GameMatch";
+    exactMatches.closest(".results-filter").hidden = true;
+    document.querySelector(".results-reset-link").hidden = true;
+    shuffleButton.hidden = false;
+
+    // Focus stays on the button so a keyboard player can keep
+    // shuffling; the status line announces the new names.
+    shuffleButton.addEventListener("click", () => {
+      showSurprise(true);
+    });
+
+    showSurprise();
+  } else {
+    exactMatches.addEventListener("change", () => {
+      currentSet = 1;
+      loadGames();
+    });
+
+    nextSetButton.addEventListener("click", async () => {
+      currentSet += 1;
+
+      await loadGames();
+      focusFirstResult();
+    });
+
+    previousSetButton.addEventListener("click", async () => {
+      currentSet -= 1;
+
+      await loadGames();
+      focusFirstResult();
+    });
+
     loadGames();
-  });
-
-  nextSetButton.addEventListener("click", async () => {
-    currentSet += 1;
-
-    await loadGames();
-    focusFirstResult();
-  });
-
-  previousSetButton.addEventListener("click", async () => {
-    currentSet -= 1;
-
-    await loadGames();
-    focusFirstResult();
-  });
-
-  loadGames();
+  }
 }
 
 // ===== GAME DETAILS =====
@@ -709,6 +812,11 @@ if (detailsContainer) {
   const resultsUrl = new URL("results.html", window.location.href);
   resultsUrl.search = detailsParams.toString();
   backLink.href = resultsUrl.href;
+
+  // From "Surprise me", the way back is to the same three random picks.
+  if (detailsParams.get("surprise") === "1") {
+    backLink.textContent = "← Back to surprise picks";
+  }
 
   const mood = detailsParams.get("mood");
 

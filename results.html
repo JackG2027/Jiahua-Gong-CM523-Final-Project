@@ -61,7 +61,7 @@
 
     <main id="main" class="container results-page" tabindex="-1">
       <header class="results-header">
-        <h1>Your picks</h1>
+        <h1 id="results-title">Your picks</h1>
 
         <dl
           class="answer-summary"
@@ -79,6 +79,16 @@
             <input type="checkbox" role="switch" id="exact-matches" disabled />
             <span>Only show 4/4 matches</span>
           </label>
+
+          <!-- Shown instead of the filter when the picks are random. -->
+          <button
+            class="secondary-button"
+            id="shuffle-picks"
+            type="button"
+            hidden
+          >
+            Shuffle picks
+          </button>
         </div>
       </div>
       <ul class="game-grid" id="game-results" aria-busy="true"></ul>
