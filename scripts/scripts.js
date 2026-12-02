@@ -636,12 +636,6 @@ if (detailsContainer) {
         genreList.append(item);
       });
 
-      genres.forEach((genre) => {
-        const item = document.createElement("li");
-        item.textContent = genre;
-        genreList.append(item);
-      });
-
       const priceValue = content.querySelector(".game-price");
       const priceDate = content.querySelector(".game-price-date");
       const priceTime = content.querySelector(".game-price-checked");
