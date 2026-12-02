@@ -1,4 +1,16 @@
 /* WRITE YOUR JS HERE... YOU MAY REQUIRE MORE THAN ONE JS FILE. IF SO SAVE IT SEPARATELY IN THE SCRIPTS DIRECTORY */
+// ===== PAGE TRANSITIONS =====
+
+// The browser skips a page transition when the tab is hidden or the
+// page reloads partway through. The page still loads normally, so a
+// skipped transition is expected and should not show as an error.
+function ignoreSkippedTransition(event) {
+  event.viewTransition?.ready.catch(() => {});
+}
+
+window.addEventListener("pageswap", ignoreSkippedTransition);
+window.addEventListener("pagereveal", ignoreSkippedTransition);
+
 // ===== MOOD COLORS =====
 
 const moodInputs = document.querySelectorAll('input[name="mood"]');
@@ -770,8 +782,6 @@ if (detailsContainer) {
       genreValue.textContent = genres.join(", ");
 
       const priceValue = content.querySelector(".game-price");
-      const priceDate = content.querySelector(".game-price-date");
-      const priceTime = content.querySelector(".game-price-checked");
 
       const hasPrice =
         typeof game.isFree === "boolean" &&
@@ -789,25 +799,57 @@ if (detailsContainer) {
             style: "currency",
             currency: "USD"
           }).format(game.priceCents / 100);
-
-        priceTime.dateTime = game.priceCheckedAt;
-        priceTime.textContent = game.priceCheckedAt;
       } else {
         priceValue.textContent = "Check price on Steam";
-        priceDate.hidden = true;
       }
-      content.querySelector(".game-reviews").textContent =
-        `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
 
-      const reviewDate = content.querySelector(".game-review-date");
-      reviewDate.dateTime = game.reviewsCheckedAt;
-      reviewDate.textContent = game.reviewsCheckedAt;
+      content.querySelector(".game-review-label").textContent =
+        game.reviewLabel;
+      content.querySelector(".game-review-count").textContent =
+        `${game.reviewCount.toLocaleString()} reviews`;
+
+      // Price and reviews are a snapshot, not live data. When both were
+      // checked the same day the date is stated once; otherwise each
+      // keeps its own.
+      const snapshot = content.querySelector(".game-snapshot");
+
+      function checkedOn(date) {
+        const time = document.createElement("time");
+        time.dateTime = date;
+        time.textContent = date;
+        return time;
+      }
+
+      if (hasPrice && game.priceCheckedAt === game.reviewsCheckedAt) {
+        snapshot.append(
+          "US price (USD) and reviews checked ",
+          checkedOn(game.reviewsCheckedAt),
+          "."
+        );
+      } else if (hasPrice) {
+        snapshot.append(
+          "US price (USD) checked ",
+          checkedOn(game.priceCheckedAt),
+          ". Reviews checked ",
+          checkedOn(game.reviewsCheckedAt),
+          "."
+        );
+      } else {
+        snapshot.append("Reviews checked ", checkedOn(game.reviewsCheckedAt), ".");
+      }
 
       const image = content.querySelector(".gallery-main-image");
       const thumbnails = content.querySelector(".gallery-thumbnails");
       const galleryStatus = content.querySelector(".gallery-status");
 
       const galleryImages = [];
+
+      // Gameplay leads: screenshots fill the 16:9 frame exactly, while
+      // the wider cover art would sit between dark bands. The cover
+      // stays available as the last thumbnail.
+      if (Array.isArray(game.screenshots)) {
+        galleryImages.push(...game.screenshots);
+      }
 
       if (game.headerImage) {
         galleryImages.push({
@@ -817,11 +859,7 @@ if (detailsContainer) {
         });
       }
 
-      if (Array.isArray(game.screenshots)) {
-        galleryImages.push(...game.screenshots);
-      }
-
-      // The cover is what people see first: fetch it ahead of the
+      // The first image is what people see first: fetch it ahead of the
       // thumbnails.
       image.fetchPriority = "high";
 

@@ -131,6 +131,11 @@ img {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
+/* <main> takes focus only as the skip link's target, so it is never a
+   control; ringing the whole page would just frame the content. */
+main:focus {
+  outline: none;
+}
 .container {
   width: calc(100% - var(--page-gutter) - var(--page-gutter));
   max-width: 76rem;
@@ -740,21 +745,44 @@ button:disabled {
 .game-details-page {
   padding-block: var(--space-16);
 }
-.results-page > h1,
 .game-details-page > .game-title {
   margin-bottom: var(--space-8);
   font-size: 3rem;
 }
+/* The title and the answers share one row: the title holds the left,
+   the answers sit flush right on its baseline, so the row is balanced
+   instead of four short values strung out from the left edge. */
+.results-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6) var(--space-12);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--rule);
+}
+.results-header h1 {
+  margin: 0;
+  font-size: 3rem;
+}
 .answer-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: var(--space-6);
-  margin: 0 0 var(--space-8);
-  padding-block: var(--space-6);
-  border-block: 1px solid var(--rule);
+  grid-template-columns: repeat(4, auto);
+  margin: 0;
 }
 .answer-summary > div {
   min-width: 0;
+  padding-inline: var(--space-6);
+}
+.answer-summary > div:first-child {
+  padding-inline-start: 0;
+}
+.answer-summary > div:last-child {
+  padding-inline-end: 0;
+}
+.answer-summary > div + div {
+  border-inline-start: 1px solid var(--rule);
 }
 .answer-summary dt {
   margin-bottom: var(--space-1);
@@ -765,7 +793,11 @@ button:disabled {
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+}
+/* The vibe set the page's accent colour, so its answer wears it. */
+.answer-summary > div:first-child dd {
+  color: var(--accent);
 }
 .results-toolbar {
   display: flex;
@@ -795,12 +827,52 @@ button:disabled {
   cursor: default;
   color: var(--muted);
 }
+/* A switch, not a tick box: the filter changes the list the moment it
+   is flipped, and the track fills with the vibe's accent when on. */
 .results-filter input {
+  appearance: none;
+  position: relative;
   flex-shrink: 0;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 2.75rem;
+  height: 1.5rem;
   margin: 0;
-  accent-color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: inherit;
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
+}
+.results-filter input::before {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--muted);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease-out;
+}
+.results-filter:hover input:not(:disabled) {
+  border-color: var(--text);
+}
+.results-filter input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.results-filter input:checked::before {
+  transform: translateX(1.25rem);
+  background: var(--background);
+}
+.results-filter input:disabled {
+  opacity: 0.5;
+}
+.results-filter input:focus-visible {
+  outline-offset: 3px;
 }
 .game-grid {
   display: grid;
@@ -973,11 +1045,28 @@ button:disabled {
 #game-details-status:empty {
   margin: 0;
 }
+/* The gallery holds the left column; the description and the facts
+   stack beside it. On narrow screens the description moves above the
+   gallery, so a player learns what the game is before scrolling. */
 .game-details-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "gallery about"
+    "gallery info";
   align-items: start;
-  gap: var(--space-12);
+  column-gap: var(--space-12);
+  row-gap: var(--space-8);
+}
+.game-details-layout > .game-description {
+  grid-area: about;
+}
+.game-gallery {
+  grid-area: gallery;
+}
+.game-info {
+  grid-area: info;
 }
 .game-gallery,
 .game-info {
@@ -1037,60 +1126,56 @@ button:disabled {
 .gallery-status:empty {
   margin: 0;
 }
-.game-info .game-description {
+.game-details-layout > .game-description {
+  max-width: 65ch;
   margin: 0;
   font-size: 1.125rem;
   line-height: 1.65;
 }
+/* A 2 × 2 sheet: what the game is (genres, developer) on top, and what
+   a player weighs before buying (price, reviews) below, set larger. */
 .game-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-6);
-  margin: var(--space-8) 0;
-  padding-block: var(--space-6);
-  border-block: 1px solid var(--rule);
+  margin: 0;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
 }
 .game-facts > div {
   min-width: 0;
 }
-/* Genres and developer share the first row; the price, the one
-   number a player compares, gets the full width beneath them. */
-.game-facts .game-price-row {
-  grid-column: 1 / -1;
-}
 .game-facts dt {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
   color: var(--muted);
   font-size: 0.875rem;
 }
 .game-facts dd {
   margin: 0;
   font-size: 1rem;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
-.game-facts .game-price {
-  font-size: 1.5rem;
+.game-facts .game-price,
+.game-facts .game-review-label {
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.3;
+  text-wrap: balance;
+}
+.game-facts .game-price {
   font-variant-numeric: tabular-nums;
 }
-.game-facts .game-price-date {
-  margin-top: var(--space-2);
+.game-facts .game-review-count {
+  margin-top: var(--space-1);
   color: var(--muted);
   font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
-.game-info h2 {
-  margin-bottom: var(--space-3);
-  font-size: 1.5rem;
-}
-.game-info .game-reviews {
-  margin: 0 0 var(--space-2);
-  font-size: 1rem;
-}
-.review-date-copy {
-  margin: 0 0 var(--space-8);
+.game-snapshot {
+  margin: var(--space-6) 0 var(--space-8);
   color: var(--muted);
   font-size: 0.875rem;
+  line-height: 1.5;
 }
 .game-info .primary-link {
   width: 100%;
@@ -1479,7 +1564,9 @@ button:disabled {
   .secondary-button,
   .game-details-link,
   .quiz-option,
-  .gallery-thumbnail {
+  .gallery-thumbnail,
+  .results-filter input,
+  .results-filter input::before {
     transition: none;
   }
 }
@@ -1505,6 +1592,25 @@ button:disabled {
   }
   .home-intro h1 {
     max-width: none;
+  }
+}
+/* Below 600px the four answers no longer fit on one line, so they
+   form a 2 × 2 block with a divider between each pair. */
+@media (max-width: 600px) {
+  .answer-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-4);
+    width: 100%;
+  }
+  .answer-summary > div:nth-child(odd) {
+    padding-inline: 0 var(--space-4);
+    border-inline-start: 0;
+  }
+  .answer-summary > div:nth-child(even) {
+    padding-inline: var(--space-4) 0;
+  }
+  .answer-summary dd {
+    white-space: normal;
   }
 }
 @media (max-width: 768px) {
@@ -1597,7 +1703,7 @@ button:disabled {
     padding-block: var(--space-8);
   }
   .quiz-page > h1,
-  .results-page > h1 {
+  .results-header h1 {
     font-size: 2.5rem;
   }
   .quiz-progress ol {
@@ -1634,12 +1740,17 @@ button:disabled {
   }
   .game-details-layout {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "about"
+      "gallery"
+      "info";
     gap: var(--space-8);
   }
   .gallery-thumbnails {
     grid-auto-columns: 5rem;
   }
-  .game-info .game-description {
+  .game-details-layout > .game-description {
     font-size: 1rem;
   }
   .content-page {
@@ -1716,8 +1827,14 @@ button:disabled {
     align-self: flex-start;
     margin-inline-start: 0;
   }
+  /* Keep the 2 × 2 sheet on phones: every value is short enough to
+     wrap within half the width, and it saves two rows of scrolling. */
   .game-facts {
-    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+  .game-facts .game-price,
+  .game-facts .game-review-label {
+    font-size: 1.125rem;
   }
 }
 @media (forced-colors: active) {
@@ -1755,6 +1872,16 @@ button:disabled {
   .quiz-option:has(input:checked),
   .gallery-thumbnail[aria-pressed="true"] {
     outline: 2px solid Highlight;
+  }
+  /* The switch is drawn with backgrounds that forced colours remove;
+     fall back to the system checkbox. */
+  .results-filter input {
+    appearance: auto;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .results-filter input::before {
+    display: none;
   }
   .quiz-progress a[aria-current="step"] {
     outline: 1px solid Highlight;

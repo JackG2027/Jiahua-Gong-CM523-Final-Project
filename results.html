@@ -60,21 +60,23 @@
     </header>
 
     <main id="main" class="container results-page" tabindex="-1">
-      <h1>Your picks</h1>
+      <header class="results-header">
+        <h1>Your picks</h1>
 
-      <dl
-        class="answer-summary"
-        id="answer-summary"
-        aria-label="Your quiz answers"
-        hidden
-      ></dl>
+        <dl
+          class="answer-summary"
+          id="answer-summary"
+          aria-label="Your quiz answers"
+          hidden
+        ></dl>
+      </header>
 
       <div class="results-toolbar">
         <p id="results-status" role="status"></p>
 
         <div class="results-filters">
           <label class="results-filter">
-            <input type="checkbox" id="exact-matches" disabled />
+            <input type="checkbox" role="switch" id="exact-matches" disabled />
             <span>Only show 4/4 matches</span>
           </label>
         </div>

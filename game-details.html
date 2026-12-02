@@ -75,6 +75,8 @@
       <template id="game-details-template">
         <article class="game-details-content">
           <div class="game-details-layout">
+            <p class="game-description"></p>
+
             <div class="game-gallery">
               <img class="gallery-main-image" alt="" width="920" height="430" />
 
@@ -88,8 +90,6 @@
             </div>
 
             <div class="game-info">
-              <p class="game-description"></p>
-
               <dl class="game-facts">
                 <div class="game-genre-row">
                   <dt>Genres</dt>
@@ -102,22 +102,20 @@
                 </div>
 
                 <div class="game-price-row">
-                  <dt>Steam price (USD snapshot)</dt>
+                  <dt>Price</dt>
                   <dd class="game-price"></dd>
-                  <dd class="game-price-date">
-                    Checked <time class="game-price-checked"></time>.
-                  </dd>
+                </div>
+
+                <div class="game-reviews-row">
+                  <dt>Steam reviews</dt>
+                  <dd class="game-review-label"></dd>
+                  <dd class="game-review-count"></dd>
                 </div>
               </dl>
 
-              <h2>Steam reviews</h2>
-
-              <p class="game-reviews"></p>
-
-              <p class="review-date-copy">
-                Review data checked
-                <time class="game-review-date"></time>.
-              </p>
+              <!-- One line dates the price and reviews together, so the
+                   snapshot is stated once instead of under each fact. -->
+              <p class="game-snapshot"></p>
 
               <a class="primary-link game-steam-link"> View on Steam </a>
             </div>
