@@ -450,21 +450,53 @@ button:disabled {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
+/* ===== QUIZ CHOICES: ONE CARD STYLE FOR EVERY QUESTION ===== */
+/* --option-colour is the chosen mood colour (via --accent);
+   mood cards override it so each one previews its own colour. */
 .quiz-option {
+  --option-colour: var(--accent);
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  min-height: 5.5rem;
-  padding: var(--space-6);
+  min-height: 5rem;
+  padding: var(--space-4) var(--card-inset);
   border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  font-size: 1.125rem;
-  line-height: 1.4;
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--text);
   cursor: pointer;
 }
+.option-name {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.option-selected {
+  visibility: hidden;
+  color: var(--option-colour);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+/* Same three states for every question:
+   rest = neutral border, hover = coloured border,
+   selected = coloured double border + soft tint + "Selected". */
 .quiz-option:hover {
-  border-color: var(--text);
+  border-color: var(--option-colour);
+}
+.quiz-option:hover input[type="radio"] {
+  border-color: var(--option-colour);
+}
+.quiz-option:has(input:checked) {
+  border-color: var(--option-colour);
+  background: color-mix(in srgb, var(--option-colour) 12%, transparent);
+  outline: 1px solid var(--option-colour);
+  outline-offset: -2px;
+}
+.quiz-option:has(input:checked) .option-selected {
+  visibility: visible;
 }
 /* Keep real radios; CSS replaces only their visual appearance. */
 .quiz-option input[type="radio"] {
@@ -478,7 +510,7 @@ button:disabled {
   border: 2px solid var(--border);
   border-radius: 50%;
   background: transparent;
-  color: var(--accent);
+  color: var(--option-colour);
   cursor: pointer;
 }
 .quiz-option input[type="radio"]::before {
@@ -495,98 +527,33 @@ button:disabled {
 .quiz-option input[type="radio"]:checked::before {
   transform: scale(1);
 }
-.quiz-option:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--background);
-  outline: 1px solid var(--accent);
-  outline-offset: -2px;
-}
-/* ===== MOOD FIRST: FOUR DISTINCT COLOURS, ONE NATIVE CHOICE ===== */
-/* At most two columns; collapse when labels need more room. */
-.quiz-options.mood-options {
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, max(10rem, calc((100% - var(--space-4)) / 2))), 1fr)
-  );
-}
-.quiz-option.mood-option {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: var(--space-3);
-  min-height: 11rem;
-  padding: var(--card-inset);
-  border: 1px solid var(--mood-colour);
-  border-radius: var(--radius-card);
-  background: transparent;
-  color: var(--text);
-}
-.mood-option--relaxing {
-  --mood-colour: var(--relaxing);
-}
-.mood-option--energetic {
-  --mood-colour: var(--energetic);
-}
-.mood-option--immersive {
-  --mood-colour: var(--immersive);
-}
-.mood-option--competitive {
-  --mood-colour: var(--competitive);
-}
-.mood-option-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-.mood-selected {
-  visibility: hidden;
-  color: var(--mood-colour);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-.mood-copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-.mood-name {
-  color: var(--mood-colour);
-  overflow-wrap: anywhere;
-  font-family: var(--font-heading);
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1;
-}
-.mood-hint {
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.4;
-}
-.quiz-option.mood-option input[type="radio"] {
-  border-color: var(--mood-colour);
-  color: var(--mood-colour);
-}
-.quiz-option.mood-option:hover {
-  outline: 1px solid var(--mood-colour);
-  outline-offset: -2px;
-}
-.quiz-option.mood-option:has(input:checked) {
-  border-color: var(--mood-colour);
-  background: transparent;
-  outline: 1px solid var(--mood-colour);
-  outline-offset: -2px;
-}
-.mood-option:has(input:checked) .mood-selected {
-  visibility: visible;
-}
-.quiz-option.mood-option:has(input:focus-visible) {
+.quiz-option:has(input:focus-visible) {
   outline: 3px solid var(--text);
   outline-offset: 4px;
 }
-.quiz-option.mood-option input:focus-visible {
+.quiz-option input:focus-visible {
   outline: none;
+}
+
+/* Mood cards share the same card; only the name and radio ring
+   preview each mood's colour (borders stay neutral until hover). */
+.mood-option--relaxing {
+  --option-colour: var(--relaxing);
+}
+.mood-option--energetic {
+  --option-colour: var(--energetic);
+}
+.mood-option--immersive {
+  --option-colour: var(--immersive);
+}
+.mood-option--competitive {
+  --option-colour: var(--competitive);
+}
+.mood-option input[type="radio"] {
+  border-color: var(--option-colour);
+}
+.mood-option .option-name {
+  color: var(--option-colour);
 }
 
 .quiz-actions {
@@ -1198,15 +1165,8 @@ button:disabled {
   .quiz-options {
     grid-template-columns: minmax(0, 1fr);
   }
-  .quiz-option.mood-option {
-    min-height: 10rem;
-    padding: min(var(--space-4), 16px);
-  }
-  .mood-name {
-    font-size: 1.875rem;
-  }
-  .mood-hint {
-    font-size: 0.875rem;
+  .option-name {
+    font-size: 1.125rem;
   }
   .quiz-actions {
     display: grid;
@@ -1287,8 +1247,8 @@ button:disabled {
     top: 1.25rem;
   }
   .quiz-option {
-    padding: var(--space-4);
-    font-size: 1rem;
+    min-height: 4.5rem;
+    padding: var(--space-3) var(--space-4);
   }
   .game-card-copy {
     padding: var(--card-inset);
