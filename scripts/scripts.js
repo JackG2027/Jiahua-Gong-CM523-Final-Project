@@ -892,6 +892,24 @@ if (detailsContainer) {
 
       let requestedImage = 0;
 
+      // Each screenshot comes in three Steam sizes: 116px (about 6 KB),
+      // 600px (about 85 KB) and 1920px (about 470 KB). The strip uses
+      // the 116px file, and the large frame fetches only the one size it
+      // can show.
+      function getStripVersion(galleryImage) {
+        return galleryImage.thumbnail.replace(".600x338.", ".116x65.");
+      }
+
+      // The 600px file stays sharp until the frame is wider than it can
+      // fill. Pixel density is capped at 1.5, so phones keep the 600px
+      // file instead of downloading the 1920px one.
+      function getFrameVersion(galleryImage) {
+        const neededWidth =
+          image.clientWidth * Math.min(window.devicePixelRatio, 1.5);
+
+        return neededWidth > 600 ? galleryImage.full : galleryImage.thumbnail;
+      }
+
       function showImage(index) {
         const selectedImage = galleryImages[index];
 
@@ -903,19 +921,19 @@ if (detailsContainer) {
         if (selectedImage.thumbnail === selectedImage.full) {
           image.src = selectedImage.full;
         } else {
-          // Show the thumbnail the strip already loaded right away, then
-          // swap in the full 1920px screenshot once it has decoded, so a
-          // click answers instantly instead of after a large download.
-          image.src = selectedImage.thumbnail;
+          // Answer at once with the strip's copy, already downloaded,
+          // then swap in the sharp version once it has decoded.
+          const sharpSource = getFrameVersion(selectedImage);
+          image.src = getStripVersion(selectedImage);
 
-          const fullImage = new Image();
-          fullImage.src = selectedImage.full;
-          fullImage.decode().then(() => {
+          const sharpImage = new Image();
+          sharpImage.src = sharpSource;
+          sharpImage.decode().then(() => {
             if (requestedImage === index) {
-              image.src = selectedImage.full;
+              image.src = sharpSource;
             }
           }).catch(() => {
-            // Keep the thumbnail if the full-size image fails.
+            // Keep the small copy if the larger image fails.
           });
         }
 
@@ -939,11 +957,10 @@ if (detailsContainer) {
         button.className = "gallery-thumbnail";
         button.setAttribute("aria-label", `Show ${galleryImage.alt}`);
 
-        thumbnail.src = galleryImage.thumbnail;
+        thumbnail.src = getStripVersion(galleryImage);
         thumbnail.alt = "";
-        thumbnail.width = 160;
-        thumbnail.height = 90;
-        thumbnail.loading = "lazy";
+        thumbnail.width = 116;
+        thumbnail.height = 65;
 
         button.addEventListener("click", () => {
           showImage(index);
@@ -956,18 +973,20 @@ if (detailsContainer) {
 
       thumbnails.hidden = galleryImages.length < 2;
 
+      const steamLink = content.querySelector(".game-steam-link");
+      steamLink.href = game.steamUrl;
+      steamLink.textContent = "View on Steam";
+
+      detailsContainer.replaceChildren(content);
+
+      // Pick the first image only once the frame is on the page, so its
+      // width can decide which size to download.
       if (galleryImages.length > 0) {
         showImage(0);
       } else {
         image.hidden = true;
         galleryStatus.textContent = "No images are available for this game.";
       }
-
-      const steamLink = content.querySelector(".game-steam-link");
-      steamLink.href = game.steamUrl;
-      steamLink.textContent = "View on Steam";
-
-      detailsContainer.replaceChildren(content);
       detailsStatus.textContent = "";
       document.title = `${game.name} | GameMatch`;
     } catch (error) {
