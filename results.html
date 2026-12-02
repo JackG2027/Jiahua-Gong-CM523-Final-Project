@@ -19,6 +19,11 @@
       rel="stylesheet"
     />
 
+    <!-- Start the game data and Steam image connection early:
+         both are only discovered once the script runs. -->
+    <link rel="preload" href="data/games.json" as="fetch" crossorigin />
+    <link rel="preconnect" href="https://shared.akamai.steamstatic.com" />
+
     <!-- Shared styles -->
     <link rel="stylesheet" href="styles/normalize.css" />
     <link rel="stylesheet" href="styles/styles.css" />
@@ -74,7 +79,7 @@
           </label>
         </div>
       </div>
-      <ul class="game-grid" id="game-results"></ul>
+      <ul class="game-grid" id="game-results" aria-busy="true"></ul>
       <nav
         class="results-pagination"
         id="results-pagination"
@@ -105,7 +110,6 @@
               alt=""
               width="460"
               height="215"
-              loading="lazy"
             />
 
             <div class="game-card-copy">

@@ -464,6 +464,7 @@ if (resultsList) {
       resultsStatus.textContent =
         "Complete the quiz to get recommendations. Use Back to quiz to begin.";
 
+      resultsList.removeAttribute("aria-busy");
       return;
     }
 
@@ -570,13 +571,19 @@ if (resultsList) {
       updateResultsUrl();
       resultsList.replaceChildren();
 
-      displayedGames.forEach((game) => {
+      displayedGames.forEach((game, index) => {
         const card = cardTemplate.content.cloneNode(true);
         const image = card.querySelector(".game-image");
 
         image.addEventListener("error", () => {
           image.hidden = true;
         });
+
+        // Only three cards show per set, so none load lazily; the first
+        // card's image is the largest thing on screen, so it goes first.
+        if (index === 0) {
+          image.fetchPriority = "high";
+        }
 
         if (game.headerImage) {
           image.src = game.headerImage;
@@ -638,6 +645,8 @@ if (resultsList) {
         "Game information could not be loaded. Please try refreshing the page.";
 
       console.error("Unable to load games:", error);
+    } finally {
+      resultsList.removeAttribute("aria-busy");
     }
   }
 
@@ -694,6 +703,7 @@ if (detailsContainer) {
     if (!gameId) {
       detailsStatus.textContent =
         "Choose a game from your results to view its details.";
+      detailsContainer.removeAttribute("aria-busy");
       return;
     }
 
@@ -814,13 +824,38 @@ if (detailsContainer) {
         galleryImages.push(...game.screenshots);
       }
 
+      // The cover is what people see first: fetch it ahead of the
+      // thumbnails.
+      image.fetchPriority = "high";
+
+      let requestedImage = 0;
+
       function showImage(index) {
         const selectedImage = galleryImages[index];
 
+        requestedImage = index;
         image.hidden = false;
         image.alt = selectedImage.alt;
         galleryStatus.textContent = "";
-        image.src = selectedImage.full;
+
+        if (selectedImage.thumbnail === selectedImage.full) {
+          image.src = selectedImage.full;
+        } else {
+          // Show the thumbnail the strip already loaded right away, then
+          // swap in the full 1920px screenshot once it has decoded, so a
+          // click answers instantly instead of after a large download.
+          image.src = selectedImage.thumbnail;
+
+          const fullImage = new Image();
+          fullImage.src = selectedImage.full;
+          fullImage.decode().then(() => {
+            if (requestedImage === index) {
+              image.src = selectedImage.full;
+            }
+          }).catch(() => {
+            // Keep the thumbnail if the full-size image fails.
+          });
+        }
 
         thumbnails.querySelectorAll("button").forEach((button, buttonIndex) => {
           button.setAttribute("aria-pressed", String(buttonIndex === index));
@@ -878,6 +913,8 @@ if (detailsContainer) {
         "Game information could not be loaded. Please try refreshing the page.";
 
       console.error("Unable to load game details:", error);
+    } finally {
+      detailsContainer.removeAttribute("aria-busy");
     }
   }
 

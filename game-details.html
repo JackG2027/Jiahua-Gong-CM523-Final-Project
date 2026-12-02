@@ -19,6 +19,11 @@
       rel="stylesheet"
     />
 
+    <!-- Start the game data and Steam image connection early:
+         both are only discovered once the script runs. -->
+    <link rel="preload" href="data/games.json" as="fetch" crossorigin />
+    <link rel="preconnect" href="https://shared.akamai.steamstatic.com" />
+
     <!-- Shared styles -->
     <link rel="stylesheet" href="styles/normalize.css" />
     <link rel="stylesheet" href="styles/styles.css" />
@@ -65,7 +70,7 @@
 
       <p id="game-details-status" role="status"></p>
 
-      <div id="game-details"></div>
+      <div id="game-details" aria-busy="true"></div>
 
       <template id="game-details-template">
         <article class="game-details-content">
