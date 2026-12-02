@@ -1,125 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Your picks | GameMatch</title>
 
-    <meta name="description"
-        content="Explore Steam game recommendations based on your time, company, mood, and effort." />
+    <meta
+      name="description"
+      content="Explore Steam game recommendations based on your time, company, mood, and effort."
+    />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Big+Shoulders+Display:wght@700&amp;display=swap"
-        rel="stylesheet" />
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Big+Shoulders+Display:wght@700&amp;display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Shared styles -->
     <link rel="stylesheet" href="styles/normalize.css" />
     <link rel="stylesheet" href="styles/styles.css" />
 
     <script src="scripts/scripts.js" defer></script>
-</head>
+  </head>
 
-<body>
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-        <div class="container header-content">
-            <a class="brand" href="index.html">GameMatch.</a>
+      <div class="container header-content">
+        <a class="brand" href="index.html"
+          >GameMatch<span class="brand-dot">.</span></a
+        >
 
-            <nav aria-label="Main navigation">
-                <ul>
-                    <li>
-                        <a href="index.html">Home</a>
-                    </li>
-                    <li>
-                        <a href="quiz.html">Find a game</a>
-                    </li>
-                    <li>
-                        <a href="how-it-works.html">How it works</a>
-                    </li>
-                    <li>
-                        <a href="about.html">About</a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
+        <nav aria-label="Main navigation">
+          <ul>
+            <li>
+              <a href="index.html">Home</a>
+            </li>
+            <li>
+              <a href="quiz.html" aria-current="location">Find a game</a>
+            </li>
+            <li>
+              <a href="how-it-works.html">How it works</a>
+            </li>
+            <li>
+              <a href="about.html">About</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <main id="main" class="container results-page" tabindex="-1">
-        <h1>Your picks</h1>
+      <h1>Your picks</h1>
 
-        <div class="results-toolbar">
-            <p id="results-status" role="status"></p>
+      <dl
+        class="answer-summary"
+        id="answer-summary"
+        aria-label="Your quiz answers"
+        hidden
+      ></dl>
 
-            <div class="results-filters">
-                <label class="results-filter">
-                    <input type="checkbox" id="exact-matches" disabled />
-                    <span>Only show 4/4 matches</span>
-                </label>
+      <div class="results-toolbar">
+        <p id="results-status" role="status"></p>
+
+        <div class="results-filters">
+          <label class="results-filter">
+            <input type="checkbox" id="exact-matches" disabled />
+            <span>Only show 4/4 matches</span>
+          </label>
+        </div>
+      </div>
+      <ul class="game-grid" id="game-results"></ul>
+      <nav
+        class="results-pagination"
+        id="results-pagination"
+        aria-label="Recommendation sets"
+        hidden
+      >
+        <button
+          class="secondary-button"
+          id="previous-set"
+          type="button"
+          disabled
+        >
+          ← Previous set
+        </button>
+
+        <span class="results-set-count" id="results-set-count"></span>
+
+        <button class="secondary-button" id="next-set" type="button" disabled>
+          Next set →
+        </button>
+      </nav>
+
+      <template id="game-card-template">
+        <li>
+          <article class="game-card">
+            <img
+              class="game-image"
+              alt=""
+              width="460"
+              height="215"
+              loading="lazy"
+            />
+
+            <div class="game-card-copy">
+              <h2 class="game-title"></h2>
+              <p class="game-summary"></p>
+              <div class="game-match">
+                <span class="game-match-score"></span>
+                <p class="game-match-reason"></p>
+              </div>
+              <p class="game-tags game-reviews"></p>
+              <a class="game-details-link">
+                <span>View game details</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
             </div>
-        </div>
-        <ul class="game-grid" id="game-results"></ul>
-        <nav class="results-pagination" id="results-pagination" aria-label="Recommendation sets" hidden>
-            <button class="secondary-button" id="previous-set" type="button" disabled>
-                ← Previous set
-            </button>
+          </article>
+        </li>
+      </template>
 
-            <span class="results-set-count" id="results-set-count"></span>
+      <div class="results-actions">
+        <a class="secondary-link" id="back-to-quiz" href="quiz.html">
+          ← Edit answers
+        </a>
 
-            <button class="secondary-button" id="next-set" type="button" disabled>
-                Next set →
-            </button>
-        </nav>
-
-        <template id="game-card-template">
-            <li>
-                <article class="game-card">
-                    <img class="game-image" alt="" width="460" height="215" loading="lazy" />
-
-                    <h2 class="game-title"></h2>
-
-                    <p class="game-summary"></p>
-
-                    <p class="game-match-reason"></p>
-
-                    <p class="game-tags game-reviews"></p>
-
-                    <a class="primary-link game-details-link">
-                        View game details
-                    </a>
-                </article>
-            </li>
-        </template>
-
-        <div class="results-actions">
-            <a class="secondary-link" id="back-to-quiz" href="quiz.html">
-                ← Edit answers
-            </a>
-
-            <a class="results-reset-link" href="quiz.html?fresh=1">
-                Start over
-            </a>
-        </div>
+        <a class="results-reset-link" href="quiz.html?fresh=1"> Start over </a>
+      </div>
     </main>
     <footer class="site-footer">
-        <div class="container">
-            <p>Created by Jack Gong for CM523.</p>
+      <div class="container">
+        <p>Created by Jack Gong for CM523.</p>
 
-            <p>
-                <a href="about.html#project-documents">Project documents</a>
-            </p>
+        <p>
+          <a href="about.html#project-documents">Project documents</a>
+        </p>
 
-            <p>
-                GameMatch is an independent student project and is not
-                affiliated with Valve or Steam.
-            </p>
-        </div>
+        <p>
+          GameMatch is an independent student project and is not affiliated with
+          Valve or Steam.
+        </p>
+      </div>
     </footer>
-</body>
-
+  </body>
 </html>

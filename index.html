@@ -1,126 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GameMatch | Homepage</title>
 
-  <title>GameMatch | Homepage</title>
+    <meta
+      name="description"
+      content="Find a Steam game that fits your available time, company, mood, and effort."
+    />
 
-  <meta name="description" content="Find a Steam game that fits your available time, company, mood, and effort." />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Big+Shoulders+Display:wght@700&amp;display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Big+Shoulders+Display:wght@700&amp;display=swap"
-    rel="stylesheet" />
+    <!-- Shared styles -->
+    <link rel="stylesheet" href="styles/normalize.css" />
+    <link rel="stylesheet" href="styles/styles.css" />
 
-  <!-- Shared styles -->
-  <link rel="stylesheet" href="styles/normalize.css" />
-  <link rel="stylesheet" href="styles/styles.css" />
+    <script src="scripts/scripts.js" defer></script>
+  </head>
 
-  <script src="scripts/scripts.js" defer></script>
-</head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="index.html"
+          >GameMatch<span class="brand-dot">.</span></a
+        >
 
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="brand" href="index.html">GameMatch.</a>
+        <nav aria-label="Main navigation">
+          <ul>
+            <li>
+              <a href="index.html" aria-current="page">Home</a>
+            </li>
+            <li>
+              <a href="quiz.html">Find a game</a>
+            </li>
+            <li>
+              <a href="how-it-works.html">How it works</a>
+            </li>
+            <li>
+              <a href="about.html">About</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
-      <nav aria-label="Main navigation">
-        <ul>
-          <li>
-            <a href="index.html" aria-current="page">Home</a>
-          </li>
-          <li>
-            <a href="quiz.html">Find a game</a>
-          </li>
-          <li>
-            <a href="how-it-works.html">How it works</a>
-          </li>
-          <li>
-            <a href="about.html">About</a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+    <main id="main" class="container" tabindex="-1">
+      <section class="home-hero">
+        <div class="intro">
+          <h1 id="intro-title">What should I play?</h1>
 
-  <main id="main" class="container" tabindex="-1">
-    <section class="home-hero">
-      <div class="intro">
-        <h1 id="intro-title">What should I play?</h1>
+          <p>
+            Less time choosing. More time playing. Find a Steam game for the
+            time, company, mood, and effort you have right now.
+          </p>
+
+          <a class="primary-link" href="quiz.html">Find a game</a>
+
+          <p class="intro-note">
+            Four questions. Up to three picks. No Steam login.
+          </p>
+        </div>
+
+        <section class="home-previews">
+          <h2>A taste of the collection</h2>
+
+          <article class="home-preview-card">
+            <img
+              src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/header.jpg?t=1777758958"
+              alt=""
+              width="460"
+              height="215"
+            />
+
+            <div class="home-preview-copy">
+              <h3>A Short Hike</h3>
+              <p>Peaceful exploration on a small island.</p>
+            </div>
+          </article>
+
+          <div class="home-preview-grid">
+            <article class="home-preview-card">
+              <img
+                src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/faffc0f560786e2f05104a8d2fac837c6969bf13/header.jpg?t=1790187113"
+                alt=""
+                width="460"
+                height="215"
+                loading="lazy"
+              />
+
+              <div class="home-preview-copy">
+                <h3>Portal 2</h3>
+                <p>Portal puzzles, solo or with a friend.</p>
+              </div>
+            </article>
+
+            <article class="home-preview-card">
+              <img
+                src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383870/41a7d0ff4c2dab4ed69c53c9a29c931e6f62948d/header.jpg?t=1755789801"
+                alt=""
+                width="460"
+                height="215"
+                loading="lazy"
+              />
+
+              <div class="home-preview-copy">
+                <h3>Firewatch</h3>
+                <p>A wilderness mystery told over radio.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Created by Jack Gong for CM523.</p>
 
         <p>
-          Less time choosing. More time playing. Find a Steam game
-          for the time, company, mood, and effort you have right now.
+          <a href="about.html#project-documents">Project documents</a>
         </p>
 
-        <a class="primary-link" href="quiz.html">Find a game</a>
-
-        <p class="intro-note">
-          Four questions. Up to three picks. No Steam login.
+        <p>
+          GameMatch is an independent student project and is not affiliated with
+          Valve or Steam.
         </p>
       </div>
-
-      <section class="home-previews">
-        <h2>A taste of the collection</h2>
-
-        <article class="home-preview-card">
-          <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/header.jpg?t=1777758958"
-            alt="" width="460" height="215" />
-
-          <div class="home-preview-copy">
-            <h3>A Short Hike</h3>
-            <p>Peaceful exploration on a small island.</p>
-          </div>
-        </article>
-
-        <div class="home-preview-grid">
-          <article class="home-preview-card">
-            <img
-              src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/faffc0f560786e2f05104a8d2fac837c6969bf13/header.jpg?t=1790187113"
-              alt="" width="460" height="215" loading="lazy" />
-
-            <div class="home-preview-copy">
-              <h3>Portal 2</h3>
-              <p>Portal puzzles, solo or with a friend.</p>
-            </div>
-          </article>
-
-          <article class="home-preview-card">
-            <img
-              src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383870/41a7d0ff4c2dab4ed69c53c9a29c931e6f62948d/header.jpg?t=1755789801"
-              alt="" width="460" height="215" loading="lazy" />
-
-            <div class="home-preview-copy">
-              <h3>Firewatch</h3>
-              <p>A wilderness mystery told over radio.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>Created by Jack Gong for CM523.</p>
-
-      <p>
-        <a href="about.html#project-documents">Project documents</a>
-      </p>
-
-      <p>
-        GameMatch is an independent student project and is not
-        affiliated with Valve or Steam.
-      </p>
-    </div>
-  </footer>
-</body>
-
+    </footer>
+  </body>
 </html>

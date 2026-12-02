@@ -143,7 +143,9 @@ if (quizForm) {
         link.removeAttribute("aria-current");
       }
     });
+
     const isLastQuestion = currentQuestion === questions.length - 1;
+
     homeLink.hidden = currentQuestion !== 0;
     backButton.hidden = currentQuestion === 0;
     nextButton.hidden = isLastQuestion;
@@ -160,65 +162,65 @@ if (quizForm) {
     }
   }
 
-function nextQuestion(event) {
-  const invalidInput =
-    questions[currentQuestion].querySelector("input:invalid");
+  function nextQuestion(event) {
+    const invalidInput =
+      questions[currentQuestion].querySelector("input:invalid");
 
-  if (invalidInput) {
-    stopQuestionAnimation();
-    invalidInput.reportValidity();
-    return;
+    if (invalidInput) {
+      stopQuestionAnimation();
+      invalidInput.reportValidity();
+      return;
+    }
+
+    showQuestion(currentQuestion + 1, true, event?.detail > 0);
   }
 
-  showQuestion(currentQuestion + 1, true, event?.detail > 0);
-}
+  nextButton.addEventListener("click", nextQuestion);
 
-nextButton.addEventListener("click", nextQuestion);
-
-backButton.addEventListener("click", (event) => {
-  showQuestion(currentQuestion - 1, true, event.detail > 0);
-});
-
-progressLinks.forEach((link, index) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    showQuestion(index, true, event.detail > 0);
-  });
-});
-
-quizForm.addEventListener("submit", (event) => {
-  // Treat form submission before the final question as Next.
-  if (currentQuestion < questions.length - 1) {
-    event.preventDefault();
-    nextQuestion();
-    return;
-  }
-
-  const unansweredQuestion = questions.findIndex((question) => {
-    return question.querySelector("input:invalid") !== null;
+  backButton.addEventListener("click", (event) => {
+    showQuestion(currentQuestion - 1, true, event.detail > 0);
   });
 
-  if (unansweredQuestion !== -1) {
-    event.preventDefault();
-    showQuestion(unansweredQuestion);
+  progressLinks.forEach((link, index) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      showQuestion(index, true, event.detail > 0);
+    });
+  });
 
-    questions[unansweredQuestion]
-      .querySelector("input:invalid")
-      .reportValidity();
-  }
-});
+  quizForm.addEventListener("submit", (event) => {
+    // Treat form submission before the final question as Next.
+    if (currentQuestion < questions.length - 1) {
+      event.preventDefault();
+      nextQuestion();
+      return;
+    }
 
-// Reveal unanswered questions before showing validation messages.
-quizForm.noValidate = true;
+    const unansweredQuestion = questions.findIndex((question) => {
+      return question.querySelector("input:invalid") !== null;
+    });
 
-quizForm.addEventListener("change", updateQuizProgress);
+    if (unansweredQuestion !== -1) {
+      event.preventDefault();
+      showQuestion(unansweredQuestion);
 
-window.addEventListener("pageshow", () => {
-  setTimeout(updateQuizProgress, 0);
-});
+      questions[unansweredQuestion]
+        .querySelector("input:invalid")
+        .reportValidity();
+    }
+  });
 
-showQuestion(0, false);
-updateQuizProgress();
+  // Reveal unanswered questions before showing validation messages.
+  quizForm.noValidate = true;
+
+  quizForm.addEventListener("change", updateQuizProgress);
+
+  window.addEventListener("pageshow", () => {
+    setTimeout(updateQuizProgress, 0);
+  });
+
+  showQuestion(0, false);
+  updateQuizProgress();
 }
 
 // ===== LOAD GAME CARDS =====
@@ -266,6 +268,54 @@ if (resultsList) {
   let cachedGames = null;
 
   exactMatches.checked = quizParams.get("exact") === "1";
+
+  // Display existing answer state; this does not change matching or scoring.
+  const answerSummary = document.querySelector("#answer-summary");
+  const answerLabels = {
+    mood: {
+      relaxing: "Relaxing",
+      energetic: "Energetic",
+      immersive: "Immersive",
+      competitive: "Competitive"
+    },
+    time: {
+      quick: "Up to 30 minutes",
+      hour: "31–90 minutes",
+      long: "More than 90 minutes",
+      any: "No time limit"
+    },
+    company: {
+      solo: "Just me",
+      duo: "Me and a friend",
+      group: "Three or more",
+      any: "Solo or social"
+    },
+    effort: {
+      low: "Keep it light",
+      medium: "A little engagement",
+      high: "Ready to focus",
+      any: "Any effort level"
+    }
+  };
+  const answerNames = {
+    time: "Time", company: "Who", mood: "Mood", effort: "Effort"
+  };
+
+  if (
+    answerSummary &&
+    Object.keys(answerLabels).every((key) => answerLabels[key][quizAnswers[key]])
+  ) {
+    Object.keys(answerLabels).forEach((key) => {
+      const group = document.createElement("div");
+      const label = document.createElement("dt");
+      const value = document.createElement("dd");
+      label.textContent = answerNames[key];
+      value.textContent = answerLabels[key][quizAnswers[key]];
+      group.append(label, value);
+      answerSummary.append(group);
+    });
+    answerSummary.hidden = false;
+  }
 
   // ===== MATCH EXPLANATIONS =====
 
@@ -492,8 +542,9 @@ if (resultsList) {
 
         const score = getMatchScore(game);
 
+        card.querySelector(".game-match-score").textContent = `${score}/4`;
         card.querySelector(".game-match-reason").textContent =
-          `${score}/4 · ${getMatchExplanation(game)}`;
+          getMatchExplanation(game);
 
         card.querySelector(".game-reviews").textContent =
           `${game.reviewLabel} · ${game.reviewCount.toLocaleString()} reviews`;
