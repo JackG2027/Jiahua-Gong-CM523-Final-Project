@@ -56,40 +56,61 @@
     </header>
 
     <main id="main" class="container" tabindex="-1">
-      <section class="home-hero">
-        <div class="intro">
+      <section class="home-hero" aria-labelledby="intro-title">
+        <div class="home-intro">
           <h1 id="intro-title">What should I play?</h1>
 
-          <p>
-            Less time choosing. More time playing. Find a Steam game for the
-            time, company, mood, and effort you have right now.
+          <p class="home-lede">
+            Find a Steam game for the time, company, mood, and effort you have
+            right now.
           </p>
+        </div>
+
+        <div class="stage-map">
+          <ol class="stage-path" aria-label="Quiz stages">
+            <li>
+              <span class="stage-node" aria-hidden="true">1</span>
+              <span class="stage-name">Vibe</span>
+            </li>
+            <li>
+              <span class="stage-node" aria-hidden="true">2</span>
+              <span class="stage-name">Session</span>
+            </li>
+            <li>
+              <span class="stage-node" aria-hidden="true">3</span>
+              <span class="stage-name">Party</span>
+            </li>
+            <li>
+              <span class="stage-node" aria-hidden="true">4</span>
+              <span class="stage-name">Difficulty</span>
+            </li>
+          </ol>
 
           <a class="primary-link" href="quiz.html">Find a game</a>
 
-          <p class="intro-note">
+          <p class="stage-map-note">
             Four stages. Up to three picks. No Steam login.
           </p>
         </div>
 
-        <section class="home-previews">
+        <section class="home-collection">
           <h2>A taste of the collection</h2>
 
-          <article class="home-preview-card">
-            <img
-              src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/header.jpg?t=1777758958"
-              alt=""
-              width="460"
-              height="215"
-            />
+          <div class="home-collection-grid">
+            <article class="home-preview-card">
+              <img
+                src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/header.jpg?t=1777758958"
+                alt=""
+                width="460"
+                height="215"
+              />
 
-            <div class="home-preview-copy">
-              <h3>A Short Hike</h3>
-              <p>Peaceful exploration on a small island.</p>
-            </div>
-          </article>
+              <div class="home-preview-copy">
+                <h3>A Short Hike</h3>
+                <p>Peaceful exploration on a small island.</p>
+              </div>
+            </article>
 
-          <div class="home-preview-grid">
             <article class="home-preview-card">
               <img
                 src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/faffc0f560786e2f05104a8d2fac837c6969bf13/header.jpg?t=1790187113"
@@ -126,15 +147,16 @@
 
     <footer class="site-footer">
       <div class="container">
-        <p>Created by Jack Gong for CM523.</p>
+        <div class="footer-meta">
+          <p>Created by Jack Gong for CM523.</p>
+          <p>
+            GameMatch is an independent student project and is not affiliated
+            with Valve or Steam.
+          </p>
+        </div>
 
-        <p>
+        <p class="footer-links">
           <a href="about.html#project-documents">Project documents</a>
-        </p>
-
-        <p>
-          GameMatch is an independent student project and is not affiliated with
-          Valve or Steam.
         </p>
       </div>
     </footer>

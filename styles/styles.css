@@ -1,6 +1,31 @@
 /* GameMatch — shared foundations, components, pages, then adaptations. */
 
 /* ===== FOUNDATIONS ===== */
+/* Big Shoulders Display is far narrower than the default sans-serif,
+   so titles and the logo re-wrapped when the web font arrived. These
+   local faces are scaled to its measured width (and its baseline) so
+   the swap barely moves anything. Arial Narrow is closest; plain Arial
+   is the backup. Atkinson Hyperlegible Next already sets within 1% of
+   Arial, so body text needs no stand-in. */
+@font-face {
+  font-family: "Big Shoulders Fallback Narrow";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
+  font-weight: 700;
+  size-adjust: 88.5%;
+  ascent-override: 110.7%;
+  descent-override: 23.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Big Shoulders Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700;
+  size-adjust: 72.6%;
+  ascent-override: 135%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -21,7 +46,9 @@
   --energetic: #ff8b3e;
   --immersive: #7b9bff;
   --competitive: #b98cf0;
-  --font-heading: "Big Shoulders Display", sans-serif;
+  --font-heading:
+    "Big Shoulders Display", "Big Shoulders Fallback Narrow",
+    "Big Shoulders Fallback", sans-serif;
   --font-body: "Atkinson Hyperlegible Next", sans-serif;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -65,9 +92,12 @@ h3 {
   line-height: 1.15;
   text-wrap: balance;
 }
+/* The condensed display face has tall capitals and short descenders,
+   so two-line titles sit closer than body headings without touching. */
 h1 {
   font-family: var(--font-heading);
   font-weight: 700;
+  line-height: 1.05;
 }
 h2,
 h3 {
@@ -169,9 +199,11 @@ img {
 .skip-link:focus {
   transform: translateY(0);
 }
+/* The credit and the Valve note read as one block of fine print; the
+   Project documents link stands apart as the footer's one action. */
 .site-footer {
   margin-top: var(--space-16);
-  padding-block: var(--space-8);
+  padding-block: 1.6rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.875rem;
@@ -181,13 +213,16 @@ img {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-2) var(--space-8);
+  gap: 0.8rem var(--space-8);
 }
 .site-footer p {
   margin: 0;
 }
-.site-footer p:last-child {
-  grid-column: 1 / -1;
+.footer-meta p:first-child {
+  color: var(--text);
+}
+.footer-meta p + p {
+  margin-top: var(--space-1);
 }
 .site-footer a {
   display: inline-flex;
@@ -263,41 +298,117 @@ button:disabled {
   color: var(--text);
 }
 
-/* ===== HOME: INVITATION AND ARTWORK ===== */
+/* ===== HOME: LEVEL-SELECT INVITATION ===== */
+/* Laid out like a level-select screen: the headline on the left, the
+   four quiz stages as a level path ending at the start button on the
+   right, and the collection along the bottom. */
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-24);
-  padding-block: var(--space-16);
+  gap: var(--space-12) var(--space-16);
+  padding-block: var(--space-16) var(--space-12);
 }
-.intro,
-.home-previews {
+.home-intro,
+.stage-map,
+.home-collection {
   min-width: 0;
 }
-.intro h1 {
+.home-intro h1 {
   max-width: 10ch;
-  margin-bottom: var(--space-8);
+  margin: 0 0 var(--space-6);
   font-size: clamp(4rem, 7vw, 6rem);
   line-height: 1;
   letter-spacing: -0.025em;
 }
-.intro p {
+.home-lede {
   max-width: 38ch;
-  margin: 0 0 var(--space-8);
+  margin: 0;
   color: var(--muted);
   font-size: 1.25rem;
+  text-wrap: pretty;
 }
-.intro .primary-link {
-  min-width: 12rem;
+.stage-map {
+  padding: var(--space-8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
 }
-.intro .intro-note {
-  margin: var(--space-6) 0 0;
-  font-size: 0.875rem;
+.stage-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
 }
-.home-previews > h2 {
-  margin-bottom: var(--space-6);
+/* The track runs from the first stage's node to the last. */
+.stage-path::before {
+  content: "";
+  position: absolute;
+  top: calc(1.25rem - 1.5px);
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  background: var(--border);
+}
+.stage-path li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  text-align: center;
+}
+.stage-node {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* Stage 1 is lit: the "you start here" marker. */
+.stage-path li:first-child .stage-node {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--background);
+}
+.stage-name {
+  font-size: 1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.stage-map .primary-link {
+  width: 100%;
+  min-height: 3.5rem;
   font-size: 1.125rem;
+}
+.stage-map-note {
+  max-width: none;
+  margin: var(--space-4) 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.home-collection {
+  grid-column: 1 / -1;
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--rule);
+}
+.home-collection > h2 {
+  margin-bottom: var(--space-6);
+  font-size: 1.5rem;
+}
+.home-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
 }
 .home-preview-card {
   min-width: 0;
@@ -324,12 +435,6 @@ button:disabled {
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.5;
-}
-.home-preview-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
-  margin-top: var(--space-8);
 }
 
 /* ===== QUIZ: FOCUSED TASK COLUMN ===== */
@@ -1192,7 +1297,7 @@ button:disabled {
 /* ===== TABLET AND PHONE ADAPTATION ===== */
 @media (max-width: 1000px) {
   .home-hero {
-    gap: var(--space-12);
+    column-gap: var(--space-12);
   }
   .content-page {
     gap: var(--space-12);
@@ -1236,30 +1341,54 @@ button:disabled {
   }
   .site-footer {
     margin-top: var(--space-8);
-    padding-block: var(--space-6);
+    padding-block: 1.2rem;
   }
   .site-footer .container {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
-  }
-  .site-footer p:last-child {
-    grid-column: auto;
+    gap: 0.4rem;
   }
   .home-hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-12);
-    padding-block: var(--space-12);
+    gap: var(--space-8);
+    padding-block: var(--space-12) var(--space-8);
   }
-  .intro h1 {
-    font-size: 4rem;
-    margin-bottom: var(--space-6);
+  /* Phones: a compact one-line headline lifts the stage map and the
+     start button toward the first screen. */
+  .home-intro h1 {
+    max-width: none;
+    margin-bottom: var(--space-3);
+    font-size: 3.575rem;
+    line-height: 0.95;
+    text-wrap: balance;
   }
-  .intro p {
-    font-size: 1.125rem;
+  .home-lede {
+    max-width: 34ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
-  .home-previews {
-    width: 100%;
-    max-width: 38rem;
+  .stage-map {
+    padding: var(--space-6) var(--space-4);
+  }
+  /* Phones: each game becomes a compact row, thumbnail beside its
+     title, so the collection takes about half the height. */
+  .home-collection-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .home-preview-card {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-4);
+  }
+  .home-preview-card img {
+    border-radius: var(--radius-control);
+  }
+  .home-preview-copy {
+    padding-top: 0;
+  }
+  .home-preview-copy h3 {
+    font-size: 1rem;
   }
   .quiz-page,
   .results-page,
@@ -1325,28 +1454,18 @@ button:disabled {
   }
 }
 @media (max-width: 480px) {
-  .intro .primary-link {
-    width: 100%;
-    min-width: 0;
+  .home-intro h1 {
+    font-size: 3.3rem;
   }
-  .intro .intro-note {
-    max-width: 30ch;
+  .stage-node {
+    width: 2.25rem;
+    height: 2.25rem;
   }
-  .home-preview-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
+  .stage-path::before {
+    top: calc(1.125rem - 1.5px);
   }
-  .home-preview-grid .home-preview-card {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-    align-items: center;
-    gap: var(--space-4);
-  }
-  .home-preview-grid .home-preview-copy {
-    padding: 0;
-  }
-  .home-preview-grid .home-preview-copy h3 {
-    font-size: 1rem;
+  .stage-name {
+    font-size: 0.875rem;
   }
   .quiz-progress ol {
     gap: var(--space-2);
@@ -1398,6 +1517,14 @@ button:disabled {
   }
 }
 @media (forced-colors: active) {
+  /* The stage track is a drawn line; keep it visible. */
+  .stage-path::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .stage-path li:first-child .stage-node {
+    border-color: Highlight;
+  }
   .quiz-option input[type="radio"] {
     appearance: auto;
   }
