@@ -20,7 +20,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 470386,
+    "reviewCount": 470399,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -45,7 +45,20 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/ss_ec35a739b4b33270eb170d9e561c5b016cba50a6.1920x1080.jpg?t=1790187113",
         "alt": "Mechanical wall panels lining a tall industrial shaft."
       }
-    ]
+    ],
+    "developers": [
+      "Valve"
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 400,
@@ -67,7 +80,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 201765,
+    "reviewCount": 201770,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -92,7 +105,19 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/0000002585.1920x1080.jpg?t=1745368554",
         "alt": "Blue and orange portals connecting separate areas of a test chamber."
       }
-    ]
+    ],
+    "developers": [
+      "Valve"
+    ],
+    "steamGenres": [
+      "Action"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 383870,
@@ -114,7 +139,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 100391,
+    "reviewCount": 100392,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -139,7 +164,20 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383870/ss_eb64648f294463df89e55f9363cdf159aebcf11e.1920x1080.jpg?t=1755789801",
         "alt": "Sunlight filtering through a green woodland."
       }
-    ]
+    ],
+    "developers": [
+      "Campo Santo"
+    ],
+    "steamGenres": [
+      "Adventure",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 1999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 632470,
@@ -161,7 +199,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 133259,
+    "reviewCount": 133260,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -186,7 +224,19 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632470/ss_fc6969799ebf19fd2a2c8a986c9419e053606a17.1920x1080.jpg?t=1780913406",
         "alt": "The Thought Cabinet showing connected thoughts and their descriptions."
       }
-    ]
+    ],
+    "developers": [
+      "ZA/UM"
+    ],
+    "steamGenres": [
+      "RPG"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 1055540,
@@ -209,7 +259,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 23123,
+    "reviewCount": 23126,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -234,7 +284,20 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1055540/ss_c9c8a8e6062511c5ae9259c68c66754cd09ae971.1920x1080.jpg?t=1777758958",
         "alt": "Characters talking on a snowy trail beside a cabin."
       }
-    ]
+    ],
+    "developers": [
+      "adamgryu"
+    ],
+    "steamGenres": [
+      "Adventure",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 799,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 413150,
@@ -260,7 +323,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 1055184,
+    "reviewCount": 1055220,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -285,7 +348,21 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/ss_10628b4a811c0a925a1433d4323f78c7017dbbe4.1920x1080.jpg?t=1786554168",
         "alt": "Villagers gathering for an outdoor summer festival beside the sea."
       }
-    ]
+    ],
+    "developers": [
+      "ConcernedApe"
+    ],
+    "steamGenres": [
+      "Indie",
+      "RPG",
+      "Simulation"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 1499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 548430,
@@ -308,7 +385,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 385422,
+    "reviewCount": 385431,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -333,7 +410,19 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/548430/5de4ec4baa28c5df1cecb676be0f399f470beb75/ss_5de4ec4baa28c5df1cecb676be0f399f470beb75.1920x1080.jpg?t=1794917410",
         "alt": "A first-person view of a weapon firing at a creature in a crystal-filled cave."
       }
-    ]
+    ],
+    "developers": [
+      "Ghost Ship Games"
+    ],
+    "steamGenres": [
+      "Action"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 2999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 1145360,
@@ -355,7 +444,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 311584,
+    "reviewCount": 311606,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -380,7 +469,21 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/ss_217b70678a2eea71a974fba1a4cd8baa660581bb.1920x1080.jpg?t=1758127023",
         "alt": "Zagreus crossing a blue-green chamber with bridges and stone statues."
       }
-    ]
+    ],
+    "developers": [
+      "Supergiant Games"
+    ],
+    "steamGenres": [
+      "Action",
+      "Indie",
+      "RPG"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 2499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 730,
@@ -403,7 +506,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 10010868,
+    "reviewCount": 10011318,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -428,7 +531,20 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/ss_ef98db5d5a4d877531a5567df082b0fb62d75c80.1920x1080.jpg?t=1793054556",
         "alt": "A player firing a rifle near stacked logs and stone cover in a courtyard."
       }
-    ]
+    ],
+    "developers": [
+      "Valve"
+    ],
+    "steamGenres": [
+      "Action",
+      "Free To Play"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 291550,
@@ -454,7 +570,7 @@
       "medium",
       "high"
     ],
-    "reviewCount": 417341,
+    "reviewCount": 417344,
     "reviewLabel": "Mostly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -479,7 +595,21 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/291550/5bc85c5410adb524ad133459510d07c1fd5275d9/ss_5bc85c5410adb524ad133459510d07c1fd5275d9.1920x1080.jpg?t=1795011072",
         "alt": "Several fighters battling above icy platforms."
       }
-    ]
+    ],
+    "developers": [
+      "Blue Mammoth Games"
+    ],
+    "steamGenres": [
+      "Action",
+      "Indie",
+      "Free To Play"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 431240,
@@ -503,7 +633,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 76419,
+    "reviewCount": 76423,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -528,7 +658,22 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431240/ss_82cbd5a1b62155f8da2b9e20f563cf2042d3996a.1920x1080.jpg?t=1789740480",
         "alt": "A bedroom-themed minigolf course with a basketball hoop."
       }
-    ]
+    ],
+    "developers": [
+      "Blacklight Interactive",
+      "Team17"
+    ],
+    "steamGenres": [
+      "Casual",
+      "Indie",
+      "Sports"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 728880,
@@ -552,7 +697,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 85705,
+    "reviewCount": 85706,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -577,7 +722,22 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/728880/ss_a78767be5e9f3fb714721f0ab16c173cf9d78f2f.1920x1080.jpg?t=1789548883",
         "alt": "Chefs preparing orders in a kitchen with glowing blue walls."
       }
-    ]
+    ],
+    "developers": [
+      "Ghost Town Games Ltd.",
+      "Team17"
+    ],
+    "steamGenres": [
+      "Action",
+      "Casual",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 2499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 1455840,
@@ -599,7 +759,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 29800,
+    "reviewCount": 29802,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -624,7 +784,22 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1455840/ss_7ea026a23427e733f6aa3b88bd1f06c1ad465852.1920x1080.jpg?t=1786951108",
         "alt": "A circular forest surrounding a lake and small village."
       }
-    ]
+    ],
+    "developers": [
+      "Toukana Interactive"
+    ],
+    "steamGenres": [
+      "Casual",
+      "Indie",
+      "Simulation",
+      "Strategy"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 1399,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 753640,
@@ -646,7 +821,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 111236,
+    "reviewCount": 111241,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -671,7 +846,20 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/ss_fe4a6504c49efa6e7cb9ecda7aeddb6f7451a2cc.1920x1080.jpg?t=1785424341",
         "alt": "A traveller sitting beside a campfire beneath tall rock walls."
       }
-    ]
+    ],
+    "developers": [
+      "Mobius Digital"
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 1249,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 1290000,
@@ -696,7 +884,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 59090,
+    "reviewCount": 59088,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -721,7 +909,21 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1290000/ss_49aeb7a5528416c4e830740f0258206ec04510e2.1920x1080.jpg?t=1795772985",
         "alt": "Cleaning the front of a red steam locomotive in the desert."
       }
-    ]
+    ],
+    "developers": [
+      "FuturLab"
+    ],
+    "steamGenres": [
+      "Casual",
+      "Indie",
+      "Simulation"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 2499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 105600,
@@ -747,7 +949,7 @@
       "medium",
       "high"
     ],
-    "reviewCount": 1571795,
+    "reviewCount": 1571868,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -772,7 +974,22 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/ss_782374517c1792debd74d24856203b876eba3a5d.1920x1080.jpg?t=1792530636",
         "alt": "A character exploring a blue underground cave beside glowing pools."
       }
-    ]
+    ],
+    "developers": [
+      "Re-Logic"
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "RPG"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 1135690,
@@ -794,7 +1011,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 41410,
+    "reviewCount": 41412,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -819,7 +1036,21 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/ss_2066e90763952aac24e03657038977abcf1f7453.1920x1080.jpg?t=1789426289",
         "alt": "Kitchen counters, cupboards, and an open box of household items."
       }
-    ]
+    ],
+    "developers": [
+      "Witch Beam"
+    ],
+    "steamGenres": [
+      "Casual",
+      "Indie",
+      "Simulation"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 1999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 433340,
@@ -843,7 +1074,7 @@
       "low",
       "medium"
     ],
-    "reviewCount": 159251,
+    "reviewCount": 159254,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -868,7 +1099,22 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433340/ss_633faaacb74e2da5baa356e0f18f9f73e777c4d2.1920x1080.jpg?t=1758651509",
         "alt": "A vacuum tool lifting objects above grass near a ranch."
       }
-    ]
+    ],
+    "developers": [
+      "Monomi Park"
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure",
+      "Indie",
+      "Simulation"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 1999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 2707930,
@@ -893,7 +1139,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 45538,
+    "reviewCount": 45541,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -918,7 +1164,24 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/f8b8298d4e9558f87b62be9d4eae718a3331c5c9/ss_f8b8298d4e9558f87b62be9d4eae718a3331c5c9.1920x1080.jpg?t=1778603601",
         "alt": "An overhead view of a house and gardens surrounded by trees."
       }
-    ]
+    ],
+    "developers": [
+      "Singularity 6 Corporation"
+    ],
+    "steamGenres": [
+      "Adventure",
+      "Casual",
+      "Indie",
+      "RPG",
+      "Simulation",
+      "Free To Play"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 1794680,
@@ -942,7 +1205,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 268948,
+    "reviewCount": 268954,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -967,7 +1230,22 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/ss_01ec75b8055dbaa6895a0be127508ff569917a1e.1920x1080.jpg?t=1794307910",
         "alt": "Beams of light crossing an arena crowded with enemies."
       }
-    ]
+    ],
+    "developers": [
+      "poncle"
+    ],
+    "steamGenres": [
+      "Action",
+      "Casual",
+      "Indie",
+      "RPG"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 632360,
@@ -991,7 +1269,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 357870,
+    "reviewCount": 357882,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -1016,7 +1294,20 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/ss_85548e86c50ff654c6a49235ea686a956f8ee9ec.1920x1080.jpg?t=1791475448",
         "alt": "A survivor crossing grassy terrain beneath large stone arches."
       }
-    ]
+    ],
+    "developers": [
+      "Hopoo Games"
+    ],
+    "steamGenres": [
+      "Action",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 824,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 550,
@@ -1041,7 +1332,7 @@
       "medium",
       "high"
     ],
-    "reviewCount": 1072279,
+    "reviewCount": 1072305,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -1066,7 +1357,19 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/ss_67275710127ce20b62015718dbf84147fde7fc17.1920x1080.jpg?t=1772742214",
         "alt": "A survivor firing from a bridge beneath a tall metal tower."
       }
-    ]
+    ],
+    "developers": [
+      "Valve"
+    ],
+    "steamGenres": [
+      "Action"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 204360,
@@ -1090,7 +1393,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 141778,
+    "reviewCount": 141780,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -1115,7 +1418,23 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204360/ss_2f53c16cb83d492cae0421ca090d2591f863e448.1920x1080.jpg?t=1764096331",
         "alt": "Knights and small creatures fighting on a sandy battlefield."
       }
-    ]
+    ],
+    "developers": [
+      "The Behemoth"
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure",
+      "Casual",
+      "Indie",
+      "RPG"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 449,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 1361510,
@@ -1164,7 +1483,22 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361510/ss_b1a1570b341f0db716715b6cca5ba271c66d00b7.1920x1080.jpg?t=1782982752",
         "alt": "The Ninja Turtles and their allies confronting enemies in a dark room."
       }
-    ]
+    ],
+    "developers": [
+      "Tribute Games Inc."
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure",
+      "Casual",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 2499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 570,
@@ -1187,7 +1521,7 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 2840962,
+    "reviewCount": 2841203,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -1212,7 +1546,21 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_f9ebafedaf2d5cfb80ef1f74baa18eb08cad6494.1920x1080.jpg?t=1791407503",
         "alt": "A group of heroes and units moving through a bright base area."
       }
-    ]
+    ],
+    "developers": [
+      "Valve"
+    ],
+    "steamGenres": [
+      "Action",
+      "Strategy",
+      "Free To Play"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 440,
@@ -1238,7 +1586,7 @@
       "medium",
       "high"
     ],
-    "reviewCount": 1264824,
+    "reviewCount": 1264872,
     "reviewLabel": "Very Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -1263,7 +1611,20 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/0000002581.1920x1080.jpg?t=1757348372",
         "alt": "A Sniper holding a rifle with a Spy nearby inside a building."
       }
-    ]
+    ],
+    "developers": [
+      "Valve"
+    ],
+    "steamGenres": [
+      "Action",
+      "Free To Play"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 207140,
@@ -1313,7 +1674,23 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/ss_50d5ce858ad67550755ef98d21bb237ef458ec98.1920x1080.jpg?t=1785515932",
         "alt": "Runners racing across platforms beneath an orange sky."
       }
-    ]
+    ],
+    "developers": [
+      "DoubleDutch Games"
+    ],
+    "steamGenres": [
+      "Action",
+      "Casual",
+      "Indie",
+      "Racing",
+      "Sports"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 1499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 386940,
@@ -1338,7 +1715,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 53985,
+    "reviewCount": 53987,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -1363,7 +1740,21 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/ss_c69d36aea0cc8e9a6168734104efdd34ef14ebd4.1920x1080.jpg?t=1765298731",
         "alt": "Animal characters jumping between platforms on a sandy pyramid course."
       }
-    ]
+    ],
+    "developers": [
+      "Clever Endeavour Games"
+    ],
+    "steamGenres": [
+      "Action",
+      "Casual",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 1499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 264710,
@@ -1386,7 +1777,7 @@
       "medium",
       "high"
     ],
-    "reviewCount": 384425,
+    "reviewCount": 384436,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -1411,7 +1802,20 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/ss_f0eeabe108c2bc2b3e370b9828fb280035b50db2.1920x1080.jpg?t=1777456112",
         "alt": "A vehicle cockpit overlooking underwater structures and marine life."
       }
-    ]
+    ],
+    "developers": [
+      "Unknown Worlds Entertainment"
+    ],
+    "steamGenres": [
+      "Adventure",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 2999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 1332010,
@@ -1433,7 +1837,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 181080,
+    "reviewCount": 181091,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -1458,7 +1862,20 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/ss_a697971e484b3deef50153a13f2afd0539347d23.1920x1080.jpg?t=1785424330",
         "alt": "A cat sitting in a dark alley beneath glowing red signs."
       }
-    ]
+    ],
+    "developers": [
+      "BlueTwelve Studio"
+    ],
+    "steamGenres": [
+      "Adventure",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 1499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 501300,
@@ -1480,7 +1897,7 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 53957,
+    "reviewCount": 53963,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -1505,7 +1922,20 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501300/ss_77ebb61562a25dbcd0c4cc1c5090b76a76a055b2.1920x1080.jpg?t=1785424558",
         "alt": "A character working beside a conveyor in a dark room."
       }
-    ]
+    ],
+    "developers": [
+      "Giant Sparrow"
+    ],
+    "steamGenres": [
+      "Adventure",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   },
   {
     "id": 1426210,
@@ -1528,7 +1958,7 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 275961,
+    "reviewCount": 276003,
     "reviewLabel": "Overwhelmingly Positive",
     "reviewsCheckedAt": "2026-12-01",
     "reviewScope": "All languages, all purchase types",
@@ -1553,6 +1983,19 @@
         "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/ss_d7a931229cbf1cc25975bb5860cbde5b9bbc826a.1920x1080.jpg?t=1777395376",
         "alt": "Two characters exploring a colourful garden with giant plants."
       }
-    ]
+    ],
+    "developers": [
+      "Hazelight Studios"
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure"
+    ],
+    "storeCheckedAt": "2026-12-01",
+    "isFree": false,
+    "priceCents": 799,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-01"
   }
 ]
