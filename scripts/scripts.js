@@ -143,7 +143,7 @@ if (quizForm) {
         link.removeAttribute("aria-current");
       }
     });
-
+    const isLastQuestion = currentQuestion === questions.length - 1;
     homeLink.hidden = currentQuestion !== 0;
     backButton.hidden = currentQuestion === 0;
     nextButton.hidden = isLastQuestion;
@@ -160,12 +160,6 @@ if (quizForm) {
     }
   }
 
-  const isLastQuestion = currentQuestion === questions.length - 1;
-
-  homeLink.hidden = currentQuestion !== 0;
-  backButton.hidden = currentQuestion === 0;
-  nextButton.hidden = isLastQuestion;
-  resultsButton.hidden = !isLastQuestion;
 
   // Move focus to the newly displayed question.
   if (moveFocus) {
@@ -175,31 +169,31 @@ if (quizForm) {
   }
 }
 
-  function nextQuestion(event) {
-    const invalidInput =
-      questions[currentQuestion].querySelector("input:invalid");
+function nextQuestion(event) {
+  const invalidInput =
+    questions[currentQuestion].querySelector("input:invalid");
 
-    if (invalidInput) {
-      stopQuestionAnimation();
-      invalidInput.reportValidity();
-      return;
-    }
-
-    showQuestion(currentQuestion + 1, true, event?.detail > 0);
+  if (invalidInput) {
+    stopQuestionAnimation();
+    invalidInput.reportValidity();
+    return;
   }
 
-  nextButton.addEventListener("click", nextQuestion);
+  showQuestion(currentQuestion + 1, true, event?.detail > 0);
+}
 
-  backButton.addEventListener("click", (event) => {
-    showQuestion(currentQuestion - 1, true, event.detail > 0);
-  });
+nextButton.addEventListener("click", nextQuestion);
 
-  progressLinks.forEach((link, index) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      showQuestion(index, true, event.detail > 0);
-    });
+backButton.addEventListener("click", (event) => {
+  showQuestion(currentQuestion - 1, true, event.detail > 0);
+});
+
+progressLinks.forEach((link, index) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    showQuestion(index, true, event.detail > 0);
   });
+});
 
 quizForm.addEventListener("submit", (event) => {
   // Treat form submission before the final question as Next.
