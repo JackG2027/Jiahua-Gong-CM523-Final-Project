@@ -13,23 +13,52 @@ window.addEventListener("pagereveal", ignoreSkippedTransition);
 
 // ===== MOOD COLORS =====
 
+// The vibe from the last finished quiz is remembered in localStorage,
+// so pages without answers in their URL (Home, How it works, About)
+// keep that color. Pages with answers in the URL use those instead.
+const moodStorageKey = "gamematch-mood";
+const knownMoods = ["relaxing", "energetic", "immersive", "competitive"];
+
+function getSavedMood() {
+  try {
+    const mood = localStorage.getItem(moodStorageKey);
+    return knownMoods.includes(mood) ? mood : null;
+  } catch {
+    // Storage can be blocked (for example in some private modes).
+    return null;
+  }
+}
+
+function saveMood(mood) {
+  try {
+    if (knownMoods.includes(mood)) {
+      localStorage.setItem(moodStorageKey, mood);
+    } else {
+      localStorage.removeItem(moodStorageKey);
+    }
+  } catch {
+    // Without storage the color simply resets on the next page.
+  }
+}
+
+function showMood(mood) {
+  if (knownMoods.includes(mood)) {
+    document.documentElement.dataset.mood = mood;
+  } else {
+    delete document.documentElement.dataset.mood;
+  }
+}
+
 const moodInputs = document.querySelectorAll('input[name="mood"]');
+const urlMood = new URLSearchParams(window.location.search).get("mood");
 
 function updateMoodColor() {
-  // Other pages set their mood color from the URL.
-  if (moodInputs.length === 0) {
-    return;
-  }
-
   const selectedMood = document.querySelector(
     'input[name="mood"]:checked'
   );
 
-  if (selectedMood) {
-    document.documentElement.dataset.mood = selectedMood.value;
-  } else {
-    delete document.documentElement.dataset.mood;
-  }
+  // A vibe picked on the quiz, then one in the URL, then the saved one.
+  showMood(selectedMood?.value ?? urlMood ?? getSavedMood());
 }
 
 moodInputs.forEach((input) => {
@@ -37,7 +66,8 @@ moodInputs.forEach((input) => {
 });
 
 window.addEventListener("pageshow", () => {
-  // Allow the browser to finish restoring form selections.
+  // Allow the browser to finish restoring form selections, and pick up
+  // a vibe saved on another page when this one comes back from history.
   setTimeout(updateMoodColor, 0);
 });
 
@@ -135,6 +165,8 @@ if (quizForm) {
   const savedAnswers = new URLSearchParams(window.location.search);
 
   if (savedAnswers.get("fresh") === "1") {
+    // Starting over forgets the remembered vibe, back to amber.
+    saveMood(null);
     quizForm.reset();
 
     window.addEventListener("pageshow", () => {
@@ -562,7 +594,9 @@ if (resultsList) {
       return;
     }
 
-    document.documentElement.dataset.mood = quizAnswers.mood;
+    // A finished quiz: remember its vibe for the other pages.
+    saveMood(quizAnswers.mood);
+    showMood(quizAnswers.mood);
     resultsStatus.textContent = "Loading game information…";
 
     try {
@@ -823,12 +857,6 @@ if (detailsContainer) {
     backLink.textContent = "← Back to home";
   } else if (detailsParams.get("surprise") === "1") {
     backLink.textContent = "← Back to surprise picks";
-  }
-
-  const mood = detailsParams.get("mood");
-
-  if (mood) {
-    document.documentElement.dataset.mood = mood;
   }
 
   async function loadGameDetails() {

@@ -182,8 +182,14 @@ main:focus {
   line-height: 1;
   text-decoration: none;
 }
-.brand-dot {
+/* The logo's dot and the homepage question mark share the mood color:
+   amber until a vibe is picked, then the vibe's color. */
+.brand-dot,
+.intro-mark {
   color: var(--accent);
+}
+.intro-mark {
+  margin-inline-start: 0.06em;
 }
 .site-header nav ul {
   display: flex;
