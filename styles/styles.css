@@ -776,16 +776,15 @@ button:disabled {
 }
 /* The title and the answers share one row: the title holds the left,
    the answers sit flush right on its baseline, so the row is balanced
-   instead of four short values strung out from the left edge. */
+   instead of four short values strung out from the left edge. Space,
+   not a rule, separates it from the toolbar below. */
 .results-header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-6) var(--space-12);
-  margin-bottom: var(--space-6);
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--rule);
+  margin-bottom: var(--space-8);
 }
 .results-header h1 {
   margin: 0;
@@ -1019,8 +1018,6 @@ button:disabled {
   justify-content: space-between;
   gap: var(--space-4);
   margin-top: var(--space-8);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--rule);
 }
 .results-set-count {
   color: var(--muted);
