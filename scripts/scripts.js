@@ -144,25 +144,30 @@ const stageGuideItems = document.querySelectorAll(".stage-guide li");
 if (stageGuideItems.length > 0) {
   let stageFrame = null;
 
-  // A stage is reached once its node rises above the middle of the
-  // screen, so on a phone only stage 1 is lit when the page opens.
-  // At the very end of the page every stage counts as reached, in case
-  // the last ones can never scroll that far. Checking on every scroll
-  // (once per frame) also catches big jumps, such as the Home and End
-  // keys.
+  // Stages light in order as the page scrolls: stage 1 is always lit,
+  // and stages 2, 3 and 4 light at 30%, 60% and 90% of the way down the
+  // page. Tying it to scroll progress, not to where each stage sits,
+  // means only stage 1 is lit when the page opens on both phones and
+  // desktops, and every stage is lit by the end. A stage also has to be
+  // on screen, so none lights while it is still out of view below.
+  // Checking on every scroll (once per frame) catches big jumps too,
+  // such as the Home and End keys.
   function lightReachedStages() {
     stageFrame = null;
-    const line = window.innerHeight * 0.5;
-    const atPageEnd =
-      window.scrollY > 0 &&
-      window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 2;
+    const scrollRange =
+      document.documentElement.scrollHeight - window.innerHeight;
 
-    stageGuideItems.forEach((item) => {
+    // A page too short to scroll shows the whole guide lit.
+    const progress = scrollRange < 40 ? 1 : window.scrollY / scrollRange;
+
+    stageGuideItems.forEach((item, index) => {
       const node = item.querySelector(".stage-node");
+      const isOnScreen =
+        node.getBoundingClientRect().top < window.innerHeight;
+
       item.classList.toggle(
         "is-reached",
-        atPageEnd || node.getBoundingClientRect().top < line
+        index === 0 || (isOnScreen && progress >= index * 0.3)
       );
     });
   }
