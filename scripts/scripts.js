@@ -11,6 +11,46 @@ function ignoreSkippedTransition(event) {
 window.addEventListener("pageswap", ignoreSkippedTransition);
 window.addEventListener("pagereveal", ignoreSkippedTransition);
 
+// ===== PHONE MENU =====
+
+const siteHeader = document.querySelector(".site-header");
+const navToggle = document.querySelector(".nav-toggle");
+
+if (siteHeader && navToggle) {
+  // The CSS only folds the links away once this class is on, so the
+  // links stay visible if this script never runs.
+  siteHeader.classList.add("has-menu");
+
+  function setMenuOpen(isOpen) {
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  navToggle.addEventListener("click", () => {
+    setMenuOpen(navToggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  // Escape closes the menu and returns focus to the button.
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      navToggle.getAttribute("aria-expanded") === "true"
+    ) {
+      setMenuOpen(false);
+      navToggle.focus();
+    }
+  });
+
+  // A tap anywhere outside the header closes it.
+  document.addEventListener("click", (event) => {
+    if (!siteHeader.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  // Coming back with the browser's Back button shows the page closed.
+  window.addEventListener("pageshow", () => setMenuOpen(false));
+}
+
 // ===== MOOD COLORS =====
 
 // The vibe from the last finished quiz is remembered in localStorage,
@@ -41,12 +81,36 @@ function saveMood(mood) {
   }
 }
 
+// The tab icon's dot follows the vibe too. It is redrawn from the page's
+// --accent color, so the colors live only in styles.css. Without
+// JavaScript the amber images/favicon.svg stays in place.
+const tabIcon = document.querySelector('link[rel="icon"]');
+
+function updateTabIcon() {
+  if (!tabIcon) {
+    return;
+  }
+
+  const accent = getComputedStyle(document.documentElement)
+    .getPropertyValue("--accent")
+    .trim();
+
+  const icon =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+    '<rect width="32" height="32" rx="7" fill="#0f1a33"/>' +
+    `<circle cx="16" cy="16" r="8" fill="${accent}"/></svg>`;
+
+  tabIcon.href = `data:image/svg+xml,${encodeURIComponent(icon)}`;
+}
+
 function showMood(mood) {
   if (knownMoods.includes(mood)) {
     document.documentElement.dataset.mood = mood;
   } else {
     delete document.documentElement.dataset.mood;
   }
+
+  updateTabIcon();
 }
 
 const moodInputs = document.querySelectorAll('input[name="mood"]');
@@ -72,6 +136,45 @@ window.addEventListener("pageshow", () => {
 });
 
 updateMoodColor();
+
+// ===== HOW IT WORKS: STAGES LIGHT UP ON SCROLL =====
+
+const stageGuideItems = document.querySelectorAll(".stage-guide li");
+
+if (stageGuideItems.length > 0) {
+  let stageFrame = null;
+
+  // A stage is reached once its node rises above the middle of the
+  // screen, so on a phone only stage 1 is lit when the page opens.
+  // At the very end of the page every stage counts as reached, in case
+  // the last ones can never scroll that far. Checking on every scroll
+  // (once per frame) also catches big jumps, such as the Home and End
+  // keys.
+  function lightReachedStages() {
+    stageFrame = null;
+    const line = window.innerHeight * 0.5;
+    const atPageEnd =
+      window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+
+    stageGuideItems.forEach((item) => {
+      const node = item.querySelector(".stage-node");
+      item.classList.toggle(
+        "is-reached",
+        atPageEnd || node.getBoundingClientRect().top < line
+      );
+    });
+  }
+
+  function queueStageCheck() {
+    stageFrame ??= requestAnimationFrame(lightReachedStages);
+  }
+
+  window.addEventListener("scroll", queueStageCheck, { passive: true });
+  window.addEventListener("resize", queueStageCheck);
+  lightReachedStages();
+}
 
 // ===== QUIZ NAVIGATION =====
 

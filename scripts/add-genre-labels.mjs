@@ -51,7 +51,17 @@ const labelsById = {
   1677740: ["Party royale", "Platformer"],
   437920: ["Puzzle", "Party game", "Physics"],
   736260: ["Puzzle", "Logic"],
-  1003590: ["Puzzle", "Rhythm"]
+  1003590: ["Puzzle", "Rhythm"],
+  1714040: ["Auto battler", "Strategy"],
+  774171: ["Rhythm", "Arcade"],
+  2420510: ["Bullet heaven", "Roguelite"],
+  2881650: ["Co-op horror", "Comedy"],
+  341800: ["Puzzle", "Party game"],
+  1071870: ["Co-op puzzle", "Platformer"],
+  2325290: ["Social adventure", "Exploration"],
+  880940: ["Party game", "Board game"],
+  3241660: ["Co-op horror", "Physics"],
+  1435790: ["Escape room", "Puzzle"]
 };
 
 async function addGenreLabels() {

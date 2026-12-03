@@ -3295,5 +3295,679 @@
       "Puzzle",
       "Rhythm"
     ]
+  },
+  {
+    "id": 1714040,
+    "name": "Super Auto Pets",
+    "summary": "Build a team of pets and battle other players' squads.",
+    "description": "Draft a team of animal pets, arrange them, and pit them against other players' teams in quick, turn-based auto battles.",
+    "steamUrl": "https://store.steampowered.com/app/1714040/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1714040/header.jpg?t=1794573220",
+    "mood": [
+      "competitive"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "low",
+      "medium"
+    ],
+    "reviewCount": 36351,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-03",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1714040/ss_ce4c7db7a9a1375a17cb7727dec8e6c4078bed62.600x338.jpg?t=1794573220",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1714040/ss_ce4c7db7a9a1375a17cb7727dec8e6c4078bed62.1920x1080.jpg?t=1794573220",
+        "alt": "A cartoon turtle knocking out an elephant in a puff of smoke."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1714040/ss_f61be4caff97d77b7df02bcdadee2687232e991f.600x338.jpg?t=1794573220",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1714040/ss_f61be4caff97d77b7df02bcdadee2687232e991f.1920x1080.jpg?t=1794573220",
+        "alt": "Pets lined up in the shop, ready to join your team."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1714040/ss_b349668fe7de40d36b1a8aedb1070d3e6ca74078.600x338.jpg?t=1794573220",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1714040/ss_b349668fe7de40d36b1a8aedb1070d3e6ca74078.1920x1080.jpg?t=1794573220",
+        "alt": "Two rows of pet teams facing off in a forest battle."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1714040/ss_3ca2c825aeb96a02a82cd0f72de6082a27497f50.600x338.jpg?t=1794573220",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1714040/ss_3ca2c825aeb96a02a82cd0f72de6082a27497f50.1920x1080.jpg?t=1794573220",
+        "alt": "Pets in hats across beach, desert, lava, and snow backdrops."
+      }
+    ],
+    "developers": [
+      "Team Wood Games"
+    ],
+    "steamGenres": [
+      "Strategy",
+      "Free To Play"
+    ],
+    "storeCheckedAt": "2026-12-03",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-03",
+    "genres": [
+      "Auto battler",
+      "Strategy"
+    ]
+  },
+  {
+    "id": 774171,
+    "name": "Muse Dash",
+    "summary": "Tap along to upbeat songs with just two buttons.",
+    "description": "Hit notes in time with bright, upbeat songs using just two buttons, racing through colorful stages one track at a time.",
+    "steamUrl": "https://store.steampowered.com/app/774171/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774171/header.jpg?t=1794965579",
+    "mood": [
+      "energetic"
+    ],
+    "time": [
+      "quick"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "low",
+      "medium"
+    ],
+    "reviewCount": 123932,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-03",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774171/ss_08637a7ac0fb40479d0ad69c78e49805641644e3.600x338.jpg?t=1794965579",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774171/ss_08637a7ac0fb40479d0ad69c78e49805641644e3.1920x1080.jpg?t=1794965579",
+        "alt": "Three anime-style heroines posing with a guitar in a starry burst."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774171/ss_2c2433413895c9d90ce5e7e31d81e963a2238bc3.600x338.jpg?t=1794965579",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774171/ss_2c2433413895c9d90ce5e7e31d81e963a2238bc3.1920x1080.jpg?t=1794965579",
+        "alt": "Three characters grinning and pointing out of a comic-style frame."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774171/ss_ab029483f2e7341ac621540794e4d372acd02213.600x338.jpg?t=1794965579",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774171/ss_ab029483f2e7341ac621540794e4d372acd02213.1920x1080.jpg?t=1794965579",
+        "alt": "A runner hitting notes along a neon stage on a 172-hit combo."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774171/ss_a8d9434bb3ecdfd3100f3d24f4ba7b6ebe36427b.600x338.jpg?t=1794965579",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774171/ss_a8d9434bb3ecdfd3100f3d24f4ba7b6ebe36427b.1920x1080.jpg?t=1794965579",
+        "alt": "A character slashing shadowy enemies on a night street on a 163-hit combo."
+      }
+    ],
+    "developers": [
+      "peropero"
+    ],
+    "steamGenres": [
+      "Action",
+      "Casual",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-03",
+    "isFree": false,
+    "priceCents": 299,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-03",
+    "genres": [
+      "Rhythm",
+      "Arcade"
+    ]
+  },
+  {
+    "id": 2420510,
+    "name": "HoloCure – Save the Fans!",
+    "summary": "Free fan-made survival action starring Hololive idols.",
+    "description": "Move through waves of enemies while your attacks fire on their own, picking new weapons as you level up in short, free runs.",
+    "steamUrl": "https://store.steampowered.com/app/2420510/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420510/header.jpg?t=1740642230",
+    "mood": [
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 41007,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-03",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420510/ss_0b4a50d12f737a522960ba3b3229546f536ff57f.600x338.jpg?t=1740642230",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420510/ss_0b4a50d12f737a522960ba3b3229546f536ff57f.1920x1080.jpg?t=1740642230",
+        "alt": "A shop screen offering a random pack of pixel-art idols."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420510/ss_a393d743965dc088d53d97c493ee6728d74b384d.600x338.jpg?t=1740642230",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420510/ss_a393d743965dc088d53d97c493ee6728d74b384d.1920x1080.jpg?t=1740642230",
+        "alt": "A pixel-art idol facing a crowd of tiny fans on a checkered floor."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420510/ss_f678c4dd81fd2c42b0682cba66317e6914bde75b.600x338.jpg?t=1740642230",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420510/ss_f678c4dd81fd2c42b0682cba66317e6914bde75b.1920x1080.jpg?t=1740642230",
+        "alt": "Angel wings spreading over a horde of enemies in a dark hall."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420510/ss_7a15a419e71af6c3e27cf077056ec497fe411649.600x338.jpg?t=1740642230",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420510/ss_7a15a419e71af6c3e27cf077056ec497fe411649.1920x1080.jpg?t=1740642230",
+        "alt": "A level-up menu offering a choice of new weapons and skills."
+      }
+    ],
+    "developers": [
+      "KayAnimate"
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure",
+      "Casual",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-03",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-03",
+    "genres": [
+      "Bullet heaven",
+      "Roguelite"
+    ]
+  },
+  {
+    "id": 2881650,
+    "name": "Content Warning",
+    "summary": "Film spooky footage with friends and try to go viral.",
+    "description": "Dive into an old underground world with friends, film the monsters you find, and upload the footage hoping it goes viral.",
+    "steamUrl": "https://store.steampowered.com/app/2881650/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2881650/header.jpg?t=1785137321",
+    "mood": [
+      "immersive"
+    ],
+    "time": [
+      "quick"
+    ],
+    "company": [
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low",
+      "medium"
+    ],
+    "reviewCount": 164860,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-03",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2881650/ss_5df7377699e11b22ffbb604f2b3cc74d39d9bb2f.600x338.jpg?t=1785137321",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2881650/ss_5df7377699e11b22ffbb604f2b3cc74d39d9bb2f.1920x1080.jpg?t=1785137321",
+        "alt": "A creature lurking by giant gears, caught on a handheld camera."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2881650/ss_0639604a881c0a0c9e02960b61d108c1f643809d.600x338.jpg?t=1785137321",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2881650/ss_0639604a881c0a0c9e02960b61d108c1f643809d.1920x1080.jpg?t=1785137321",
+        "alt": "Two players in diving suits crossing a sunny hillside base."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2881650/ss_f7f450f42db587f4e143ad1178500ad786c965a3.600x338.jpg?t=1785137321",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2881650/ss_f7f450f42db587f4e143ad1178500ad786c965a3.1920x1080.jpg?t=1785137321",
+        "alt": "A dark, orange-lit chamber criss-crossed with wooden beams."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2881650/ss_ae459a02056e53665b20270b3b2c2ec74e6c4963.600x338.jpg?t=1785137321",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2881650/ss_ae459a02056e53665b20270b3b2c2ec74e6c4963.1920x1080.jpg?t=1785137321",
+        "alt": "A player filming a monster down a tunnel lit by orange lasers."
+      }
+    ],
+    "developers": [
+      "Zorro",
+      "Wilnyl",
+      "Philip",
+      "thePetHen",
+      "Skog"
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-03",
+    "isFree": false,
+    "priceCents": 495,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-03",
+    "genres": [
+      "Co-op horror",
+      "Comedy"
+    ]
+  },
+  {
+    "id": 341800,
+    "name": "Keep Talking and Nobody Explodes",
+    "summary": "Defuse a bomb by talking a friend through the manual.",
+    "description": "One player is stuck with a ticking bomb while the others read the defusal manual, so everyone has to talk fast and clearly to solve each module.",
+    "steamUrl": "https://store.steampowered.com/app/341800/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/341800/header.jpg?t=1699020889",
+    "mood": [
+      "immersive",
+      "energetic"
+    ],
+    "time": [
+      "quick"
+    ],
+    "company": [
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "high"
+    ],
+    "reviewCount": 17246,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-03",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/341800/ss_55f22f9996c327c281d241ed09d43c74337d7e30.600x338.jpg?t=1699020889",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/341800/ss_55f22f9996c327c281d241ed09d43c74337d7e30.1920x1080.jpg?t=1699020889",
+        "alt": "A bomb with a three-minute timer sitting on a desk in a small room."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/341800/ss_cfaf92410612fef91cde9fe27f3cdcbdcf5a1380.600x338.jpg?t=1699020889",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/341800/ss_cfaf92410612fef91cde9fe27f3cdcbdcf5a1380.1920x1080.jpg?t=1699020889",
+        "alt": "A maze module on the bomb, with a grid of dots and arrow buttons."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/341800/ss_11c9963bc5d93a2c31857c94760305208fc9b023.600x338.jpg?t=1699020889",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/341800/ss_11c9963bc5d93a2c31857c94760305208fc9b023.1920x1080.jpg?t=1699020889",
+        "alt": "A radio frequency module tuned to 3.505 MHz beside the maze."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/341800/ss_4c429dd69d9682727f15b87549bbee6b7a11df77.600x338.jpg?t=1699020889",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/341800/ss_4c429dd69d9682727f15b87549bbee6b7a11df77.1920x1080.jpg?t=1699020889",
+        "alt": "A four-color button module next to a wire panel and a knob."
+      }
+    ],
+    "developers": [
+      "Steel Crate Games"
+    ],
+    "steamGenres": [
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-03",
+    "isFree": false,
+    "priceCents": 1499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-03",
+    "genres": [
+      "Puzzle",
+      "Party game"
+    ]
+  },
+  {
+    "id": 1071870,
+    "name": "Biped",
+    "summary": "Walk two clumsy robots through cheerful puzzles.",
+    "description": "Steer little robots one leg at a time through cheerful puzzle levels, alone or with a friend who has to stay in step with you.",
+    "steamUrl": "https://store.steampowered.com/app/1071870/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1071870/e4534c085670f0ec4a2c4fab343e1342c81ca035/header.jpg?t=1793866644",
+    "mood": [
+      "relaxing"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo"
+    ],
+    "effort": [
+      "medium"
+    ],
+    "reviewCount": 11761,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-03",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1071870/ss_24836cc30c301f4e328461ab90a19f8f96bee486.600x338.jpg?t=1793866644",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1071870/ss_24836cc30c301f4e328461ab90a19f8f96bee486.1920x1080.jpg?t=1793866644",
+        "alt": "Two small robots crossing colored platforms in a treetop puzzle."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1071870/ss_af83597d0e53143d627050ab1b8bf4e54feb3b81.600x338.jpg?t=1793866644",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1071870/ss_af83597d0e53143d627050ab1b8bf4e54feb3b81.1920x1080.jpg?t=1793866644",
+        "alt": "A robot walking toward a teal staircase on a desert cliff."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1071870/ss_2324b19c1baa12ce60e20b90cc365e3cebb2e278.600x338.jpg?t=1793866644",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1071870/ss_2324b19c1baa12ce60e20b90cc365e3cebb2e278.1920x1080.jpg?t=1793866644",
+        "alt": "Two robots on a white futuristic walkway with a coin nearby."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1071870/ss_7759d0596774a9ad7dcae226b48692fbf71513e1.600x338.jpg?t=1793866644",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1071870/ss_7759d0596774a9ad7dcae226b48692fbf71513e1.1920x1080.jpg?t=1793866644",
+        "alt": "A level editor placing objects on an icy cliff beside a wooden tower."
+      }
+    ],
+    "developers": [
+      "NEXT Studios"
+    ],
+    "steamGenres": [
+      "Action",
+      "Adventure",
+      "Casual",
+      "Indie",
+      "Simulation",
+      "Sports",
+      "Strategy"
+    ],
+    "storeCheckedAt": "2026-12-03",
+    "isFree": false,
+    "priceCents": 149,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-03",
+    "genres": [
+      "Co-op puzzle",
+      "Platformer"
+    ]
+  },
+  {
+    "id": 2325290,
+    "name": "Sky: Children of the Light",
+    "summary": "Fly through a gentle shared world with other players.",
+    "description": "Explore dreamy kingdoms, gather light, and meet other players to fly, hold hands, and play music together. Free to play.",
+    "steamUrl": "https://store.steampowered.com/app/2325290/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2325290/758dff11b25ce6163bbcce01b49d3f550218ddc8/header.jpg?t=1791580167",
+    "mood": [
+      "immersive",
+      "relaxing"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 26622,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-03",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2325290/277dc717f75415c623cdff485ef0ce30916523da/ss_277dc717f75415c623cdff485ef0ce30916523da.600x338.jpg?t=1791580167",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2325290/277dc717f75415c623cdff485ef0ce30916523da/ss_277dc717f75415c623cdff485ef0ce30916523da.1920x1080.jpg?t=1791580167",
+        "alt": "A small caped child before a tall spirit holding a glowing staff."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2325290/35da3179278af4f4846831fca8898e1a5f3ca80e/ss_35da3179278af4f4846831fca8898e1a5f3ca80e.600x338.jpg?t=1791580167",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2325290/35da3179278af4f4846831fca8898e1a5f3ca80e/ss_35da3179278af4f4846831fca8898e1a5f3ca80e.1920x1080.jpg?t=1791580167",
+        "alt": "Two players by a stone shrine as a beam of light shoots upward."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2325290/1154941ab3ec11e456a53828e841fea742356760/ss_1154941ab3ec11e456a53828e841fea742356760.600x338.jpg?t=1791580167",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2325290/1154941ab3ec11e456a53828e841fea742356760/ss_1154941ab3ec11e456a53828e841fea742356760.1920x1080.jpg?t=1791580167",
+        "alt": "Friends playing music in a glowing meadow at night."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2325290/ae9eaf9b189a7e0500e993f38ca1333ed86784cd/ss_ae9eaf9b189a7e0500e993f38ca1333ed86784cd.600x338.jpg?t=1791580167",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2325290/ae9eaf9b189a7e0500e993f38ca1333ed86784cd/ss_ae9eaf9b189a7e0500e993f38ca1333ed86784cd.1920x1080.jpg?t=1791580167",
+        "alt": "Two caped players holding hands in a dark cave of red leaves."
+      }
+    ],
+    "developers": [
+      "thatgamecompany"
+    ],
+    "steamGenres": [
+      "Adventure",
+      "Casual",
+      "Indie",
+      "Massively Multiplayer",
+      "RPG",
+      "Free To Play",
+      "Early Access"
+    ],
+    "storeCheckedAt": "2026-12-03",
+    "isFree": true,
+    "priceCents": 0,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-03",
+    "genres": [
+      "Social adventure",
+      "Exploration"
+    ]
+  },
+  {
+    "id": 880940,
+    "name": "Pummel Party",
+    "summary": "A board-game party where friends ruin each other's day.",
+    "description": "Roll dice, grab items, and battle friends on a game board broken up by quick minigames, where friendships get tested.",
+    "steamUrl": "https://store.steampowered.com/app/880940/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/header.jpg?t=1725311353",
+    "mood": [
+      "competitive"
+    ],
+    "time": [
+      "hour"
+    ],
+    "company": [
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low"
+    ],
+    "reviewCount": 58256,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-03",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/ss_83167567344d0bf0cdbb8005f1d87271f0bfa7b6.600x338.jpg?t=1725311353",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/ss_83167567344d0bf0cdbb8005f1d87271f0bfa7b6.1920x1080.jpg?t=1725311353",
+        "alt": "Four players trailing glowing light lines across a dark arena."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/ss_b51e213e314bdbd953d190b18b119c679ba64922.600x338.jpg?t=1725311353",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/ss_b51e213e314bdbd953d190b18b119c679ba64922.1920x1080.jpg?t=1725311353",
+        "alt": "Players gathered on a board-game space in a desert town."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/ss_9d352c6fd1d3dec079127a5dd2108b31d57ee072.600x338.jpg?t=1725311353",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/ss_9d352c6fd1d3dec079127a5dd2108b31d57ee072.1920x1080.jpg?t=1725311353",
+        "alt": "Players racing through a glowing green circular maze."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/ss_790b659aa31131822d0eae36e5c446b31342fd69.600x338.jpg?t=1725311353",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/880940/ss_790b659aa31131822d0eae36e5c446b31342fd69.1920x1080.jpg?t=1725311353",
+        "alt": "A first-person shootout inside a dusty, sunlit warehouse."
+      }
+    ],
+    "developers": [
+      "Rebuilt Games"
+    ],
+    "steamGenres": [
+      "Action",
+      "Casual",
+      "Indie"
+    ],
+    "storeCheckedAt": "2026-12-03",
+    "isFree": false,
+    "priceCents": 1499,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-03",
+    "genres": [
+      "Party game",
+      "Board game"
+    ]
+  },
+  {
+    "id": 3241660,
+    "name": "R.E.P.O.",
+    "summary": "Haul fragile loot out of haunted places with friends.",
+    "description": "Team up as little robots to carry fragile valuables out of monster-filled locations, using physics and teamwork to hit your quota.",
+    "steamUrl": "https://store.steampowered.com/app/3241660/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/62177765c05399116f0453fe1177b00ceed698c4/header_alt_assets_3.jpg?t=1793278962",
+    "mood": [
+      "immersive",
+      "energetic"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "low",
+      "medium"
+    ],
+    "reviewCount": 446558,
+    "reviewLabel": "Overwhelmingly Positive",
+    "reviewsCheckedAt": "2026-12-03",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_e6babaab52581f81df91e50768cee6a9334ef6ec.600x338.jpg?t=1793278962",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_e6babaab52581f81df91e50768cee6a9334ef6ec.1920x1080.jpg?t=1793278962",
+        "alt": "A robot teammate beside a pale monster face in a dark room."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_af7d8d6302d543d89019bad49ea853a970bb82de.600x338.jpg?t=1793278962",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_af7d8d6302d543d89019bad49ea853a970bb82de.1920x1080.jpg?t=1793278962",
+        "alt": "Robots searching a dim museum hall with a dinosaur skeleton."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_a66715d57329c456d91aeb11fbd406e7d8c5dbc7.600x338.jpg?t=1793278962",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_a66715d57329c456d91aeb11fbd406e7d8c5dbc7.1920x1080.jpg?t=1793278962",
+        "alt": "A glowing red orb exploding in a room with a checkered floor."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_cd332c2299810a65c6aee61c04750197a919692a.600x338.jpg?t=1793278962",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/ss_cd332c2299810a65c6aee61c04750197a919692a.1920x1080.jpg?t=1793278962",
+        "alt": "Robot teammates holding an inflatable hammer beside a cash total."
+      }
+    ],
+    "developers": [
+      "semiwork"
+    ],
+    "steamGenres": [
+      "Action",
+      "Early Access"
+    ],
+    "storeCheckedAt": "2026-12-03",
+    "isFree": false,
+    "priceCents": 999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-03",
+    "genres": [
+      "Co-op horror",
+      "Physics"
+    ]
+  },
+  {
+    "id": 1435790,
+    "name": "Escape Simulator",
+    "summary": "Solve escape rooms alone or with friends.",
+    "description": "Search themed rooms, pick up and combine objects, and crack puzzles to escape, solo or with friends online.",
+    "steamUrl": "https://store.steampowered.com/app/1435790/",
+    "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1435790/413708a2da512607f70bb22b29270359586c6e5f/header.jpg?t=1795254692",
+    "mood": [
+      "relaxing",
+      "immersive"
+    ],
+    "time": [
+      "quick",
+      "hour"
+    ],
+    "company": [
+      "solo",
+      "duo",
+      "group"
+    ],
+    "effort": [
+      "medium",
+      "high"
+    ],
+    "reviewCount": 19606,
+    "reviewLabel": "Very Positive",
+    "reviewsCheckedAt": "2026-12-03",
+    "reviewScope": "All languages, all purchase types",
+    "screenshots": [
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1435790/ss_897a7cea6c7f1cb18d719a44807865cf880a2f00.600x338.jpg?t=1795254692",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1435790/ss_897a7cea6c7f1cb18d719a44807865cf880a2f00.1920x1080.jpg?t=1795254692",
+        "alt": "Hands reaching toward a cocktail bar with a neon sign and a countdown."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1435790/ss_97ac8646b5229e55008c6d0d1df9b0ec8e4062b5.600x338.jpg?t=1795254692",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1435790/ss_97ac8646b5229e55008c6d0d1df9b0ec8e4062b5.1920x1080.jpg?t=1795254692",
+        "alt": "A white sci-fi lab with a glass cylinder and a sealed door."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1435790/ss_fd3f54b512086b2d4467f2a2c013071f05363df9.600x338.jpg?t=1795254692",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1435790/ss_fd3f54b512086b2d4467f2a2c013071f05363df9.1920x1080.jpg?t=1795254692",
+        "alt": "A wall of framed butterflies waiting to be sorted into empty frames."
+      },
+      {
+        "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1435790/ss_95d843b66c434f308eff367082b004ffeb95ac49.600x338.jpg?t=1795254692",
+        "full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1435790/ss_95d843b66c434f308eff367082b004ffeb95ac49.1920x1080.jpg?t=1795254692",
+        "alt": "A player holding a lantern beside colored orbs in an Egyptian tomb."
+      }
+    ],
+    "developers": [
+      "Pine Studio"
+    ],
+    "steamGenres": [
+      "Adventure",
+      "Casual",
+      "Indie",
+      "Simulation"
+    ],
+    "storeCheckedAt": "2026-12-03",
+    "isFree": false,
+    "priceCents": 1999,
+    "priceCurrency": "USD",
+    "priceCountry": "US",
+    "priceCheckedAt": "2026-12-03",
+    "genres": [
+      "Escape room",
+      "Puzzle"
+    ]
   }
 ]
