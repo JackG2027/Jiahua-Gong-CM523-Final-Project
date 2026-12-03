@@ -948,6 +948,37 @@ button:disabled {
 .game-grid > li {
   min-width: 0;
 }
+/* Cards side by side share their row heights (subgrid), so a summary
+   or title that wraps to two lines pushes the whole row down together:
+   the dividers, match lines, reviews and buttons stay level across the
+   row. The six rows are the artwork, title, summary, match, reviews
+   and button. Phones show one card per row, so they skip this. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 601px) {
+    .game-grid > li {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .game-grid .game-card {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .game-grid .game-card-copy {
+      display: grid;
+      grid-row: 2 / -1;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      justify-items: start;
+    }
+    .game-card .game-match {
+      align-self: start;
+    }
+  }
+}
 /* Results and game details arrive after the data loads. Holding a
    screen of space until then keeps the links and footer below from
    being shoved down when the content appears (layout shift). */
