@@ -53,15 +53,25 @@ if (siteHeader && navToggle) {
 
 // ===== MOOD COLORS =====
 
-// The vibe from the last finished quiz is remembered in localStorage,
+// The vibe from the last finished quiz is remembered in sessionStorage
+// for the rest of the visit (a new visit starts amber again, since the
+// quiz is about the mood you are in right now),
 // so pages without answers in their URL (Home, How it works, About)
 // keep that color. Pages with answers in the URL use those instead.
 const moodStorageKey = "gamematch-mood";
 const knownMoods = ["relaxing", "energetic", "immersive", "competitive"];
 
+// Earlier versions kept the vibe in localStorage; clear any copy left
+// behind so it does not sit in the browser for good.
+try {
+  localStorage.removeItem(moodStorageKey);
+} catch {
+  // Storage can be blocked; there is nothing to clear then.
+}
+
 function getSavedMood() {
   try {
-    const mood = localStorage.getItem(moodStorageKey);
+    const mood = sessionStorage.getItem(moodStorageKey);
     return knownMoods.includes(mood) ? mood : null;
   } catch {
     // Storage can be blocked (for example in some private modes).
@@ -72,9 +82,9 @@ function getSavedMood() {
 function saveMood(mood) {
   try {
     if (knownMoods.includes(mood)) {
-      localStorage.setItem(moodStorageKey, mood);
+      sessionStorage.setItem(moodStorageKey, mood);
     } else {
-      localStorage.removeItem(moodStorageKey);
+      sessionStorage.removeItem(moodStorageKey);
     }
   } catch {
     // Without storage the color simply resets on the next page.
