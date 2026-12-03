@@ -147,19 +147,24 @@ window.addEventListener("pageshow", () => {
 
 updateMoodColor();
 
-// ===== HOW IT WORKS: STAGES LIGHT UP ON SCROLL =====
+// ===== HOW IT WORKS: THE JOURNEY LIGHTS UP ON SCROLL =====
 
-const stageGuideItems = document.querySelectorAll(".stage-guide li");
+// The page reads as one journey: the four quiz stages, then Results,
+// Details and Steam. As the reader scrolls, each step lights in order
+// in the vibe's color, so reaching the end of the page means the whole
+// path from question to game has been walked.
+const journeySteps = [
+  ...document.querySelectorAll(".stage-guide li, .next-steps li")
+];
 
-if (stageGuideItems.length > 0) {
+if (journeySteps.length > 0) {
   let stageFrame = null;
 
-  // Stages light in order as the page scrolls: stage 1 is always lit,
-  // and stages 2, 3 and 4 light at 30%, 60% and 90% of the way down the
-  // page. Tying it to scroll progress, not to where each stage sits,
-  // means only stage 1 is lit when the page opens on both phones and
-  // desktops, and every stage is lit by the end. A stage also has to be
-  // on screen, so none lights while it is still out of view below.
+  // Step 1 is always lit, and the rest light evenly across the page's
+  // scroll, the last one just before the end. Tying it to scroll
+  // progress, not to where each step sits, means only step 1 is lit
+  // when the page opens on phones and desktops alike. A step also has
+  // to be on screen, so none lights while it is still out of view.
   // Checking on every scroll (once per frame) catches big jumps too,
   // such as the Home and End keys.
   function lightReachedStages() {
@@ -167,17 +172,17 @@ if (stageGuideItems.length > 0) {
     const scrollRange =
       document.documentElement.scrollHeight - window.innerHeight;
 
-    // A page too short to scroll shows the whole guide lit.
+    // A page too short to scroll shows the whole journey lit.
     const progress = scrollRange < 40 ? 1 : window.scrollY / scrollRange;
+    const stepShare = 0.95 / (journeySteps.length - 1);
 
-    stageGuideItems.forEach((item, index) => {
-      const node = item.querySelector(".stage-node");
+    journeySteps.forEach((step, index) => {
       const isOnScreen =
-        node.getBoundingClientRect().top < window.innerHeight;
+        step.getBoundingClientRect().top < window.innerHeight;
 
-      item.classList.toggle(
+      step.classList.toggle(
         "is-reached",
-        index === 0 || (isOnScreen && progress >= index * 0.3)
+        index === 0 || (isOnScreen && progress >= index * stepShare)
       );
     });
   }

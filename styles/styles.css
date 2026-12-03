@@ -1347,9 +1347,9 @@ button:disabled {
   position: relative;
   z-index: 1;
 }
-/* Stage 1 is always lit. As the reader scrolls, each later stage
-   lights up in the vibe's color once it passes the middle of the
-   screen (scripts.js adds .is-reached), and dims again on the way up. */
+/* Stage 1 is always lit. As the reader scrolls down the page, each
+   later stage lights up in the vibe's color in turn (scripts.js adds
+   .is-reached), and dims again on the way up. */
 .stage-guide li:first-child .stage-node,
 .stage-guide li.is-reached .stage-node {
   border-color: var(--accent);
@@ -1382,9 +1382,25 @@ button:disabled {
   padding: 0;
   list-style: none;
 }
+/* Each step's bar fills with the vibe's color, left to right, when
+   scrolling reaches it, carrying on from the stage track above. */
 .next-steps li {
+  position: relative;
   padding-top: var(--space-4);
-  border-top: 3px solid var(--border);
+}
+.next-steps li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) left / 0% 100% no-repeat,
+    var(--border);
+}
+.next-steps li.is-reached::before {
+  background-size: 100% 100%, auto;
 }
 .next-steps strong {
   display: block;
@@ -1649,7 +1665,8 @@ button:disabled {
   .stage-guide li.is-reached:not(:first-child) .stage-node {
     animation: stage-node-enter 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .stage-guide li::before {
+  .stage-guide li::before,
+  .next-steps li::before {
     transition: background-size 380ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   /* No fill mode: once the charge ends it lets go of background-size,
@@ -1958,8 +1975,12 @@ button:disabled {
   .stage-guide li.is-reached .stage-node {
     border-color: Highlight;
   }
-  .next-steps li {
-    border-top-color: CanvasText;
+  .next-steps li::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .next-steps li.is-reached::before {
+    background: Highlight;
   }
   .quiz-option input[type="radio"] {
     appearance: auto;
