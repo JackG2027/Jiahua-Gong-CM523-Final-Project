@@ -443,7 +443,33 @@ button:disabled {
   gap: var(--space-6);
 }
 .home-preview-card {
+  position: relative;
   min-width: 0;
+}
+/* The title link stretches over the whole card, so the artwork is
+   clickable too, while screen readers hear one link: the game's name. */
+.home-preview-link {
+  color: inherit;
+  text-decoration: none;
+}
+.home-preview-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+}
+.home-preview-link:focus-visible {
+  outline: none;
+}
+.home-preview-link:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.home-preview-card:hover .home-preview-link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 .home-preview-card img {
   display: block;

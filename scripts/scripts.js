@@ -809,12 +809,19 @@ if (detailsContainer) {
   // Return to the same quiz answers without keeping the game ID.
   detailsParams.delete("id");
 
+  const fromHome = detailsParams.get("from") === "home";
+  detailsParams.delete("from");
+
   const resultsUrl = new URL("results.html", window.location.href);
   resultsUrl.search = detailsParams.toString();
   backLink.href = resultsUrl.href;
 
-  // From "Surprise me", the way back is to the same three random picks.
-  if (detailsParams.get("surprise") === "1") {
+  // From the homepage collection, the way back is the homepage.
+  // From "Surprise me", it is the same three random picks.
+  if (fromHome) {
+    backLink.href = "index.html";
+    backLink.textContent = "← Back to home";
+  } else if (detailsParams.get("surprise") === "1") {
     backLink.textContent = "← Back to surprise picks";
   }
 
