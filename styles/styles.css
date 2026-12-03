@@ -196,6 +196,8 @@ main:focus {
 .site-header nav a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
   min-height: 3rem;
   padding-block: var(--space-2);
   border-bottom: 2px solid transparent;
@@ -428,8 +430,8 @@ button:disabled {
 }
 .home-collection {
   grid-column: 1 / -1;
+  /* Extra space, not a rule, sets the collection apart from the hero. */
   padding-top: var(--space-8);
-  border-top: 1px solid var(--rule);
 }
 .home-collection > h2 {
   margin-bottom: var(--space-6);
