@@ -657,6 +657,9 @@ if (resultsList) {
     const card = cardTemplate.content.cloneNode(true);
     const image = card.querySelector(".game-image");
 
+    // Each card's place in the hand sets when it deals in (styles.css).
+    card.querySelector("li").style.setProperty("--deal-index", index);
+
     image.addEventListener("error", () => {
       image.hidden = true;
     });
@@ -1313,22 +1316,25 @@ if (detailsContainer) {
       detailsStatus.textContent = "";
       document.title = `${game.name} | GameMatch`;
 
-      // The cover art the results card already loaded (so it comes from
-      // the browser cache) becomes a soft wash behind the title area.
+      // The first screenshot, at the size the gallery frame already
+      // downloads (so it costs nothing extra), becomes a soft wash of
+      // the game's world behind the top of the page. Games without
+      // screenshots fall back to their cover art.
       const backdrop = document.querySelector(".details-backdrop");
+      const backdropSource =
+        galleryImages[0] && galleryImages[0].thumbnail !== galleryImages[0].full
+          ? getFrameVersion(galleryImages[0])
+          : game.headerImage;
 
-      if (backdrop && game.headerImage) {
+      if (backdrop && backdropSource) {
         const art = new Image();
 
         art.addEventListener("load", () => {
-          backdrop.style.setProperty(
-            "--details-art",
-            `url("${game.headerImage}")`
-          );
+          backdrop.style.setProperty("--details-art", `url("${backdropSource}")`);
           backdrop.classList.add("is-ready");
         });
 
-        art.src = game.headerImage;
+        art.src = backdropSource;
       }
     } catch (error) {
       detailsStatus.textContent =

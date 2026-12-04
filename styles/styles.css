@@ -74,17 +74,51 @@
   --radius-card: 1rem;
   --radius-control: 0.5rem;
 }
+/* Each vibe also has its own way of moving. The cards deal in, lift
+   and settle with the vibe's timing: amber is smooth, Relaxing drifts
+   slowly, Energetic bounces, Immersive fades up out of a soft blur,
+   and Competitive snaps in sideways. (All of it is switched off for
+   people who ask for reduced motion.) */
+:root {
+  --vibe-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --vibe-duration: 480ms;
+  --vibe-stagger: 90ms;
+  --deal-from: translateY(1.5rem) rotate(-1.5deg) scale(0.96);
+  --deal-blur: 0px;
+  --lift: translateY(-4px) rotate(-0.4deg);
+}
 :root[data-mood="relaxing"] {
   --accent: var(--relaxing);
+  --vibe-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --vibe-duration: 760ms;
+  --vibe-stagger: 140ms;
+  --deal-from: translateY(1rem) scale(0.98);
+  --lift: translateY(-3px);
 }
 :root[data-mood="energetic"] {
   --accent: var(--energetic);
+  --vibe-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --vibe-duration: 440ms;
+  --vibe-stagger: 70ms;
+  --deal-from: translateY(2.5rem) rotate(-4deg) scale(0.9);
+  --lift: translateY(-6px) rotate(-1deg);
 }
 :root[data-mood="immersive"] {
   --accent: var(--immersive);
+  --vibe-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vibe-duration: 700ms;
+  --vibe-stagger: 120ms;
+  --deal-from: translateY(0.5rem) scale(1.04);
+  --deal-blur: 8px;
+  --lift: translateY(-4px);
 }
 :root[data-mood="competitive"] {
   --accent: var(--competitive);
+  --vibe-ease: cubic-bezier(0.2, 0, 0, 1);
+  --vibe-duration: 280ms;
+  --vibe-stagger: 50ms;
+  --deal-from: translateX(-2rem) skewX(-4deg);
+  --lift: translateY(-5px);
 }
 /* Once a vibe is chosen its colour reaches the room itself: every
    hairline divider (header, footer, section breaks) takes a quiet
@@ -809,16 +843,27 @@ button:disabled {
 .game-details-page {
   padding-block: var(--space-16);
 }
-/* A blurred, darkened wash of the game's cover art behind the top of
-   the page, fading into the background before the facts begin. It is
-   heavily blurred and partly desaturated so it reads as the game's
-   light, not a picture, and never competes with the vibe accent; the
-   fade keeps every line of text on a dark, steady background. */
+/* A soft wash of the game's world behind the top of the page. It is
+   the gallery's first screenshot (already downloaded at that size), so
+   it shows real detail at no extra cost: lightly blurred, darkened,
+   and faded into the background further down. Text that sits straight
+   on it (title, fit line, back link) is kept readable by a darker
+   veil at the top; the description and facts sit on a glass panel. */
+.game-details-page {
+  position: relative;
+}
+body {
+  /* The wash runs edge to edge (100vw); this stops it from adding a
+     sideways scrollbar where scrollbars take up width. */
+  overflow-x: clip;
+}
 .details-backdrop {
   position: absolute;
-  inset: 0 0 auto;
+  top: 0;
+  left: calc(50% - 50vw);
   z-index: -1;
-  height: 34rem;
+  width: 100vw;
+  height: 48rem;
   overflow: hidden;
   pointer-events: none;
 }
@@ -828,34 +873,80 @@ button:disabled {
   position: absolute;
 }
 .details-backdrop::before {
-  inset: -4rem;
+  inset: -2rem;
   background: var(--details-art, none) center / cover no-repeat;
-  filter: blur(40px) saturate(0.85) brightness(0.75);
+  filter: blur(12px) saturate(0.9) brightness(0.7);
   opacity: 0;
   transition: opacity 600ms ease-out;
 }
 .details-backdrop.is-ready::before {
-  opacity: 0.6;
+  opacity: 0.8;
 }
 .details-backdrop::after {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--background) 40%, transparent),
-    color-mix(in srgb, var(--background) 60%, transparent) 55%,
+    color-mix(in srgb, var(--background) 65%, transparent),
+    color-mix(in srgb, var(--background) 50%, transparent) 30%,
+    color-mix(in srgb, var(--background) 55%, transparent) 65%,
     var(--background)
   );
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .details-backdrop {
-    height: 24rem;
+    height: 30rem;
   }
 }
+
+/* Glass: one frosted panel holds the description and the facts beside
+   the gallery, so the art can show through more while every line of
+   text keeps a dark, steady backing. Only where the two columns sit
+   side by side; on phones the text stacks under the wash's fade. */
+@media (min-width: 769px) {
+  .game-details-layout {
+    isolation: isolate;
+  }
+  .game-details-layout::before {
+    content: "";
+    z-index: -1;
+    grid-column: about-start / about-end;
+    grid-row: about-start / info-end;
+    margin: calc(-1 * var(--space-6));
+    border: 1px solid
+      color-mix(in srgb, var(--accent) 25%, rgb(255 255 255 / 0.08));
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--background) 62%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+  }
+  /* Browsers without frosted glass get a solid panel instead. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .game-details-layout::before {
+      background: var(--surface);
+    }
+  }
+}
+
 /* People who ask for less transparency or use high-contrast colors get
-   the plain background. */
+   the plain background and a solid panel. */
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .details-backdrop {
     display: none;
+  }
+  .game-details-layout::before,
+  .details-fit {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .game-details-layout::before {
+    border-color: CanvasText;
+    background: Canvas;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1187,19 +1278,30 @@ button:disabled {
 .game-details-page > .game-title:has(+ .details-fit:not([hidden])) {
   margin-bottom: var(--space-3);
 }
+/* The fit line sits on the art, so it gets a small frosted pill like
+   the facts panel: the vibe-colored score stays clear on any picture. */
 .details-fit {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-1) var(--space-3);
+  width: fit-content;
+  max-width: 100%;
   margin: 0 0 var(--space-8);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid
+    color-mix(in srgb, var(--accent) 25%, rgb(255 255 255 / 0.08));
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   font-size: 1rem;
 }
 .details-fit .game-match-score {
   font-size: 1.25rem;
 }
 .details-fit-reason {
-  flex: 1 1 10rem;
+  flex: 0 1 auto;
   min-width: 0;
 }
 #game-details-status {
@@ -2279,5 +2381,86 @@ button:disabled {
   .game-card .game-reviews {
     margin: var(--space-2) 0 var(--space-3);
     padding-top: 0;
+  }
+}
+
+/* ===== PLAYFUL MOTION: CARDS, HOVER AND PRESS ===== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Results deal in like a hand of cards, one after another, in the
+     vibe's own timing. "backwards" only holds the starting pose during
+     each card's delay, then lets go so hover can move the card. */
+  .game-grid .game-card {
+    animation: card-deal var(--vibe-duration) var(--vibe-ease) backwards;
+    animation-delay: calc(var(--deal-index, 0) * var(--vibe-stagger));
+  }
+  /* The 4/4 score pops in as its card lands. */
+  .game-card .game-match-score {
+    display: inline-block;
+    animation: score-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(
+      var(--deal-index, 0) * var(--vibe-stagger) + var(--vibe-duration) * 0.6
+    );
+  }
+  /* Buttons give a little under a press, so a tap feels like one. */
+  .primary-link,
+  .primary-button,
+  .secondary-link,
+  .secondary-button,
+  .game-details-link {
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      transform 120ms ease-out;
+  }
+  .primary-link:active,
+  .primary-button:not(:disabled):active,
+  .secondary-link:active,
+  .secondary-button:not(:disabled):active,
+  .game-details-link:active {
+    transform: scale(0.97);
+  }
+}
+/* Cards lift and glow in the vibe's color under the mouse, or when
+   the keyboard reaches their "View game details" link. Touch screens
+   skip the hover lift (it would stick after a tap). */
+@media (prefers-reduced-motion: no-preference) {
+  .game-grid .game-card,
+  .home-preview-card img {
+    transition:
+      transform 260ms var(--vibe-ease),
+      box-shadow 260ms ease;
+  }
+  .game-grid > li:has(.game-details-link:focus-visible) .game-card {
+    transform: var(--lift);
+    box-shadow:
+      0 1rem 2rem -1rem color-mix(in srgb, var(--accent) 55%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .game-grid > li:hover .game-card {
+    transform: var(--lift);
+    box-shadow:
+      0 1rem 2rem -1rem color-mix(in srgb, var(--accent) 55%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .home-preview-card:hover img {
+    transform: var(--lift);
+    box-shadow: 0 1rem 2rem -1rem
+      color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+}
+@keyframes card-deal {
+  from {
+    opacity: 0;
+    transform: var(--deal-from);
+    filter: blur(var(--deal-blur));
+  }
+}
+@keyframes score-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
   }
 }
