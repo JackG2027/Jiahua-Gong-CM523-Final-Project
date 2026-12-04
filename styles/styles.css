@@ -252,7 +252,10 @@ main:focus {
   padding-block: var(--space-2);
   border-bottom: 2px solid transparent;
   color: var(--muted);
-  font-size: 1rem;
+  /* Grows with the window: 1rem up to 769px wide, 1.125rem from 1280px,
+     so the links hold their own beside the 2rem wordmark. The rem
+     limits keep it following the reader's text size and zoom. */
+  font-size: clamp(1rem, 0.812rem + 0.391vw, 1.125rem);
   text-decoration: none;
 }
 .site-header nav a:hover {
@@ -984,12 +987,14 @@ body {
 }
 .stage-map,
 .quiz-option {
-  border-color: var(--glass-edge);
   background-color: var(--glass-fill);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
+/* Panels take the soft glass edge; the quiz cards are buttons, so they
+   keep their own solid border, which stays at 3:1 or better. */
 .stage-map {
+  border-color: var(--glass-edge);
   box-shadow: var(--glass-shadow);
 }
 /* The quiz cards are a little more solid: their labels are colored,
