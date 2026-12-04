@@ -782,16 +782,15 @@ function getMatchExplanation(game, answers) {
   // Leave out any phrase the data has no wording for.
   const sentence = fits.filter(Boolean).join(", ");
 
-  if (misses.length) {
-    const reason = `${sentence}, but ${misses.join(" and ")}`;
+  const fit = misses.length
+    ? `${sentence}, but ${misses.join(" and ")}`
+    : sentence;
+  const reason = `${fit.charAt(0).toUpperCase()}${fit.slice(1)}.`;
 
-    return `${reason.charAt(0).toUpperCase()}${reason.slice(1)}.`;
-  }
-
-  // Then what sets this game apart: its genre, and its range.
-  const reason = `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`;
+  // Then what sets this game apart: its genre, and (for a full match)
+  // anything it offers beyond your answers.
   const genre = getGenreNoun(game);
-  const extras = getExtraRange(game, answers);
+  const extras = misses.length ? [] : getExtraRange(game, answers);
 
   if (!genre) {
     return reason;
@@ -858,8 +857,9 @@ if (resultsList) {
     const quizUrl = new URL("quiz.html", window.location.href);
 
     quizUrl.search = quizParams.toString();
-    quizUrl.searchParams.delete("exact");
-    quizUrl.searchParams.delete("set");
+    ["show", "close", "exact", "set"].forEach((name) => {
+      quizUrl.searchParams.delete(name);
+    });
 
     backToQuiz.href = quizUrl.href;
   }
@@ -873,24 +873,33 @@ if (resultsList) {
 
   const resultsStatus = document.querySelector("#results-status");
   const cardTemplate = document.querySelector("#game-card-template");
-  const exactMatches = document.querySelector("#exact-matches");
 
-  const setNavigation = document.querySelector("#results-pagination");
-  const previousSetButton = document.querySelector("#previous-set");
-  const nextSetButton = document.querySelector("#next-set");
-  const setCount = document.querySelector("#results-set-count");
+  // Games that fit all four answers come first. Close matches (one
+  // answer off) wait in their own section until asked for, so the
+  // first screen stays short but a game worth a trade-off is one
+  // click away.
+  const moreMatchesButton = document.querySelector("#more-matches");
+  const closeSection = document.querySelector("#close-matches");
+  const closeList = document.querySelector("#close-results");
+  const showCloseButton = document.querySelector("#show-close-matches");
+  const moreCloseButton = document.querySelector("#more-close-matches");
 
-  const gamesPerSet = 3;
-  const requestedSet = Number(quizParams.get("set"));
+  const gamesPerBatch = 3;
 
-  let currentSet =
-    Number.isInteger(requestedSet) && requestedSet > 0
-      ? requestedSet
-      : 1;
+  function readCount(name) {
+    const count = Number(quizParams.get(name));
 
+    return Number.isInteger(count) && count > 0 ? count : 0;
+  }
+
+  // How many of each list are showing. They live in the URL, so the
+  // way back from a game's details shows the same cards.
+  let shownMatches = Math.max(gamesPerBatch, readCount("show"));
+  let shownClose = readCount("close");
+
+  let exactGames = [];
+  let closeGames = [];
   let cachedGames = null;
-
-  exactMatches.checked = quizParams.get("exact") === "1";
 
   // Display existing answer state; this does not change matching or scoring.
   const answerSummary = document.querySelector("#answer-summary");
@@ -945,34 +954,44 @@ if (resultsList) {
   function updateResultsUrl() {
     const resultsUrl = new URL(window.location.href);
 
-    if (exactMatches.checked) {
-      resultsUrl.searchParams.set("exact", "1");
+    // Older links may still carry the filter and set from before.
+    resultsUrl.searchParams.delete("exact");
+    resultsUrl.searchParams.delete("set");
+
+    if (shownMatches > gamesPerBatch) {
+      resultsUrl.searchParams.set("show", shownMatches);
     } else {
-      resultsUrl.searchParams.delete("exact");
+      resultsUrl.searchParams.delete("show");
     }
 
-    if (currentSet > 1) {
-      resultsUrl.searchParams.set("set", currentSet);
+    if (shownClose > 0) {
+      resultsUrl.searchParams.set("close", shownClose);
     } else {
-      resultsUrl.searchParams.delete("set");
+      resultsUrl.searchParams.delete("close");
     }
 
     window.history.replaceState(null, "", resultsUrl.href);
+
+    // Every details link carries this address back with it.
+    document.querySelectorAll(".game-details-link").forEach((link) => {
+      const detailsUrl = new URL(link.href);
+
+      detailsUrl.search = resultsUrl.search;
+      detailsUrl.searchParams.set("id", link.dataset.gameId);
+      link.href = detailsUrl.href;
+    });
   }
 
-  function focusFirstResult() {
-    const firstTitle = resultsList.querySelector(".game-title");
+  // Focus the first card just added, without the browser's own scroll
+  // (which would hide the card art above the title); then bring the
+  // whole card into view if it isn't already.
+  function focusCard(item) {
+    const title = item?.querySelector(".game-title");
 
-    if (firstTitle) {
-      firstTitle.tabIndex = -1;
-      // Focus without the browser's own scroll (which would hide the
-      // card art above the title); if the new set starts above the
-      // screen, bring its top (art first) into view.
-      firstTitle.focus({ preventScroll: true });
-
-      if (resultsList.getBoundingClientRect().top < 0) {
-        resultsList.scrollIntoView({ block: "start" });
-      }
+    if (title) {
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+      item.scrollIntoView({ block: "nearest" });
     }
   }
 
@@ -998,10 +1017,18 @@ if (resultsList) {
     return cachedGames;
   }
 
-  // isLead marks the first card of the first set: the best fit of all.
-  function buildCard(game, index, isLead = false) {
+  // isLead marks the first card of all: the best fit. Close matches sit
+  // under their own section heading, so their titles step down a level.
+  function buildCard(game, index, isLead = false, headingLevel = 2) {
     const card = cardTemplate.content.cloneNode(true);
     const image = card.querySelector(".game-image");
+
+    if (headingLevel === 3) {
+      const title = document.createElement("h3");
+
+      title.className = "game-title";
+      card.querySelector(".game-title").replaceWith(title);
+    }
 
     // Each card's place in the hand sets when it deals in (styles.css).
     card.querySelector("li").style.setProperty("--deal-index", index);
@@ -1010,9 +1037,9 @@ if (resultsList) {
       image.hidden = true;
     });
 
-    // Only three cards show per set, so none load lazily; the first
-    // card's image is the largest thing on screen, so it goes first.
-    if (index === 0) {
+    // Cards arrive three at a time, so none load lazily; the top
+    // pick's image is the largest thing on screen, so it goes first.
+    if (isLead || (isSurprise && index === 0)) {
       image.fetchPriority = "high";
     }
 
@@ -1055,12 +1082,122 @@ if (resultsList) {
     detailsUrl.searchParams.set("id", game.id);
 
     detailsLink.href = detailsUrl.href;
+    detailsLink.dataset.gameId = game.id;
     detailsLink.setAttribute("aria-label", `View game details: ${game.name}`);
 
     return card;
   }
 
   // ===== LOAD AND DISPLAY MATCHES =====
+
+  function compareMatches(firstGame, secondGame) {
+    const scoreDifference =
+      getMatchScore(secondGame, quizAnswers) -
+      getMatchScore(firstGame, quizAnswers);
+
+    if (scoreDifference !== 0) {
+      return scoreDifference;
+    }
+
+    // Prefer games built for the session length you picked.
+    const sessionDifference =
+      Number(isIdealSessionLength(secondGame, quizAnswers)) -
+      Number(isIdealSessionLength(firstGame, quizAnswers));
+
+    if (sessionDifference !== 0) {
+      return sessionDifference;
+    }
+
+    // Then the best-reviewed games: review rating first, then how
+    // many players reviewed it, so the top pick is a sure thing.
+    const ratingDifference =
+      getReviewRank(secondGame) - getReviewRank(firstGame);
+
+    if (ratingDifference !== 0) {
+      return ratingDifference;
+    }
+
+    const reviewDifference = secondGame.reviewCount - firstGame.reviewCount;
+
+    if (reviewDifference !== 0) {
+      return reviewDifference;
+    }
+
+    const nameDifference = firstGame.name.localeCompare(secondGame.name);
+
+    if (nameDifference !== 0) {
+      return nameDifference;
+    }
+
+    return firstGame.id - secondGame.id;
+  }
+
+  function countGames(count) {
+    return `${count} ${count === 1 ? "game" : "games"}`;
+  }
+
+  // Add the cards from `start` up to the number showing. Each batch of
+  // three deals in left to right, like the first.
+  function addCards(list, games, start, end, headingLevel) {
+    games.slice(start, end).forEach((game, offset) => {
+      const index = start + offset;
+
+      list.append(
+        buildCard(
+          game,
+          index % gamesPerBatch,
+          list === resultsList && index === 0,
+          headingLevel
+        )
+      );
+    });
+  }
+
+  function showMatches(start) {
+    addCards(resultsList, exactGames, start, shownMatches, 2);
+
+    const remaining = exactGames.length - shownMatches;
+
+    moreMatchesButton.closest(".results-more").hidden = remaining <= 0;
+    moreMatchesButton.textContent = `Show more matches (${remaining} left)`;
+
+    if (exactGames.length === 0) {
+      resultsStatus.textContent = closeGames.length
+        ? "No game fits all four answers, but these come close."
+        : "No suitable games found in our current collection. Try changing your answers.";
+    } else if (remaining <= 0) {
+      // Too few for a full row: say why close matches are already open.
+      const closeNote =
+        exactGames.length < gamesPerBatch && closeGames.length
+          ? " Close matches are below."
+          : "";
+
+      resultsStatus.textContent =
+        `${countGames(exactGames.length)} ${exactGames.length === 1 ? "fits" : "fit"} all four answers.${closeNote}`;
+    } else {
+      resultsStatus.textContent =
+        `Showing ${shownMatches} of ${exactGames.length} games that fit all four answers.`;
+    }
+  }
+
+  function showCloseMatches(start) {
+    const isOpen = shownClose > 0;
+    const remaining = closeGames.length - shownClose;
+
+    closeSection.hidden = closeGames.length === 0;
+    closeList.hidden = !isOpen;
+    showCloseButton.hidden = isOpen;
+    showCloseButton.setAttribute("aria-expanded", String(isOpen));
+    showCloseButton.textContent =
+      `Show ${closeGames.length} close ${closeGames.length === 1 ? "match" : "matches"}`;
+
+    addCards(closeList, closeGames, start, shownClose, 3);
+
+    moreCloseButton.closest(".results-more").hidden =
+      !isOpen || remaining <= 0;
+    moreCloseButton.textContent =
+      `Show more close matches (${remaining} left)`;
+  }
 
   async function loadGames() {
     if (
@@ -1106,129 +1243,50 @@ if (resultsList) {
     try {
       await getGames();
 
-      exactMatches.disabled = false;
+      // Your vibe and party size must fit. A game that misses on
+      // session length or difficulty (one, not both) is a close match.
+      const candidates = cachedGames
+        .filter((game) => {
+          const moodMatches = game.mood.includes(quizAnswers.mood);
 
-      const minimumScore = exactMatches.checked ? 4 : 3;
+          const companyMatches =
+            quizAnswers.company === "any" ||
+            game.company.includes(quizAnswers.company);
 
-      const matchingGames = cachedGames.filter((game) => {
-        const moodMatches =
-          game.mood.includes(quizAnswers.mood);
+          const enoughReviews = game.reviewCount >= 5000;
 
-        const companyMatches =
-          quizAnswers.company === "any" ||
-          game.company.includes(quizAnswers.company);
+          return moodMatches && companyMatches && enoughReviews;
+        })
+        .sort(compareMatches);
 
-        const enoughReviews = game.reviewCount >= 5000;
-
-        return (
-          moodMatches &&
-          companyMatches &&
-          enoughReviews &&
-          getMatchScore(game, quizAnswers) >= minimumScore
-        );
+      exactGames = candidates.filter((game) => {
+        return getMatchScore(game, quizAnswers) === 4;
+      });
+      closeGames = candidates.filter((game) => {
+        return getMatchScore(game, quizAnswers) === 3;
       });
 
-      matchingGames.sort((firstGame, secondGame) => {
-        const scoreDifference =
-          getMatchScore(secondGame, quizAnswers) -
-          getMatchScore(firstGame, quizAnswers);
+      shownMatches = Math.min(shownMatches, exactGames.length);
 
-        if (scoreDifference !== 0) {
-          return scoreDifference;
-        }
+      // Too few games fit all four: the close matches open from the
+      // start, so the page never offers just one or two games.
+      if (exactGames.length < gamesPerBatch) {
+        shownClose = Math.max(shownClose, gamesPerBatch);
+      }
 
-        // Prefer games built for the session length you picked.
-        const sessionDifference =
-          Number(isIdealSessionLength(secondGame, quizAnswers)) -
-          Number(isIdealSessionLength(firstGame, quizAnswers));
+      shownClose = Math.min(shownClose, closeGames.length);
 
-        if (sessionDifference !== 0) {
-          return sessionDifference;
-        }
-
-        // Then the best-reviewed games: review rating first, then how
-        // many players reviewed it, so the top pick is a sure thing.
-        const ratingDifference =
-          getReviewRank(secondGame) - getReviewRank(firstGame);
-
-        if (ratingDifference !== 0) {
-          return ratingDifference;
-        }
-
-        const reviewDifference =
-          secondGame.reviewCount - firstGame.reviewCount;
-
-        if (reviewDifference !== 0) {
-          return reviewDifference;
-        }
-
-        const nameDifference =
-          firstGame.name.localeCompare(secondGame.name);
-
-        if (nameDifference !== 0) {
-          return nameDifference;
-        }
-
-        return firstGame.id - secondGame.id;
-      });
-
-      const totalSets = Math.max(
-        1,
-        Math.ceil(matchingGames.length / gamesPerSet)
-      );
-
-      currentSet = Math.max(
-        1,
-        Math.min(currentSet, totalSets)
-      );
-
-      const startIndex = (currentSet - 1) * gamesPerSet;
-
-      const displayedGames = matchingGames.slice(
-        startIndex,
-        startIndex + gamesPerSet
-      );
-
-      setNavigation.hidden =
-        matchingGames.length <= gamesPerSet;
-
-      previousSetButton.disabled =
-        currentSet === 1;
-
-      nextSetButton.disabled =
-        currentSet === totalSets;
-
-      setCount.textContent =
-        `Set ${currentSet} of ${totalSets}`;
-
-      updateResultsUrl();
       resultsList.replaceChildren();
+      closeList.replaceChildren();
+      showMatches(0);
+      showCloseMatches(0);
+      updateResultsUrl();
 
-      displayedGames.forEach((game, index) => {
-        resultsList.append(
-          buildCard(game, index, currentSet === 1 && index === 0)
-        );
-      });
-
-      // The top pick of each set sets the art behind the page.
-      const topPickArt = getBackdropArt(displayedGames[0]);
+      // The top pick sets the art behind the page.
+      const topPickArt = getBackdropArt(exactGames[0] ?? closeGames[0]);
 
       if (topPickArt) {
         paintBackdrop([topPickArt]);
-      }
-
-      if (displayedGames.length === 0) {
-        resultsStatus.textContent = exactMatches.checked
-          ? "No games match all four picks yet. Uncheck the filter to include close matches, or change your answers."
-          : "No suitable games found in our current collection. Try changing your answers.";
-      } else {
-        const matchLabel =
-          matchingGames.length === 1 ? "match" : "matches";
-
-        const exactLabel = exactMatches.checked ? "exact " : "";
-
-        resultsStatus.textContent =
-          `Showing ${startIndex + 1}–${startIndex + displayedGames.length} of ${matchingGames.length} ${exactLabel}${matchLabel}.`;
       }
     } catch (error) {
       resultsStatus.textContent =
@@ -1328,9 +1386,9 @@ if (resultsList) {
     document.querySelector("#results-title").textContent =
       "Three random games to try";
     document.title = "Surprise picks | GameMatch";
-    exactMatches.closest(".results-filter").hidden = true;
     document.querySelector(".results-reset-link").hidden = true;
     shuffleButton.hidden = false;
+    shuffleButton.closest(".results-filters").hidden = false;
 
     // Focus stays on the button so a keyboard player can keep
     // shuffling; the status line announces the new names.
@@ -1340,23 +1398,32 @@ if (resultsList) {
 
     showSurprise();
   } else {
-    exactMatches.addEventListener("change", () => {
-      currentSet = 1;
-      loadGames();
+    // Each button adds the next three below the cards already shown,
+    // so earlier picks stay on screen to compare, and focus moves to
+    // the first new card.
+    moreMatchesButton.addEventListener("click", () => {
+      const start = shownMatches;
+
+      shownMatches = Math.min(start + gamesPerBatch, exactGames.length);
+      showMatches(start);
+      updateResultsUrl();
+      focusCard(resultsList.children[start]);
     });
 
-    nextSetButton.addEventListener("click", async () => {
-      currentSet += 1;
-
-      await loadGames();
-      focusFirstResult();
+    showCloseButton.addEventListener("click", () => {
+      shownClose = Math.min(gamesPerBatch, closeGames.length);
+      showCloseMatches(0);
+      updateResultsUrl();
+      focusCard(closeList.children[0]);
     });
 
-    previousSetButton.addEventListener("click", async () => {
-      currentSet -= 1;
+    moreCloseButton.addEventListener("click", () => {
+      const start = shownClose;
 
-      await loadGames();
-      focusFirstResult();
+      shownClose = Math.min(start + gamesPerBatch, closeGames.length);
+      showCloseMatches(start);
+      updateResultsUrl();
+      focusCard(closeList.children[start]);
     });
 
     loadGames();

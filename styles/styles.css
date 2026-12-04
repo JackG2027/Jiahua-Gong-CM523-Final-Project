@@ -1192,68 +1192,9 @@ body {
 .results-toolbar #results-status {
   flex: 1 1 16rem;
 }
-.results-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 3rem;
-  font-size: 1rem;
-  cursor: pointer;
-}
-.results-filter:has(input:disabled) {
-  cursor: default;
-  color: var(--muted);
-}
-/* A switch, not a tick box: the filter changes the list the moment it
-   is flipped, and the track fills with the vibe's accent when on. */
-.results-filter input {
-  appearance: none;
-  position: relative;
-  flex-shrink: 0;
-  width: 2.75rem;
-  height: 1.5rem;
-  margin: 0;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  cursor: inherit;
-  transition:
-    background-color 200ms ease-out,
-    border-color 200ms ease-out;
-}
-.results-filter input::before {
-  content: "";
-  position: absolute;
-  top: 0.1875rem;
-  left: 0.1875rem;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  background: var(--muted);
-  transition:
-    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 200ms ease-out;
-}
-.results-filter:hover input:not(:disabled) {
-  border-color: var(--text);
-}
-.results-filter input:checked {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-.results-filter input:checked::before {
-  transform: translateX(1.25rem);
-  background: var(--background);
-}
-.results-filter input:disabled {
-  opacity: 0.5;
-}
-.results-filter input:focus-visible {
-  outline-offset: 3px;
-}
-/* A set is always three picks, so the grid is three columns wherever
+/* Cards come three at a time, so the grid is three columns wherever
    they fit at a readable width; below that, the compact cards stack
-   (see COMPACT RESULTS), so a set never leaves one card on its own. */
+   (see COMPACT RESULTS), so a batch never leaves one card on its own. */
 .game-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1264,6 +1205,11 @@ body {
 }
 .game-grid > li {
   min-width: 0;
+}
+/* Close-match titles are h3s under their section heading; they read
+   the same size as the h2 titles above. */
+.game-grid .game-title {
+  font-size: 1.5rem;
 }
 /* Cards side by side share their row heights (subgrid), so a summary
    or title that wraps to two lines pushes the whole row down together:
@@ -1436,21 +1382,26 @@ body {
   background: var(--accent);
   color: var(--background);
 }
-.results-pagination {
+/* "Show more" sits centred under the cards it adds to. */
+.results-more {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: var(--space-8);
+  justify-content: center;
+  max-width: none;
+  margin: var(--space-8) 0 0;
 }
-.results-set-count {
+/* Close matches: a quieter second list under a rule, closed until
+   asked for. Its cards keep their 3/4 score and say what misses. */
+.close-matches {
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--rule);
+}
+.close-matches > h2 {
+  font-size: 1.5rem;
+}
+.close-matches-note {
+  margin: var(--space-2) 0 var(--space-6);
   color: var(--muted);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-}
-.results-pagination button:disabled {
-  border-color: var(--rule);
 }
 .results-actions {
   display: flex;
@@ -2111,9 +2062,7 @@ body {
   .secondary-button,
   .game-details-link,
   .quiz-option,
-  .gallery-thumbnail,
-  .results-filter input,
-  .results-filter input::before {
+  .gallery-thumbnail {
     transition: none;
   }
 }
@@ -2363,18 +2312,9 @@ body {
   .game-card-copy {
     padding: var(--card-inset);
   }
-  .results-pagination {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  }
-  .results-set-count {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    text-align: center;
-  }
-  .results-pagination button {
-    min-width: 0;
-    padding-inline: var(--space-3);
+  .results-more .secondary-button,
+  #show-close-matches {
+    width: 100%;
   }
   .results-actions {
     flex-direction: column;
@@ -2438,16 +2378,6 @@ body {
   .quiz-option:has(input:checked),
   .gallery-thumbnail[aria-pressed="true"] {
     outline: 2px solid Highlight;
-  }
-  /* The switch is drawn with backgrounds that forced colours remove;
-     fall back to the system checkbox. */
-  .results-filter input {
-    appearance: auto;
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  .results-filter input::before {
-    display: none;
   }
   .quiz-progress a[aria-current="step"] {
     outline: 1px solid Highlight;
@@ -2567,11 +2497,6 @@ body {
   .results-toolbar #results-status {
     flex: 1 1 auto;
     font-size: 0.875rem;
-  }
-  .results-filter {
-    gap: var(--space-2);
-    font-size: 0.875rem;
-    line-height: 1.3;
   }
 }
 @media (max-width: 979px) {

@@ -101,13 +101,8 @@
       <div class="results-toolbar">
         <p id="results-status" role="status"></p>
 
-        <div class="results-filters">
-          <label class="results-filter">
-            <input type="checkbox" role="switch" id="exact-matches" disabled />
-            <span>Only show 4/4 matches</span>
-          </label>
-
-          <!-- Shown instead of the filter when the picks are random. -->
+        <!-- Shown only when the picks are random. -->
+        <div class="results-filters" hidden>
           <button
             class="secondary-button"
             id="shuffle-picks"
@@ -125,28 +120,57 @@
         </a>
       </p>
 
+      <!-- Games that fit all four answers, best first. More are added
+           below the ones already shown, three at a time. -->
       <ul class="game-grid" id="game-results" aria-busy="true"></ul>
-      <nav
-        class="results-pagination"
-        id="results-pagination"
-        aria-label="Recommendation sets"
-        hidden
-      >
+
+      <p class="results-more" hidden>
         <button
           class="secondary-button"
-          id="previous-set"
+          id="more-matches"
           type="button"
-          disabled
+          aria-controls="game-results"
         >
-          ← Previous set
+          Show more matches
+        </button>
+      </p>
+
+      <!-- Games that miss one answer: closed until asked for, unless
+           too few games fit all four. -->
+      <section
+        class="close-matches"
+        id="close-matches"
+        aria-labelledby="close-matches-title"
+        hidden
+      >
+        <h2 id="close-matches-title">Close matches</h2>
+        <p class="close-matches-note">
+          One answer doesn't fit. Each card says which.
+        </p>
+
+        <button
+          class="secondary-button"
+          id="show-close-matches"
+          type="button"
+          aria-expanded="false"
+          aria-controls="close-results"
+        >
+          Show close matches
         </button>
 
-        <span class="results-set-count" id="results-set-count"></span>
+        <ul class="game-grid" id="close-results" hidden></ul>
 
-        <button class="secondary-button" id="next-set" type="button" disabled>
-          Next set →
-        </button>
-      </nav>
+        <p class="results-more" hidden>
+          <button
+            class="secondary-button"
+            id="more-close-matches"
+            type="button"
+            aria-controls="close-results"
+          >
+            Show more close matches
+          </button>
+        </p>
+      </section>
 
       <template id="game-card-template">
         <li>
