@@ -90,12 +90,13 @@ const collectionArt = Object.values(vibeArt).map(([firstGame]) => firstGame);
 const pageBackdrop = document.querySelector(".page-backdrop");
 const isQuizPage = document.querySelector(".quiz-page") !== null;
 
-function paintBackdrop(sources) {
+// variant "vibes" tints the four columns in the four vibe colors.
+function paintBackdrop(sources, variant) {
   if (!pageBackdrop || sources.length === 0) {
     return;
   }
 
-  const artKey = sources.join(" ");
+  const artKey = [variant, ...sources].join(" ");
 
   if (pageBackdrop.dataset.art === artKey) {
     return;
@@ -106,6 +107,10 @@ function paintBackdrop(sources) {
   const layer = document.createElement("div");
   layer.className = "backdrop-art";
 
+  if (variant) {
+    layer.classList.add(`backdrop-art--${variant}`);
+  }
+
   const images = sources.map((source) => {
     const image = document.createElement("img");
     image.alt = "";
@@ -115,7 +120,8 @@ function paintBackdrop(sources) {
   });
 
   // Wait until every picture is ready, so a set never fades in half
-  // drawn; any that fail are left out.
+  // drawn. One that fails leaves its column empty, so the rest (and
+  // their vibe colors) stay in place.
   Promise.allSettled(images.map((image) => image.decode())).then(
     (results) => {
       // A newer set was asked for while these loaded.
@@ -125,17 +131,31 @@ function paintBackdrop(sources) {
 
       results.forEach((result, index) => {
         if (result.status === "rejected") {
-          images[index].remove();
+          images[index].style.visibility = "hidden";
         }
       });
 
-      if (layer.childElementCount === 0) {
+      if (results.every((result) => result.status === "rejected")) {
         return;
       }
 
-      // The new set fades in over the old one, which then goes.
-      const oldLayers = pageBackdrop.querySelectorAll(".backdrop-art");
-      pageBackdrop.append(layer);
+      let stack = pageBackdrop.querySelector(".backdrop-stack");
+
+      // First art on the page: the whole stack fades in.
+      if (!stack) {
+        stack = document.createElement("div");
+        stack.className = "backdrop-stack";
+        layer.classList.add("is-shown");
+        stack.append(layer);
+        pageBackdrop.append(stack);
+        void stack.offsetWidth;
+        stack.classList.add("is-shown");
+        return;
+      }
+
+      // A new set fades in over the old one, which then goes.
+      const oldLayers = stack.querySelectorAll(".backdrop-art");
+      stack.append(layer);
       void layer.offsetWidth;
       layer.classList.add("is-shown");
 
@@ -152,7 +172,7 @@ function getBackdropArt(game) {
 }
 
 if (document.querySelector(".home-page, .content-page")) {
-  paintBackdrop(collectionArt);
+  paintBackdrop(collectionArt, "vibes");
 }
 
 // ===== MOOD COLORS =====
@@ -241,7 +261,13 @@ function updateMoodColor() {
   // In the quiz, the art behind the page turns into games of the
   // vibe being picked.
   if (isQuizPage) {
-    paintBackdrop(vibeArt[selectedMood?.value] ?? collectionArt);
+    const pickedVibe = selectedMood?.value;
+
+    if (vibeArt[pickedVibe]) {
+      paintBackdrop(vibeArt[pickedVibe]);
+    } else {
+      paintBackdrop(collectionArt, "vibes");
+    }
   }
 }
 
