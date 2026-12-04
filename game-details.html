@@ -36,6 +36,10 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- Decorative: a blurred wash of the game's cover art behind the top
+         of the page. scripts.js fills it in once the game loads. -->
+    <div class="details-backdrop" aria-hidden="true"></div>
+
     <header class="site-header">
       <div class="container header-content">
         <a class="brand" href="index.html"
@@ -137,7 +141,7 @@
                 </div>
 
                 <div class="game-price-row">
-                  <dt>Price</dt>
+                  <dt>Steam price</dt>
                   <dd class="game-price"></dd>
                 </div>
 
@@ -145,6 +149,15 @@
                   <dt>Steam reviews</dt>
                   <dd class="game-review-label"></dd>
                   <dd class="game-review-count"></dd>
+                </div>
+
+                <!-- Price history Steam's own page does not show: the
+                     lowest price on record across major PC stores.
+                     Paid games only. -->
+                <div class="game-lowest-row" hidden>
+                  <dt>Lowest recorded price</dt>
+                  <dd class="game-history-price game-lowest-price"></dd>
+                  <dd class="game-history-note game-lowest-note"></dd>
                 </div>
               </dl>
 

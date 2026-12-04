@@ -20,9 +20,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 470399,
+    "reviewCount": 470468,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -53,16 +53,22 @@
       "Action",
       "Adventure"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "First-person puzzle",
       "Platformer"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 99,
+      "lowestDate": "2019-06-25",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 400,
@@ -84,9 +90,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 201770,
+    "reviewCount": 201817,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -116,16 +122,22 @@
     "steamGenres": [
       "Action"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "First-person puzzle",
       "Platformer"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 99,
+      "lowestDate": "2017-06-22",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 383870,
@@ -147,9 +159,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 100392,
+    "reviewCount": 100404,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -180,17 +192,23 @@
       "Adventure",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Adventure",
       "Exploration",
       "Story-rich"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 199,
+      "lowestDate": "2024-01-08",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 632470,
@@ -212,9 +230,9 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 133260,
+    "reviewCount": 133340,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -244,17 +262,23 @@
     "steamGenres": [
       "RPG"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "RPG",
       "Detective",
       "Story-rich"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 359,
+      "lowestDate": "2025-10-13",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1055540,
@@ -277,9 +301,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 23126,
+    "reviewCount": 23133,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -310,17 +334,23 @@
       "Adventure",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 799,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Adventure",
       "Exploration",
       "Platformer"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 399,
+      "lowestDate": "2026-05-02",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 413150,
@@ -346,9 +376,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 1055220,
+    "reviewCount": 1055582,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -380,17 +410,23 @@
       "RPG",
       "Simulation"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Farming sim",
       "Life sim",
       "RPG"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 599,
+      "lowestDate": "2019-12-26",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 548430,
@@ -413,9 +449,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 385431,
+    "reviewCount": 385583,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -445,16 +481,22 @@
     "steamGenres": [
       "Action"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 2999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "FPS",
       "Co-op shooter"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 810,
+      "lowestDate": "2026-10-01",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1145360,
@@ -476,9 +518,9 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 311606,
+    "reviewCount": 311735,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -510,16 +552,22 @@
       "Indie",
       "RPG"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 2499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Action RPG",
       "Roguelite"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 624,
+      "lowestDate": "2025-09-17",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 730,
@@ -542,9 +590,9 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 10011318,
+    "reviewCount": 10013415,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -575,12 +623,12 @@
       "Action",
       "Free To Play"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": true,
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "FPS",
       "Tactical shooter"
@@ -610,9 +658,9 @@
       "medium",
       "high"
     ],
-    "reviewCount": 417344,
+    "reviewCount": 417476,
     "reviewLabel": "Mostly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -644,12 +692,12 @@
       "Indie",
       "Free To Play"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": true,
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Fighting",
       "Platform fighter"
@@ -677,9 +725,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 76423,
+    "reviewCount": 76443,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -712,16 +760,22 @@
       "Indie",
       "Sports"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Sports",
       "Mini golf"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 99,
+      "lowestDate": "2016-04-25",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 728880,
@@ -745,9 +799,9 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 85706,
+    "reviewCount": 85722,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -780,17 +834,23 @@
       "Casual",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 2499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Cooking",
       "Party game",
       "Time management"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 412,
+      "lowestDate": "2024-11-21",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1455840,
@@ -812,9 +872,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 29802,
+    "reviewCount": 29806,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -847,16 +907,22 @@
       "Simulation",
       "Strategy"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1399,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Puzzle",
       "Tile placement"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 559,
+      "lowestDate": "2025-09-04",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 753640,
@@ -878,9 +944,9 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 111241,
+    "reviewCount": 111351,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -911,17 +977,23 @@
       "Action",
       "Adventure"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1249,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Adventure",
       "Exploration",
       "Mystery"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 974,
+      "lowestDate": "2026-11-20",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1290000,
@@ -946,9 +1018,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 59088,
+    "reviewCount": 59090,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -980,16 +1052,22 @@
       "Indie",
       "Simulation"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 2499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Simulation",
       "Cleaning sim"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 999,
+      "lowestDate": "2026-06-25",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 105600,
@@ -1015,9 +1093,9 @@
       "medium",
       "high"
     ],
-    "reviewCount": 1571868,
+    "reviewCount": 1572281,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1050,17 +1128,23 @@
       "Indie",
       "RPG"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Sandbox",
       "Survival",
       "Action-adventure"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 199,
+      "lowestDate": "2014-06-21",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1135690,
@@ -1082,9 +1166,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 41412,
+    "reviewCount": 41422,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1116,16 +1200,22 @@
       "Indie",
       "Simulation"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Puzzle",
       "Simulation"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 799,
+      "lowestDate": "2025-11-17",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 433340,
@@ -1149,9 +1239,9 @@
       "low",
       "medium"
     ],
-    "reviewCount": 159254,
+    "reviewCount": 159281,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1184,16 +1274,22 @@
       "Indie",
       "Simulation"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
-    "priceCents": 1999,
+    "priceCents": 399,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Farming sim",
       "Adventure"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 199,
+      "lowestDate": "2024-11-27",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 2707930,
@@ -1218,9 +1314,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 45541,
+    "reviewCount": 45572,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1255,12 +1351,12 @@
       "Simulation",
       "Free To Play"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": true,
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Life sim",
       "Social MMO"
@@ -1288,9 +1384,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 268954,
+    "reviewCount": 268988,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1323,16 +1419,22 @@
       "Indie",
       "RPG"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Bullet heaven",
       "Roguelite"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 0,
+      "lowestDate": "2024-12-19",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 632360,
@@ -1356,9 +1458,9 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 357882,
+    "reviewCount": 358017,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1389,16 +1491,22 @@
       "Action",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 824,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Third-person shooter",
       "Roguelite"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 660,
+      "lowestDate": "2026-11-30",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 550,
@@ -1423,9 +1531,9 @@
       "medium",
       "high"
     ],
-    "reviewCount": 1072305,
+    "reviewCount": 1072541,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1455,17 +1563,23 @@
     "steamGenres": [
       "Action"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "FPS",
       "Co-op shooter",
       "Horror"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 99,
+      "lowestDate": "2022-11-22",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 204360,
@@ -1489,9 +1603,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 141780,
+    "reviewCount": 141816,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1525,16 +1639,22 @@
       "Indie",
       "RPG"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
-    "priceCents": 449,
+    "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Beat 'em up",
       "Action RPG"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 149,
+      "lowestDate": "2014-06-23",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1361510,
@@ -1558,9 +1678,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 15154,
+    "reviewCount": 15155,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1593,16 +1713,22 @@
       "Casual",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 2499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Beat 'em up",
       "Arcade"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 999,
+      "lowestDate": "2026-06-16",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 570,
@@ -1625,9 +1751,9 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 2841203,
+    "reviewCount": 2843051,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1659,12 +1785,12 @@
       "Strategy",
       "Free To Play"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": true,
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "MOBA",
       "Strategy"
@@ -1694,9 +1820,9 @@
       "medium",
       "high"
     ],
-    "reviewCount": 1264872,
+    "reviewCount": 1265025,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1727,12 +1853,12 @@
       "Action",
       "Free To Play"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": true,
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "FPS",
       "Class-based shooter"
@@ -1761,9 +1887,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 37231,
+    "reviewCount": 37233,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1797,22 +1923,28 @@
       "Racing",
       "Sports"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Racing",
       "Platformer"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 100,
+      "lowestDate": "2020-11-06",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 386940,
     "name": "Ultimate Chicken Horse",
     "summary": "Build the obstacle course, then try to survive it.",
-    "description": "Place platforms and traps, then race to the finish across the course everyone helped build. Play with up to four players locally or online. You can join public online lobbies on your own; the main party mode is multiplayer.",
+    "description": "Place platforms and traps, then race to the finish across the course everyone helped build. Play with up to four players locally or online.",
     "steamUrl": "https://store.steampowered.com/app/386940/",
     "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/386940/header.jpg?t=1765298731",
     "mood": [
@@ -1824,16 +1956,15 @@
       "hour"
     ],
     "company": [
-      "solo",
       "duo",
       "group"
     ],
     "effort": [
       "medium"
     ],
-    "reviewCount": 53987,
+    "reviewCount": 53995,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1865,16 +1996,22 @@
       "Casual",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Party game",
       "Platformer"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 524,
+      "lowestDate": "2024-05-13",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 264710,
@@ -1897,9 +2034,9 @@
       "medium",
       "high"
     ],
-    "reviewCount": 384436,
+    "reviewCount": 384517,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1930,17 +2067,23 @@
       "Adventure",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 2999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Survival",
       "Exploration",
       "Crafting"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 739,
+      "lowestDate": "2025-08-19",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1332010,
@@ -1962,9 +2105,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 181091,
+    "reviewCount": 181217,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -1995,16 +2138,22 @@
       "Adventure",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Adventure",
       "Puzzle"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 1139,
+      "lowestDate": "2026-08-11",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 501300,
@@ -2026,9 +2175,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 53963,
+    "reviewCount": 54005,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2059,16 +2208,22 @@
       "Adventure",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Narrative adventure",
       "Exploration"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 365,
+      "lowestDate": "2026-02-20",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1426210,
@@ -2091,9 +2246,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 276003,
+    "reviewCount": 276365,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2124,16 +2279,22 @@
       "Action",
       "Adventure"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
-    "priceCents": 799,
+    "priceCents": 3999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Puzzle-platformer",
       "Adventure"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 799,
+      "lowestDate": "2024-12-11",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1966720,
@@ -2157,9 +2318,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 512253,
+    "reviewCount": 512279,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2192,16 +2353,22 @@
       "Indie",
       "Early Access"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Co-op horror",
       "Survival"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 649,
+      "lowestDate": "2025-01-13",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 739630,
@@ -2226,9 +2393,9 @@
       "medium",
       "high"
     ],
-    "reviewCount": 845915,
+    "reviewCount": 845981,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2260,16 +2427,22 @@
       "Indie",
       "Early Access"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
-    "priceCents": 1999,
+    "priceCents": 1399,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Co-op horror",
       "Investigation"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 1049,
+      "lowestDate": "2024-06-27",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 892970,
@@ -2293,9 +2466,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 597817,
+    "reviewCount": 597966,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2328,17 +2501,23 @@
       "Indie",
       "RPG"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 2999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Survival",
       "Exploration",
       "Crafting"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 999,
+      "lowestDate": "2024-03-07",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1086940,
@@ -2362,9 +2541,9 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 875871,
+    "reviewCount": 876143,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2396,17 +2575,23 @@
       "RPG",
       "Strategy"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 5999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "RPG",
       "Story-rich",
       "Turn-based"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 4199,
+      "lowestDate": "2026-07-30",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1621690,
@@ -2431,9 +2616,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 69429,
+    "reviewCount": 69477,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2467,17 +2652,23 @@
       "RPG",
       "Simulation"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1199,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Sandbox",
       "Mining",
       "Crafting"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 712,
+      "lowestDate": "2025-11-24",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 972660,
@@ -2502,9 +2693,9 @@
       "low",
       "medium"
     ],
-    "reviewCount": 54173,
+    "reviewCount": 54185,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2536,17 +2727,23 @@
       "Indie",
       "Simulation"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 2999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Management",
       "Adventure",
       "Story-rich"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 299,
+      "lowestDate": "2025-03-13",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1127500,
@@ -2567,9 +2764,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 24787,
+    "reviewCount": 24797,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2601,16 +2798,22 @@
       "Simulation",
       "Strategy"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Puzzle",
       "City builder"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 699,
+      "lowestDate": "2025-08-27",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 477160,
@@ -2635,9 +2838,9 @@
       "low",
       "medium"
     ],
-    "reviewCount": 229220,
+    "reviewCount": 229227,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2670,16 +2873,22 @@
       "Indie",
       "Simulation"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Physics puzzle",
       "Platformer"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 199,
+      "lowestDate": "2021-10-25",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1942280,
@@ -2704,9 +2913,9 @@
       "low",
       "medium"
     ],
-    "reviewCount": 124677,
+    "reviewCount": 124769,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2739,16 +2948,22 @@
       "Indie",
       "RPG"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Arena shooter",
       "Roguelite"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 0,
+      "lowestDate": "2024-11-28",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 285900,
@@ -2772,9 +2987,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 68413,
+    "reviewCount": 68430,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-01",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2809,16 +3024,22 @@
       "Indie",
       "Simulation"
     ],
-    "storeCheckedAt": "2026-12-01",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 799,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-01",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Party game",
       "Brawler"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 499,
+      "lowestDate": "2026-05-29",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 526870,
@@ -2844,9 +3065,9 @@
       "medium",
       "high"
     ],
-    "reviewCount": 285991,
+    "reviewCount": 286048,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-02",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2879,17 +3100,23 @@
       "Simulation",
       "Strategy"
     ],
-    "storeCheckedAt": "2026-12-02",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
-    "priceCents": 3999,
+    "priceCents": 2799,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-02",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Factory builder",
       "Exploration",
       "Automation"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 1499,
+      "lowestDate": "2024-03-28",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 427520,
@@ -2914,9 +3141,9 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 238159,
+    "reviewCount": 238189,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-02",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -2949,17 +3176,23 @@
       "Simulation",
       "Strategy"
     ],
-    "storeCheckedAt": "2026-12-02",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 3500,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-02",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Factory builder",
       "Automation",
       "Strategy"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 2000,
+      "lowestDate": "2016-02-25",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 255710,
@@ -2982,9 +3215,9 @@
       "medium",
       "high"
     ],
-    "reviewCount": 292677,
+    "reviewCount": 292710,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-02",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3015,16 +3248,22 @@
       "Simulation",
       "Strategy"
     ],
-    "storeCheckedAt": "2026-12-02",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 2999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-02",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "City builder",
       "Management"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 284,
+      "lowestDate": "2025-03-13",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1677740,
@@ -3048,9 +3287,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 140283,
+    "reviewCount": 140308,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-02",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3085,12 +3324,12 @@
       "Racing",
       "Free To Play"
     ],
-    "storeCheckedAt": "2026-12-02",
+    "storeCheckedAt": "2026-12-04",
     "isFree": true,
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-02",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Party royale",
       "Platformer"
@@ -3118,9 +3357,9 @@
       "low",
       "medium"
     ],
-    "reviewCount": 16569,
+    "reviewCount": 16570,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-02",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3151,17 +3390,23 @@
       "Casual",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-02",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-02",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Puzzle",
       "Party game",
       "Physics"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 449,
+      "lowestDate": "2022-12-23",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 736260,
@@ -3183,9 +3428,9 @@
     "effort": [
       "high"
     ],
-    "reviewCount": 24880,
+    "reviewCount": 24882,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-02",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3215,16 +3460,22 @@
     "steamGenres": [
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-02",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-02",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Puzzle",
       "Logic"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 1049,
+      "lowestDate": "2019-06-25",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1003590,
@@ -3250,9 +3501,9 @@
       "medium",
       "high"
     ],
-    "reviewCount": 9140,
+    "reviewCount": 9141,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-02",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3285,16 +3536,22 @@
       "Casual",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-02",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
-    "priceCents": 3999,
+    "priceCents": 1999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-02",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Puzzle",
       "Rhythm"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 1999,
+      "lowestDate": "2022-10-16",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1714040,
@@ -3319,7 +3576,7 @@
     ],
     "reviewCount": 36351,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-03",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3350,12 +3607,12 @@
       "Strategy",
       "Free To Play"
     ],
-    "storeCheckedAt": "2026-12-03",
+    "storeCheckedAt": "2026-12-04",
     "isFree": true,
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-03",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Auto battler",
       "Strategy"
@@ -3383,7 +3640,7 @@
     ],
     "reviewCount": 123932,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-03",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3415,16 +3672,22 @@
       "Casual",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-03",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 299,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-03",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Rhythm",
       "Arcade"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 44,
+      "lowestDate": "2023-06-28",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 2420510,
@@ -3446,9 +3709,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 41007,
+    "reviewCount": 41008,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-03",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3481,12 +3744,12 @@
       "Casual",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-03",
+    "storeCheckedAt": "2026-12-04",
     "isFree": true,
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-03",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Bullet heaven",
       "Roguelite"
@@ -3513,9 +3776,9 @@
       "low",
       "medium"
     ],
-    "reviewCount": 164860,
+    "reviewCount": 164868,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-03",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3551,16 +3814,22 @@
       "Adventure",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-03",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 495,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-03",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Co-op horror",
       "Comedy"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 391,
+      "lowestDate": "2026-10-01",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 341800,
@@ -3585,7 +3854,7 @@
     ],
     "reviewCount": 17246,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-03",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3615,16 +3884,22 @@
     "steamGenres": [
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-03",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-03",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Puzzle",
       "Party game"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 149,
+      "lowestDate": "2024-12-19",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1071870,
@@ -3647,9 +3922,9 @@
     "effort": [
       "medium"
     ],
-    "reviewCount": 11761,
+    "reviewCount": 11763,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-03",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3685,16 +3960,22 @@
       "Sports",
       "Strategy"
     ],
-    "storeCheckedAt": "2026-12-03",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 149,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-03",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Co-op puzzle",
       "Platformer"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 112,
+      "lowestDate": "2026-11-20",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 2325290,
@@ -3719,9 +4000,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 26622,
+    "reviewCount": 26625,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-03",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3757,12 +4038,12 @@
       "Free To Play",
       "Early Access"
     ],
-    "storeCheckedAt": "2026-12-03",
+    "storeCheckedAt": "2026-12-04",
     "isFree": true,
     "priceCents": 0,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-03",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Social adventure",
       "Exploration"
@@ -3788,9 +4069,9 @@
     "effort": [
       "low"
     ],
-    "reviewCount": 58256,
+    "reviewCount": 58254,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-03",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3822,16 +4103,22 @@
       "Casual",
       "Indie"
     ],
-    "storeCheckedAt": "2026-12-03",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1499,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-03",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Party game",
       "Board game"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 749,
+      "lowestDate": "2024-04-11",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 3241660,
@@ -3856,9 +4143,9 @@
       "low",
       "medium"
     ],
-    "reviewCount": 446558,
+    "reviewCount": 446600,
     "reviewLabel": "Overwhelmingly Positive",
-    "reviewsCheckedAt": "2026-12-03",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3889,16 +4176,22 @@
       "Action",
       "Early Access"
     ],
-    "storeCheckedAt": "2026-12-03",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-03",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Co-op horror",
       "Physics"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 649,
+      "lowestDate": "2025-10-30",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   },
   {
     "id": 1435790,
@@ -3924,9 +4217,9 @@
       "medium",
       "high"
     ],
-    "reviewCount": 19606,
+    "reviewCount": 19607,
     "reviewLabel": "Very Positive",
-    "reviewsCheckedAt": "2026-12-03",
+    "reviewsCheckedAt": "2026-12-04",
     "reviewScope": "All languages, all purchase types",
     "screenshots": [
       {
@@ -3959,15 +4252,21 @@
       "Indie",
       "Simulation"
     ],
-    "storeCheckedAt": "2026-12-03",
+    "storeCheckedAt": "2026-12-04",
     "isFree": false,
     "priceCents": 1999,
     "priceCurrency": "USD",
     "priceCountry": "US",
-    "priceCheckedAt": "2026-12-03",
+    "priceCheckedAt": "2026-12-04",
     "genres": [
       "Escape room",
       "Puzzle"
-    ]
+    ],
+    "priceHistory": {
+      "lowestCents": 799,
+      "lowestDate": "2025-09-22",
+      "checkedAt": "2026-12-04",
+      "source": "CheapShark"
+    }
   }
 ]

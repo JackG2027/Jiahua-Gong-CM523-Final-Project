@@ -1131,6 +1131,63 @@ if (detailsContainer) {
         snapshot.append("Reviews checked ", checkedOn(game.reviewsCheckedAt), ".");
       }
 
+      // ===== PRICE HISTORY (BEYOND STEAM) =====
+      // Steam shows today's price only. For paid games, CheapShark's
+      // records add the lowest price ever seen across major PC stores.
+      // It changes rarely, so a dated snapshot stays accurate.
+      const history = game.priceHistory;
+
+      const hasHistory =
+        game.isFree === false &&
+        history &&
+        Number.isInteger(history.lowestCents) &&
+        typeof history.lowestDate === "string";
+
+      if (hasHistory) {
+        const usd = new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD"
+        });
+
+        const lowestMonth = new Date(
+          `${history.lowestDate}T00:00:00Z`
+        ).toLocaleDateString("en-US", {
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC"
+        });
+
+        const steamCents = hasPrice ? game.priceCents : null;
+        const percentBelow =
+          steamCents > 0 && history.lowestCents < steamCents
+            ? Math.round((1 - history.lowestCents / steamCents) * 100)
+            : 0;
+
+        content.querySelector(".game-lowest-row").hidden = false;
+        content.querySelector(".game-lowest-price").textContent =
+          usd.format(history.lowestCents / 100);
+        content.querySelector(".game-lowest-note").textContent =
+          percentBelow > 0
+            ? `${lowestMonth} · ${percentBelow}% below the Steam price`
+            : lowestMonth;
+
+        const source = document.createElement("a");
+        source.href = "https://www.cheapshark.com/";
+        source.textContent = "CheapShark";
+
+        if (history.checkedAt === game.priceCheckedAt) {
+          snapshot.append(" Lowest price from ", source, ".");
+        } else {
+          snapshot.append(
+            " Lowest price from ",
+            source,
+            ", checked ",
+            checkedOn(history.checkedAt),
+            "."
+          );
+        }
+      }
+
       const image = content.querySelector(".gallery-main-image");
       const thumbnails = content.querySelector(".gallery-thumbnails");
       const galleryStatus = content.querySelector(".gallery-status");
@@ -1255,6 +1312,24 @@ if (detailsContainer) {
       }
       detailsStatus.textContent = "";
       document.title = `${game.name} | GameMatch`;
+
+      // The cover art the results card already loaded (so it comes from
+      // the browser cache) becomes a soft wash behind the title area.
+      const backdrop = document.querySelector(".details-backdrop");
+
+      if (backdrop && game.headerImage) {
+        const art = new Image();
+
+        art.addEventListener("load", () => {
+          backdrop.style.setProperty(
+            "--details-art",
+            `url("${game.headerImage}")`
+          );
+          backdrop.classList.add("is-ready");
+        });
+
+        art.src = game.headerImage;
+      }
     } catch (error) {
       detailsStatus.textContent =
         "Game information could not be loaded. Please try refreshing the page.";
