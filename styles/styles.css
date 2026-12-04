@@ -724,6 +724,18 @@ button:disabled {
   font-weight: 700;
   line-height: 1.3;
 }
+/* Vibe cards add a one-line description under the name. */
+.option-text {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.option-note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
 .option-selected {
   visibility: hidden;
   opacity: 0;
@@ -768,6 +780,12 @@ button:disabled {
   opacity: 0.66;
   filter: saturate(0.3);
 }
+/* The muted description fades with its name and stays at 4.5:1. */
+.quiz-options:has(input:checked)
+  .quiz-option:not(:has(input:checked))
+  .option-note {
+  opacity: 0.66;
+}
 .quiz-options:has(input:checked)
   .quiz-option:not(:has(input:checked))
   input[type="radio"] {
@@ -784,7 +802,7 @@ button:disabled {
 }
 .quiz-options:has(input:checked)
   .quiz-option:not(:has(input:checked)):is(:hover, :focus-within)
-  :is(.option-name, input[type="radio"]) {
+  :is(.option-name, .option-note, input[type="radio"]) {
   opacity: 1;
   filter: none;
   transform: none;
@@ -898,6 +916,7 @@ body {
 .page-backdrop {
   --backdrop-height: 40rem;
   --backdrop-strength: 0.65;
+  --backdrop-filter: blur(12px) saturate(0.9) brightness(0.7);
   position: absolute;
   top: 0;
   left: calc(50% - 50vw);
@@ -909,6 +928,14 @@ body {
 }
 .home-page .page-backdrop {
   --backdrop-height: 46rem;
+}
+/* The vibe band on Home and the info pages is barely blurred, and a
+   little richer in colour, so its four columns read as game scenes in
+   the four vibe colours rather than a dark smudge. Brightness and
+   strength are unchanged, so the contrast budget above still holds. */
+.home-page .page-backdrop,
+.content-page .page-backdrop {
+  --backdrop-filter: blur(3px) saturate(1.3) brightness(0.7);
 }
 .content-page .page-backdrop {
   --backdrop-strength: 0.5;
@@ -926,7 +953,7 @@ body {
 .backdrop-stack {
   position: absolute;
   inset: -2rem;
-  filter: blur(12px) saturate(0.9) brightness(0.7);
+  filter: var(--backdrop-filter);
   /* The art itself fades to nothing before the backdrop's bottom edge
      (the stack runs 2rem past it), so no line can show where the wash
      ends, whatever the picture's brightness. */
@@ -1192,9 +1219,9 @@ body {
 .results-toolbar #results-status {
   flex: 1 1 16rem;
 }
-/* Cards come three at a time, so the grid is three columns wherever
+/* A set is always three picks, so the grid is three columns wherever
    they fit at a readable width; below that, the compact cards stack
-   (see COMPACT RESULTS), so a batch never leaves one card on its own. */
+   (see COMPACT RESULTS), so a set never leaves one card on its own. */
 .game-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1206,8 +1233,8 @@ body {
 .game-grid > li {
   min-width: 0;
 }
-/* Close-match titles are h3s under their section heading; they read
-   the same size as the h2 titles above. */
+/* Close-match titles are h3s under their "Close matches" heading;
+   they read the same size as the h2 titles of the full matches. */
 .game-grid .game-title {
   font-size: 1.5rem;
 }
@@ -1382,26 +1409,36 @@ body {
   background: var(--accent);
   color: var(--background);
 }
-/* "Show more" sits centred under the cards it adds to. */
-.results-more {
-  display: flex;
-  justify-content: center;
-  max-width: none;
-  margin: var(--space-8) 0 0;
+/* Close-match sets: a label above the cards says what they are. */
+.results-group {
+  margin-bottom: var(--space-6);
 }
-/* Close matches: a quieter second list under a rule, closed until
-   asked for. Its cards keep their 3/4 score and say what misses. */
-.close-matches {
-  margin-top: var(--space-12);
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--rule);
-}
-.close-matches > h2 {
+.results-group h2 {
   font-size: 1.5rem;
 }
-.close-matches-note {
-  margin: var(--space-2) 0 var(--space-6);
+.results-group p {
+  margin: var(--space-1) 0 0;
   color: var(--muted);
+}
+.results-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+.results-set-count {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+/* A set button with nowhere to go looks switched off, not just
+   greyer: a dashed, faded outline. */
+.results-pagination button:disabled {
+  border-style: dashed;
+  border-color: var(--rule);
+  opacity: 0.6;
 }
 .results-actions {
   display: flex;
@@ -1605,15 +1642,9 @@ body {
 .game-facts .game-price {
   font-variant-numeric: tabular-nums;
 }
-/* Price history sits a step below the headline price and rating:
-   still bold, a little smaller, with its context underneath. */
-.game-facts .game-history-price {
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
-}
-.game-facts .game-history-note,
+/* The all-time low and the review count sit under their headline
+   value as small muted notes. */
+.game-facts .game-lowest-note,
 .game-facts .game-review-count {
   margin-top: var(--space-1);
   color: var(--muted);
@@ -1998,7 +2029,7 @@ body {
       transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   /* The unpicked cards' labels fade (the cards themselves stay solid). */
-  .quiz-option .option-name {
+  .quiz-option :is(.option-name, .option-note) {
     transition:
       opacity 320ms ease,
       filter 320ms ease;
@@ -2312,9 +2343,18 @@ body {
   .game-card-copy {
     padding: var(--card-inset);
   }
-  .results-more .secondary-button,
-  #show-close-matches {
-    width: 100%;
+  .results-pagination {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+  .results-set-count {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+  }
+  .results-pagination button {
+    min-width: 0;
+    padding-inline: var(--space-3);
   }
   .results-actions {
     flex-direction: column;

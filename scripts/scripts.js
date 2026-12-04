@@ -874,31 +874,26 @@ if (resultsList) {
   const resultsStatus = document.querySelector("#results-status");
   const cardTemplate = document.querySelector("#game-card-template");
 
-  // Games that fit all four answers come first. Close matches (one
-  // answer off) wait in their own section until asked for, so the
-  // first screen stays short but a game worth a trade-off is one
-  // click away.
-  const moreMatchesButton = document.querySelector("#more-matches");
-  const closeSection = document.querySelector("#close-matches");
-  const closeList = document.querySelector("#close-results");
-  const showCloseButton = document.querySelector("#show-close-matches");
-  const moreCloseButton = document.querySelector("#more-close-matches");
+  // Picks come in sets of three: every game that fits all four answers
+  // first, then the close matches (one answer off). A set never mixes
+  // the two, and the close-match sets carry their own label.
+  const closeLabel = document.querySelector("#close-matches-label");
+  const setNavigation = document.querySelector("#results-pagination");
+  const previousSetButton = document.querySelector("#previous-set");
+  const nextSetButton = document.querySelector("#next-set");
+  const setCount = document.querySelector("#results-set-count");
 
-  const gamesPerBatch = 3;
+  const gamesPerSet = 3;
+  const requestedSet = Number(quizParams.get("set"));
 
-  function readCount(name) {
-    const count = Number(quizParams.get(name));
-
-    return Number.isInteger(count) && count > 0 ? count : 0;
-  }
-
-  // How many of each list are showing. They live in the URL, so the
-  // way back from a game's details shows the same cards.
-  let shownMatches = Math.max(gamesPerBatch, readCount("show"));
-  let shownClose = readCount("close");
+  // The set lives in the URL, so the way back from a game's details
+  // shows the same three.
+  let currentSet =
+    Number.isInteger(requestedSet) && requestedSet > 0 ? requestedSet : 1;
 
   let exactGames = [];
   let closeGames = [];
+  let resultSets = [];
   let cachedGames = null;
 
   // Display existing answer state; this does not change matching or scoring.
@@ -954,20 +949,15 @@ if (resultsList) {
   function updateResultsUrl() {
     const resultsUrl = new URL(window.location.href);
 
-    // Older links may still carry the filter and set from before.
-    resultsUrl.searchParams.delete("exact");
-    resultsUrl.searchParams.delete("set");
+    // Older links may still carry settings from before.
+    ["exact", "show", "close"].forEach((name) => {
+      resultsUrl.searchParams.delete(name);
+    });
 
-    if (shownMatches > gamesPerBatch) {
-      resultsUrl.searchParams.set("show", shownMatches);
+    if (currentSet > 1) {
+      resultsUrl.searchParams.set("set", currentSet);
     } else {
-      resultsUrl.searchParams.delete("show");
-    }
-
-    if (shownClose > 0) {
-      resultsUrl.searchParams.set("close", shownClose);
-    } else {
-      resultsUrl.searchParams.delete("close");
+      resultsUrl.searchParams.delete("set");
     }
 
     window.history.replaceState(null, "", resultsUrl.href);
@@ -982,16 +972,19 @@ if (resultsList) {
     });
   }
 
-  // Focus the first card just added, without the browser's own scroll
-  // (which would hide the card art above the title); then bring the
-  // whole card into view if it isn't already.
-  function focusCard(item) {
-    const title = item?.querySelector(".game-title");
+  function focusFirstResult() {
+    const firstTitle = resultsList.querySelector(".game-title");
 
-    if (title) {
-      title.tabIndex = -1;
-      title.focus({ preventScroll: true });
-      item.scrollIntoView({ block: "nearest" });
+    if (firstTitle) {
+      firstTitle.tabIndex = -1;
+      // Focus without the browser's own scroll (which would hide the
+      // card art above the title); if the new set starts above the
+      // screen, bring its top (art first) into view.
+      firstTitle.focus({ preventScroll: true });
+
+      if (resultsList.getBoundingClientRect().top < 0) {
+        resultsList.scrollIntoView({ block: "start" });
+      }
     }
   }
 
@@ -1018,7 +1011,8 @@ if (resultsList) {
   }
 
   // isLead marks the first card of all: the best fit. Close matches sit
-  // under their own section heading, so their titles step down a level.
+  // under their own "Close matches" heading, so their titles step down
+  // a level.
   function buildCard(game, index, isLead = false, headingLevel = 2) {
     const card = cardTemplate.content.cloneNode(true);
     const image = card.querySelector(".game-image");
@@ -1037,9 +1031,9 @@ if (resultsList) {
       image.hidden = true;
     });
 
-    // Cards arrive three at a time, so none load lazily; the top
-    // pick's image is the largest thing on screen, so it goes first.
-    if (isLead || (isSurprise && index === 0)) {
+    // Only three cards show per set, so none load lazily; the first
+    // card's image is the largest thing on screen, so it goes first.
+    if (index === 0) {
       image.fetchPriority = "high";
     }
 
@@ -1132,71 +1126,89 @@ if (resultsList) {
     return firstGame.id - secondGame.id;
   }
 
-  function countGames(count) {
-    return `${count} ${count === 1 ? "game" : "games"}`;
-  }
+  // Split a list into sets of three, each knowing its place in its own
+  // kind ("Close matches · set 2 of 3").
+  function toSets(games, kind) {
+    const sets = [];
 
-  // Add the cards from `start` up to the number showing. Each batch of
-  // three deals in left to right, like the first.
-  function addCards(list, games, start, end, headingLevel) {
-    games.slice(start, end).forEach((game, offset) => {
-      const index = start + offset;
-
-      list.append(
-        buildCard(
-          game,
-          index % gamesPerBatch,
-          list === resultsList && index === 0,
-          headingLevel
-        )
-      );
-    });
-  }
-
-  function showMatches(start) {
-    addCards(resultsList, exactGames, start, shownMatches, 2);
-
-    const remaining = exactGames.length - shownMatches;
-
-    moreMatchesButton.closest(".results-more").hidden = remaining <= 0;
-    moreMatchesButton.textContent = `Show more matches (${remaining} left)`;
-
-    if (exactGames.length === 0) {
-      resultsStatus.textContent = closeGames.length
-        ? "No game fits all four answers, but these come close."
-        : "No suitable games found in our current collection. Try changing your answers.";
-    } else if (remaining <= 0) {
-      // Too few for a full row: say why close matches are already open.
-      const closeNote =
-        exactGames.length < gamesPerBatch && closeGames.length
-          ? " Close matches are below."
-          : "";
-
-      resultsStatus.textContent =
-        `${countGames(exactGames.length)} ${exactGames.length === 1 ? "fits" : "fit"} all four answers.${closeNote}`;
-    } else {
-      resultsStatus.textContent =
-        `Showing ${shownMatches} of ${exactGames.length} games that fit all four answers.`;
+    for (let start = 0; start < games.length; start += gamesPerSet) {
+      sets.push({ kind, start, games: games.slice(start, start + gamesPerSet) });
     }
+
+    return sets.map((set, index) => ({
+      ...set,
+      number: index + 1,
+      total: sets.length
+    }));
   }
 
-  function showCloseMatches(start) {
-    const isOpen = shownClose > 0;
-    const remaining = closeGames.length - shownClose;
+  function showSet() {
+    const set = resultSets[currentSet - 1];
 
-    closeSection.hidden = closeGames.length === 0;
-    closeList.hidden = !isOpen;
-    showCloseButton.hidden = isOpen;
-    showCloseButton.setAttribute("aria-expanded", String(isOpen));
-    showCloseButton.textContent =
-      `Show ${closeGames.length} close ${closeGames.length === 1 ? "match" : "matches"}`;
+    if (!set) {
+      closeLabel.hidden = true;
+      setNavigation.hidden = true;
+      resultsList.replaceChildren();
+      resultsStatus.textContent =
+        "No suitable games found in our current collection. Try changing your answers.";
+      return;
+    }
 
-    addCards(closeList, closeGames, start, shownClose, 3);
+    const isClose = set.kind === "close";
+    const nextSet = resultSets[currentSet];
 
-    moreCloseButton.closest(".results-more").hidden =
-      !isOpen || remaining <= 0;
-    moreCloseButton.textContent =
-      `Show more close matches (${remaining} left)`;
+    closeLabel.hidden = !isClose;
+    resultsList.replaceChildren(
+      ...set.games.map((game, index) => {
+        return buildCard(
+          game,
+          index,
+          currentSet === 1 && !isClose && index === 0,
+          isClose ? 3 : 2
+        );
+      })
+    );
+
+    setNavigation.hidden = resultSets.length <= 1;
+    previousSetButton.disabled = currentSet === 1;
+    nextSetButton.disabled = !nextSet;
+    // The step from the last full-match set into the close matches says
+    // where it goes.
+    nextSetButton.textContent =
+      !isClose && nextSet?.kind === "close"
+        ? "Close matches →"
+        : "Next set →";
+    setCount.textContent =
+      `${isClose ? "Close matches" : "4/4 matches"} · set ${set.number} of ${set.total}`;
+
+    const range =
+      set.games.length === 1
+        ? `${set.start + 1}`
+        : `${set.start + 1}–${set.start + set.games.length}`;
+
+    if (!isClose) {
+      const closeNote =
+        nextSet?.kind === "close" ? " Close matches are next." : "";
+
+      resultsStatus.textContent =
+        `Showing ${range} of ${exactGames.length} games that fit all four answers.${closeNote}`;
+    } else {
+      const noExact = exactGames.length
+        ? ""
+        : "No game fits all four answers. ";
+
+      resultsStatus.textContent =
+        `${noExact}Showing ${range} of ${closeGames.length} close matches.`;
+    }
+
+    updateResultsUrl();
+
+    // The first game of each set sets the art behind the page.
+    const setArt = getBackdropArt(set.games[0]);
+
+    if (setArt) {
+      paintBackdrop([setArt]);
+    }
   }
 
   async function loadGames() {
@@ -1220,8 +1232,12 @@ if (resultsList) {
 
       resultsStatus.textContent =
         answeredCount === 0
-          ? "Answer the four quiz questions to see your picks."
-          : `Your quiz has ${answeredCount} of 4 answers. Finish it to see your picks.`;
+          ? "Clear the four quiz stages to see your picks."
+          : `Your quiz has ${answeredCount} of 4 stages cleared. Finish it to see your picks.`;
+
+      // Nothing to show yet, so the heading says so.
+      document.querySelector("#results-title").textContent = "No picks yet";
+      document.title = "No picks yet | GameMatch";
 
       finishQuiz.href = backToQuiz.href;
       finishQuiz.textContent =
@@ -1266,28 +1282,12 @@ if (resultsList) {
         return getMatchScore(game, quizAnswers) === 3;
       });
 
-      shownMatches = Math.min(shownMatches, exactGames.length);
-
-      // Too few games fit all four: the close matches open from the
-      // start, so the page never offers just one or two games.
-      if (exactGames.length < gamesPerBatch) {
-        shownClose = Math.max(shownClose, gamesPerBatch);
-      }
-
-      shownClose = Math.min(shownClose, closeGames.length);
-
-      resultsList.replaceChildren();
-      closeList.replaceChildren();
-      showMatches(0);
-      showCloseMatches(0);
-      updateResultsUrl();
-
-      // The top pick sets the art behind the page.
-      const topPickArt = getBackdropArt(exactGames[0] ?? closeGames[0]);
-
-      if (topPickArt) {
-        paintBackdrop([topPickArt]);
-      }
+      resultSets = [
+        ...toSets(exactGames, "exact"),
+        ...toSets(closeGames, "close")
+      ];
+      currentSet = Math.max(1, Math.min(currentSet, resultSets.length));
+      showSet();
     } catch (error) {
       resultsStatus.textContent =
         "Game information could not be loaded. Please try refreshing the page.";
@@ -1398,32 +1398,16 @@ if (resultsList) {
 
     showSurprise();
   } else {
-    // Each button adds the next three below the cards already shown,
-    // so earlier picks stay on screen to compare, and focus moves to
-    // the first new card.
-    moreMatchesButton.addEventListener("click", () => {
-      const start = shownMatches;
-
-      shownMatches = Math.min(start + gamesPerBatch, exactGames.length);
-      showMatches(start);
-      updateResultsUrl();
-      focusCard(resultsList.children[start]);
+    nextSetButton.addEventListener("click", () => {
+      currentSet += 1;
+      showSet();
+      focusFirstResult();
     });
 
-    showCloseButton.addEventListener("click", () => {
-      shownClose = Math.min(gamesPerBatch, closeGames.length);
-      showCloseMatches(0);
-      updateResultsUrl();
-      focusCard(closeList.children[0]);
-    });
-
-    moreCloseButton.addEventListener("click", () => {
-      const start = shownClose;
-
-      shownClose = Math.min(start + gamesPerBatch, closeGames.length);
-      showCloseMatches(start);
-      updateResultsUrl();
-      focusCard(closeList.children[start]);
+    previousSetButton.addEventListener("click", () => {
+      currentSet -= 1;
+      showSet();
+      focusFirstResult();
     });
 
     loadGames();
@@ -1649,24 +1633,18 @@ if (detailsContainer) {
         const lowestMonth = new Date(
           `${history.lowestDate}T00:00:00Z`
         ).toLocaleDateString("en-US", {
-          month: "long",
+          month: "short",
           year: "numeric",
           timeZone: "UTC"
         });
 
-        const steamCents = hasPrice ? game.priceCents : null;
-        const percentBelow =
-          steamCents > 0 && history.lowestCents < steamCents
-            ? Math.round((1 - history.lowestCents / steamCents) * 100)
-            : 0;
+        // A second line under the Steam price, so the four facts stay
+        // a 2 × 2 sheet: "All-time low $5.99 · Dec 2019".
+        const lowestNote = content.querySelector(".game-lowest-note");
 
-        content.querySelector(".game-lowest-row").hidden = false;
-        content.querySelector(".game-lowest-price").textContent =
-          usd.format(history.lowestCents / 100);
-        content.querySelector(".game-lowest-note").textContent =
-          percentBelow > 0
-            ? `${lowestMonth} · ${percentBelow}% below the Steam price`
-            : lowestMonth;
+        lowestNote.textContent =
+          `All-time low ${usd.format(history.lowestCents / 100)} · ${lowestMonth}`;
+        lowestNote.hidden = false;
 
         const source = document.createElement("a");
         source.href = "https://www.cheapshark.com/";

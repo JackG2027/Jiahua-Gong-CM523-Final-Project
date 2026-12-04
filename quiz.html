@@ -103,28 +103,78 @@
         <fieldset id="mood-question" class="quiz-question">
           <legend>Choose your vibe</legend>
           <p>What kind of game are you in the mood for?</p>
+          <!-- Each vibe says what it means in one line; the radio is
+               named by the vibe and described by the line. -->
           <div class="quiz-options mood-options">
             <label class="quiz-option mood-option mood-option--relaxing">
-              <input type="radio" name="mood" value="relaxing" required />
-              <span class="option-name">Relaxing</span>
+              <input
+                type="radio"
+                name="mood"
+                value="relaxing"
+                required
+                aria-labelledby="mood-relaxing-name"
+                aria-describedby="mood-relaxing-note"
+              />
+              <span class="option-text">
+                <span class="option-name" id="mood-relaxing-name">Relaxing</span>
+                <span class="option-note" id="mood-relaxing-note">
+                  Low stakes. Play at your own pace.
+                </span>
+              </span>
               <span class="option-selected" aria-hidden="true">Selected</span>
             </label>
 
             <label class="quiz-option mood-option mood-option--energetic">
-              <input type="radio" name="mood" value="energetic" required />
-              <span class="option-name">Energetic</span>
+              <input
+                type="radio"
+                name="mood"
+                value="energetic"
+                required
+                aria-labelledby="mood-energetic-name"
+                aria-describedby="mood-energetic-note"
+              />
+              <span class="option-text">
+                <span class="option-name" id="mood-energetic-name">Energetic</span>
+                <span class="option-note" id="mood-energetic-note">
+                  Fast action that keeps you moving.
+                </span>
+              </span>
               <span class="option-selected" aria-hidden="true">Selected</span>
             </label>
 
             <label class="quiz-option mood-option mood-option--immersive">
-              <input type="radio" name="mood" value="immersive" required />
-              <span class="option-name">Immersive</span>
+              <input
+                type="radio"
+                name="mood"
+                value="immersive"
+                required
+                aria-labelledby="mood-immersive-name"
+                aria-describedby="mood-immersive-note"
+              />
+              <span class="option-text">
+                <span class="option-name" id="mood-immersive-name">Immersive</span>
+                <span class="option-note" id="mood-immersive-note">
+                  A world or story to get lost in.
+                </span>
+              </span>
               <span class="option-selected" aria-hidden="true">Selected</span>
             </label>
 
             <label class="quiz-option mood-option mood-option--competitive">
-              <input type="radio" name="mood" value="competitive" required />
-              <span class="option-name">Competitive</span>
+              <input
+                type="radio"
+                name="mood"
+                value="competitive"
+                required
+                aria-labelledby="mood-competitive-name"
+                aria-describedby="mood-competitive-note"
+              />
+              <span class="option-text">
+                <span class="option-name" id="mood-competitive-name">Competitive</span>
+                <span class="option-note" id="mood-competitive-note">
+                  Test your skill against other players.
+                </span>
+              </span>
               <span class="option-selected" aria-hidden="true">Selected</span>
             </label>
           </div>
