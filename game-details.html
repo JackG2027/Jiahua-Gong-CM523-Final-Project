@@ -105,6 +105,14 @@
 
       <p id="game-details-status" role="status"></p>
 
+      <!-- Shown when the link doesn't lead to a game in the collection. -->
+      <p class="empty-actions" id="details-missing" hidden>
+        <a class="primary-link" href="quiz.html">Find a game</a>
+        <a class="secondary-link" href="results.html?surprise=1">
+          Surprise me
+        </a>
+      </p>
+
       <div id="game-details" aria-busy="true"></div>
 
       <template id="game-details-template">

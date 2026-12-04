@@ -955,8 +955,30 @@ if (resultsList) {
       !quizAnswers.mood ||
       !quizAnswers.effort
     ) {
+      // An unfinished quiz: say how far it got, and offer one clear way
+      // forward. The button keeps any answers already given, so the
+      // quiz picks up where it stopped. The filter and the edit links
+      // have nothing to act on yet, so they step aside.
+      const answeredCount = [
+        quizAnswers.time,
+        quizAnswers.company,
+        quizAnswers.mood,
+        quizAnswers.effort
+      ].filter(Boolean).length;
+      const finishQuiz = document.querySelector("#finish-quiz");
+
       resultsStatus.textContent =
-        "Complete the quiz to get recommendations. Use Back to quiz to begin.";
+        answeredCount === 0
+          ? "Answer the four quiz questions to see your picks."
+          : `Your quiz has ${answeredCount} of 4 answers. Finish it to see your picks.`;
+
+      finishQuiz.href = backToQuiz.href;
+      finishQuiz.textContent =
+        answeredCount === 0 ? "Take the quiz" : "Finish the quiz";
+
+      document.querySelector("#results-empty").hidden = false;
+      document.querySelector(".results-filters").hidden = true;
+      document.querySelector(".results-actions").hidden = true;
 
       resultsList.removeAttribute("aria-busy");
       return;
@@ -1256,12 +1278,28 @@ if (detailsContainer) {
     backLink.textContent = "← Back to home";
   } else if (detailsParams.get("surprise") === "1") {
     backLink.textContent = "← Back to surprise picks";
+  } else if (!detailsParams.get("mood")) {
+    // No quiz answers came along, so there are no results to go back
+    // to (they would be empty); home is the honest way back.
+    backLink.href = "index.html";
+    backLink.textContent = "← Back to home";
+  }
+
+  // A link that leads to no game: a real heading, a plain reason, and
+  // a way to find one.
+  function showMissingGame(heading, message) {
+    detailsTitle.textContent = heading;
+    document.title = `${heading} | GameMatch`;
+    detailsStatus.textContent = message;
+    document.querySelector("#details-missing").hidden = false;
   }
 
   async function loadGameDetails() {
     if (!gameId) {
-      detailsStatus.textContent =
-        "Choose a game from your results to view its details.";
+      showMissingGame(
+        "No game chosen",
+        "This page shows one game at a time. Pick one from your results, or find one now."
+      );
       detailsContainer.removeAttribute("aria-busy");
       return;
     }
@@ -1279,8 +1317,10 @@ if (detailsContainer) {
       const game = games.find((item) => item.id === gameId);
 
       if (!game) {
-        detailsStatus.textContent =
-          "This game could not be found. Return to your results to choose another.";
+        showMissingGame(
+          "Game not found",
+          "This link doesn't match a game in the collection. It may be mistyped or out of date."
+        );
         return;
       }
 

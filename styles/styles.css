@@ -318,6 +318,14 @@ main:focus {
   color: var(--accent);
 }
 
+/* Empty and not-found states: one clear way forward. */
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 var(--space-16);
+}
+
 /* ===== ACTION HIERARCHY ===== */
 .primary-link,
 .primary-button,
@@ -914,6 +922,19 @@ body {
   position: absolute;
   inset: -2rem;
   filter: blur(12px) saturate(0.9) brightness(0.7);
+  /* The art itself fades to nothing before the backdrop's bottom edge
+     (the stack runs 2rem past it), so no line can show where the wash
+     ends, whatever the picture's brightness. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 18rem),
+    transparent calc(100% - 2rem)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 18rem),
+    transparent calc(100% - 2rem)
+  );
   opacity: 0;
   transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
