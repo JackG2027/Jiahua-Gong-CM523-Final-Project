@@ -622,10 +622,13 @@ function getReviewRank(game) {
 }
 
 // ===== MATCH EXPLANATIONS =====
-// Each reason describes the game itself (its full range of session
-// lengths, party sizes, and difficulty), so two 4/4 games read
-// differently, and a 3/4 game says exactly what doesn't fit.
+// Each reason starts from your answers ("fits in 30 minutes", "plays
+// solo"), then says what sets the game apart: its genre and anything it
+// offers beyond your answers ("A farming sim with co-op too."), so two
+// 4/4 games still read differently. Where an answer was "any", the
+// game's own range stands in. A 3/4 game says exactly what doesn't fit.
 
+// The game's own range, for answers left open.
 const sessionPhrases = {
   quick: "sessions under 30 minutes",
   hour: "about an hour a session",
@@ -653,6 +656,26 @@ const effortPhrases = {
   "low medium high": "any difficulty"
 };
 
+// Your answers, when the game is built for them.
+const timeFitPhrases = {
+  quick: "fits in 30 minutes",
+  hour: "fits in 90 minutes",
+  long: "made for long sessions"
+};
+
+const companyFitPhrases = {
+  solo: "plays solo",
+  duo: "plays with a friend",
+  group: "plays with your group"
+};
+
+const effortFitPhrases = {
+  low: "easy to pick up",
+  medium: "normal difficulty",
+  high: "a real challenge"
+};
+
+const companyOrder = ["solo", "duo", "group"];
 const effortLevels = ["low", "medium", "high"];
 const effortNames = { low: "Easy", medium: "Normal", high: "Hard" };
 const timeLimits = { quick: "30 minutes", hour: "90 minutes" };
@@ -662,27 +685,90 @@ function getTagKey(tags, order) {
   return order.filter((tag) => tags.includes(tag)).join(" ");
 }
 
+// What the game offers beyond your answers, such as co-op for a solo
+// player, or nothing when it is built for exactly that.
+function getExtraRange(game, answers) {
+  const { company, time } = answers;
+  const extras = [];
+
+  if (company === "solo" && game.company.length > 1) {
+    extras.push("co-op");
+  } else if (company !== "any" && company !== "solo") {
+    if (game.company.includes("solo")) {
+      extras.push("solo play");
+    } else if (company === "duo" && game.company.includes("group")) {
+      extras.push("room for bigger groups");
+    }
+  }
+
+  if (time !== "any" && time !== "long") {
+    const longest = Math.max(
+      ...game.time.map((length) => sessionLengths.indexOf(length))
+    );
+
+    if (longest > sessionLengths.indexOf(time)) {
+      extras.push("longer sessions");
+    }
+  }
+
+  return extras;
+}
+
+// The game's main genre as a noun: "a farming sim", "an FPS",
+// "a puzzle game".
+const genreNouns = [
+  "sim", "builder", "shooter", "rpg", "fps", "moba", "adventure",
+  "royale", "battler", "heaven", "up", "platformer", "game"
+];
+const genreAcronyms = ["FPS", "MOBA", "RPG"];
+
+function getGenreNoun(game) {
+  const genre = game.genres?.[0];
+
+  if (!genre) {
+    return "";
+  }
+
+  const words = genre
+    .split(" ")
+    .map((word) => (genreAcronyms.includes(word) ? word : word.toLowerCase()));
+  const lastWord = words.at(-1).split("-").at(-1).toLowerCase();
+
+  if (!genreNouns.includes(lastWord)) {
+    words.push("game");
+  }
+
+  const phrase = words.join(" ");
+  const article = /^([aeiou]|FPS|RPG)/i.test(phrase) ? "an" : "a";
+
+  return `${article} ${phrase}`;
+}
+
 function getMatchExplanation(game, answers) {
   const fits = [];
   const misses = [];
 
-  const session =
-    sessionPhrases[getTagKey(game.time, sessionLengths)];
-  const party =
-    partyPhrases[getTagKey(game.company, ["solo", "duo", "group"])];
-  const effort =
-    effortPhrases[getTagKey(game.effort, effortLevels)];
-
-  if (getTimeMatches(game, answers)) {
-    fits.push(session);
+  if (answers.time === "any" || !isIdealSessionLength(game, answers)) {
+    // Shorter sessions than you have still fit; say how short.
+    if (getTimeMatches(game, answers)) {
+      fits.push(sessionPhrases[getTagKey(game.time, sessionLengths)]);
+    } else {
+      misses.push(`sessions run past ${timeLimits[answers.time]}`);
+    }
   } else {
-    misses.push(`sessions run past ${timeLimits[answers.time]}`);
+    fits.push(timeFitPhrases[answers.time]);
   }
 
-  fits.push(party);
+  fits.push(
+    answers.company === "any"
+      ? partyPhrases[getTagKey(game.company, companyOrder)]
+      : companyFitPhrases[answers.company]
+  );
 
-  if (getEffortMatches(game, answers)) {
-    fits.push(effort);
+  if (answers.effort === "any") {
+    fits.push(effortPhrases[getTagKey(game.effort, effortLevels)]);
+  } else if (getEffortMatches(game, answers)) {
+    fits.push(effortFitPhrases[answers.effort]);
   } else {
     const easiest = Math.min(
       ...game.effort.map((level) => effortLevels.indexOf(level))
@@ -695,11 +781,27 @@ function getMatchExplanation(game, answers) {
 
   // Leave out any phrase the data has no wording for.
   const sentence = fits.filter(Boolean).join(", ");
-  const reason = misses.length
-    ? `${sentence}, but ${misses.join(" and ")}`
-    : sentence;
 
-  return `${reason.charAt(0).toUpperCase()}${reason.slice(1)}.`;
+  if (misses.length) {
+    const reason = `${sentence}, but ${misses.join(" and ")}`;
+
+    return `${reason.charAt(0).toUpperCase()}${reason.slice(1)}.`;
+  }
+
+  // Then what sets this game apart: its genre, and its range.
+  const reason = `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`;
+  const genre = getGenreNoun(game);
+  const extras = getExtraRange(game, answers);
+
+  if (!genre) {
+    return reason;
+  }
+
+  const detail = extras.length
+    ? `${genre} with ${extras.join(" and ")} too`
+    : genre;
+
+  return `${reason} ${detail.charAt(0).toUpperCase()}${detail.slice(1)}.`;
 }
 
 // ===== MATCH SCORING =====

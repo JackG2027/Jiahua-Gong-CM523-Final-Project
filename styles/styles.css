@@ -2266,10 +2266,24 @@ body {
   .option-name {
     font-size: 1.25rem;
   }
+  /* The buttons stay pinned to the bottom of the screen, so after a
+     pick the next step is in reach without scrolling for it. The bar
+     runs edge to edge on a solid background. */
   .quiz-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     align-items: stretch;
+    margin-inline: calc(-1 * var(--page-gutter));
+    padding: var(--space-4) var(--page-gutter)
+      calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+    background: var(--background);
+  }
+  /* Keep options reached with Tab clear of the pinned bar. */
+  html:has(.quiz-page) {
+    scroll-padding-bottom: 6rem;
   }
   .quiz-actions > * {
     min-width: 0;
