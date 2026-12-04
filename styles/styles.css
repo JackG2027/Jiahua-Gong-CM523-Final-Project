@@ -817,7 +817,7 @@ button:disabled {
   transform: scale(1);
 }
 .quiz-option:has(input:focus-visible) {
-  outline: 3px solid var(--text);
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 .quiz-option input:focus-visible {
@@ -1246,9 +1246,12 @@ body {
 .results-filter input:focus-visible {
   outline-offset: 3px;
 }
+/* A set is always three picks, so the grid is three columns wherever
+   they fit at a readable width; below that, the compact cards stack
+   (see COMPACT RESULTS), so a set never leaves one card on its own. */
 .game-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-6);
   margin: 0;
   padding: 0;
@@ -1261,9 +1264,9 @@ body {
    or title that wraps to two lines pushes the whole row down together:
    the dividers, match lines, reviews and buttons stay level across the
    row. The six rows are the artwork, title, summary, match, reviews
-   and button. Phones show one card per row, so they skip this. */
+   and button. Narrower screens stack compact cards, so they skip this. */
 @supports (grid-template-rows: subgrid) {
-  @media (min-width: 601px) {
+  @media (min-width: 980px) {
     .game-grid > li {
       display: grid;
       grid-row: span 6;
@@ -1323,9 +1326,9 @@ body {
   line-height: 1.4;
   box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.4);
 }
-/* Phones: the compact card's cover is small (it starts 1rem in), so
-   the badge shrinks and tucks just inside the cover's corner. */
-@media (max-width: 600px) {
+/* Compact cards: the cover is small (it starts 1rem in), so the badge
+   shrinks and tucks just inside the cover's corner. */
+@media (max-width: 979px) {
   .game-top-pick {
     top: calc(1rem + 0.25rem);
     left: calc(1rem + 0.25rem);
@@ -1625,9 +1628,9 @@ body {
 .game-facts dt {
   margin-bottom: var(--space-2);
   color: color-mix(in srgb, var(--accent) 60%, var(--muted));
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -2528,11 +2531,14 @@ body {
   }
 }
 
-/* ===== PHONES: COMPACT RESULTS ===== */
-/* A full-width card filled most of a phone screen, so only one pick was
-   in view at a time. Here the artwork sits small beside the title, as
-   in the homepage collection, so the three picks can be compared with
-   little scrolling. The count and the 4/4 switch share one row. */
+/* ===== COMPACT RESULTS (PHONES AND TABLETS) ===== */
+/* Below about 980px three cards no longer fit side by side (their
+   buttons wrap), and a
+   full-width card filled most of the screen, so only one pick was in
+   view at a time. Here the artwork sits beside the title, as in the
+   homepage collection, so the three picks stack and can be compared
+   with little scrolling. On phones the count and the 4/4 switch also
+   share one row. */
 @media (max-width: 600px) {
   .results-toolbar {
     flex-wrap: nowrap;
@@ -2548,7 +2554,10 @@ body {
     font-size: 0.875rem;
     line-height: 1.3;
   }
+}
+@media (max-width: 979px) {
   .game-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
   .game-card {
@@ -2631,8 +2640,9 @@ body {
     transform: scale(0.97);
   }
 }
-/* Cards lift and glow in the vibe's color under the mouse, or when
-   the keyboard reaches their "View game details" link. Touch screens
+/* Cards lift under the mouse, or when the keyboard reaches their
+   "View game details" link: a soft shadow offset downward (never a
+   colored halo) and a thin ring in the vibe's color. Touch screens
    skip the hover lift (it would stick after a tap). */
 @media (prefers-reduced-motion: no-preference) {
   .game-grid .game-card,
@@ -2644,7 +2654,7 @@ body {
   .game-grid > li:has(.game-details-link:focus-visible) .game-card {
     transform: var(--lift);
     box-shadow:
-      0 1rem 2rem -1rem color-mix(in srgb, var(--accent) 55%, transparent),
+      0 1rem 2rem -1rem rgb(0 0 0 / 0.6),
       0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
   }
 }
@@ -2652,13 +2662,12 @@ body {
   .game-grid > li:hover .game-card {
     transform: var(--lift);
     box-shadow:
-      0 1rem 2rem -1rem color-mix(in srgb, var(--accent) 55%, transparent),
+      0 1rem 2rem -1rem rgb(0 0 0 / 0.6),
       0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
   }
   .home-preview-card:hover img {
     transform: var(--lift);
-    box-shadow: 0 1rem 2rem -1rem
-      color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 1rem 2rem -1rem rgb(0 0 0 / 0.6);
   }
 }
 @keyframes card-deal {

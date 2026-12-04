@@ -249,6 +249,8 @@ function showMood(mood) {
 
 const moodInputs = document.querySelectorAll('input[name="mood"]');
 const urlMood = new URLSearchParams(window.location.search).get("mood");
+const isSurprisePage =
+  new URLSearchParams(window.location.search).get("surprise") === "1";
 
 function updateMoodColor() {
   const selectedMood = document.querySelector(
@@ -256,7 +258,10 @@ function updateMoodColor() {
   );
 
   // A vibe picked on the quiz, then one in the URL, then the saved one.
-  showMood(selectedMood?.value ?? urlMood ?? getSavedMood());
+  // Surprise picks are random, not a vibe, so they stay amber.
+  const savedMood = isSurprisePage ? null : getSavedMood();
+
+  showMood(selectedMood?.value ?? urlMood ?? savedMood);
 
   // In the quiz, the art behind the page turns into games of the
   // vibe being picked.
@@ -858,7 +863,14 @@ if (resultsList) {
 
     if (firstTitle) {
       firstTitle.tabIndex = -1;
-      firstTitle.focus();
+      // Focus without the browser's own scroll (which would hide the
+      // card art above the title); if the new set starts above the
+      // screen, bring its top (art first) into view.
+      firstTitle.focus({ preventScroll: true });
+
+      if (resultsList.getBoundingClientRect().top < 0) {
+        resultsList.scrollIntoView({ block: "start" });
+      }
     }
   }
 
