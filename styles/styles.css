@@ -988,17 +988,20 @@ body {
 .stage-map,
 .quiz-option {
   background-color: var(--glass-fill);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
 }
-/* Panels take the soft glass edge; the quiz cards are buttons, so they
-   keep their own solid border, which stays at 3:1 or better. */
+/* Panels are frosted glass with a soft glass edge. */
 .stage-map {
   border-color: var(--glass-edge);
   box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
-/* The quiz cards are a little more solid: their labels are colored,
-   and the cards not picked fade back. */
+/* The quiz cards are buttons: a tinted fill over the art, but no blur
+   (the art is already blurred, and a live blur behind every card is
+   costly to redraw each time a card fades or dims). They keep their
+   own solid border, at 3:1 or better. The fill is a little more solid
+   than the panels: the labels are colored, and the cards not picked
+   fade back. */
 .quiz-option {
   --glass-fill: color-mix(in srgb, var(--background) 70%, transparent);
 }
