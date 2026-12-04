@@ -51,6 +51,110 @@ if (siteHeader && navToggle) {
   window.addEventListener("pageshow", () => setMenuOpen(false));
 }
 
+// ===== ART BACKDROPS =====
+
+// Every page shows blurred game art behind its top (styles.css), and
+// the art narrows as you go: one game per vibe on Home, How it works
+// and About; the chosen vibe's games in the quiz; your top pick on
+// results; and the game itself on its details page. Screenshots, not
+// cover art, so the wash shows each game's world instead of its logo.
+const steamArt =
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps";
+
+const vibeArt = {
+  relaxing: [
+    `${steamArt}/413150/ss_b887651a93b0525739049eb4194f633de2df75be.600x338.jpg?t=1786554168`, // Stardew Valley
+    `${steamArt}/433340/ss_5339a74c4563d40a1d8a5638db2a9ed59c5b883b.600x338.jpg?t=1758651509`, // Slime Rancher
+    `${steamArt}/1055540/ss_f2123fea859e299736a3e99d130238c784d53e75.600x338.jpg?t=1777758958` // A Short Hike
+  ],
+  energetic: [
+    `${steamArt}/1145360/ss_c0fed447426b69981cf1721756acf75369801b31.600x338.jpg?t=1758127023`, // Hades
+    `${steamArt}/632360/ss_2bb49071317f7b241a527cf6e7aabd2cb6af055b.600x338.jpg?t=1791475448`, // Risk of Rain 2
+    `${steamArt}/548430/5ffa803484da48da16db9006d7f4313db8999c2a/ss_5ffa803484da48da16db9006d7f4313db8999c2a.600x338.jpg?t=1794917410` // Deep Rock Galactic
+  ],
+  immersive: [
+    `${steamArt}/1086940/ss_cf936d31061b58e98e0c646aee00e6030c410cda.600x338.jpg?t=1777363040`, // Baldur's Gate 3
+    `${steamArt}/383870/ss_80432f2d4f4192017115c23e7dff090df95b204a.600x338.jpg?t=1755789801`, // Firewatch
+    `${steamArt}/892970/ss_a600a7d4ca954543e22f571a9629521a13f82143.600x338.jpg?t=1791544831` // Valheim
+  ],
+  competitive: [
+    `${steamArt}/730/ss_13bb35638c0267759276f511ee97064773b37a51.600x338.jpg?t=1793054556`, // Counter-Strike 2
+    `${steamArt}/570/ss_ad8eee787704745ccdecdfde3a5cd2733704898d.600x338.jpg?t=1791407503`, // Dota 2
+    `${steamArt}/291550/9edbf5f29fec4c254cb6edd29e90d532fe5af415/ss_9edbf5f29fec4c254cb6edd29e90d532fe5af415.600x338.jpg?t=1795011072` // Brawlhalla
+  ]
+};
+
+// One game from each vibe, in quiz order.
+const collectionArt = Object.values(vibeArt).map(([firstGame]) => firstGame);
+
+const pageBackdrop = document.querySelector(".page-backdrop");
+const isQuizPage = document.querySelector(".quiz-page") !== null;
+
+function paintBackdrop(sources) {
+  if (!pageBackdrop || sources.length === 0) {
+    return;
+  }
+
+  const artKey = sources.join(" ");
+
+  if (pageBackdrop.dataset.art === artKey) {
+    return;
+  }
+
+  pageBackdrop.dataset.art = artKey;
+
+  const layer = document.createElement("div");
+  layer.className = "backdrop-art";
+
+  const images = sources.map((source) => {
+    const image = document.createElement("img");
+    image.alt = "";
+    image.src = source;
+    layer.append(image);
+    return image;
+  });
+
+  // Wait until every picture is ready, so a set never fades in half
+  // drawn; any that fail are left out.
+  Promise.allSettled(images.map((image) => image.decode())).then(
+    (results) => {
+      // A newer set was asked for while these loaded.
+      if (pageBackdrop.dataset.art !== artKey) {
+        return;
+      }
+
+      results.forEach((result, index) => {
+        if (result.status === "rejected") {
+          images[index].remove();
+        }
+      });
+
+      if (layer.childElementCount === 0) {
+        return;
+      }
+
+      // The new set fades in over the old one, which then goes.
+      const oldLayers = pageBackdrop.querySelectorAll(".backdrop-art");
+      pageBackdrop.append(layer);
+      void layer.offsetWidth;
+      layer.classList.add("is-shown");
+
+      setTimeout(() => {
+        oldLayers.forEach((oldLayer) => oldLayer.remove());
+      }, 400);
+    }
+  );
+}
+
+// A game's first screenshot (small size), or its cover if it has none.
+function getBackdropArt(game) {
+  return game?.screenshots?.[0]?.thumbnail ?? game?.headerImage;
+}
+
+if (document.querySelector(".home-page, .content-page")) {
+  paintBackdrop(collectionArt);
+}
+
 // ===== MOOD COLORS =====
 
 // The vibe from the last finished quiz is remembered in sessionStorage
@@ -133,11 +237,39 @@ function updateMoodColor() {
 
   // A vibe picked on the quiz, then one in the URL, then the saved one.
   showMood(selectedMood?.value ?? urlMood ?? getSavedMood());
+
+  // In the quiz, the art behind the page turns into games of the
+  // vibe being picked.
+  if (isQuizPage) {
+    paintBackdrop(vibeArt[selectedMood?.value] ?? collectionArt);
+  }
 }
 
 moodInputs.forEach((input) => {
   input.addEventListener("change", updateMoodColor);
 });
+
+// In the quiz, start fetching a vibe's art as soon as someone points
+// at or tabs to it, so the art is usually ready by the time they pick.
+if (isQuizPage) {
+  const warmedVibes = new Set();
+
+  moodInputs.forEach((input) => {
+    const warmVibeArt = () => {
+      if (warmedVibes.has(input.value)) {
+        return;
+      }
+
+      warmedVibes.add(input.value);
+      (vibeArt[input.value] ?? []).forEach((source) => {
+        new Image().src = source;
+      });
+    };
+
+    input.closest("label")?.addEventListener("pointerenter", warmVibeArt);
+    input.addEventListener("focus", warmVibeArt);
+  });
+}
 
 window.addEventListener("pageshow", () => {
   // Allow the browser to finish restoring form selections, and pick up
@@ -814,6 +946,13 @@ if (resultsList) {
         resultsList.append(buildCard(game, index));
       });
 
+      // The top pick of each set sets the art behind the page.
+      const topPickArt = getBackdropArt(displayedGames[0]);
+
+      if (topPickArt) {
+        paintBackdrop([topPickArt]);
+      }
+
       if (displayedGames.length === 0) {
         resultsStatus.textContent = exactMatches.checked
           ? "No games match all four picks yet. Uncheck the filter to include close matches, or change your answers."
@@ -891,6 +1030,12 @@ if (resultsList) {
       resultsList.replaceChildren(
         ...picks.map((game, index) => buildCard(game, index))
       );
+
+      const topPickArt = getBackdropArt(picks[0]);
+
+      if (topPickArt) {
+        paintBackdrop([topPickArt]);
+      }
 
       // The names repeat the cards, so they are for screen readers
       // only: each shuffle is announced with what changed.
@@ -1320,21 +1465,13 @@ if (detailsContainer) {
       // downloads (so it costs nothing extra), becomes a soft wash of
       // the game's world behind the top of the page. Games without
       // screenshots fall back to their cover art.
-      const backdrop = document.querySelector(".details-backdrop");
       const backdropSource =
         galleryImages[0] && galleryImages[0].thumbnail !== galleryImages[0].full
           ? getFrameVersion(galleryImages[0])
           : game.headerImage;
 
-      if (backdrop && backdropSource) {
-        const art = new Image();
-
-        art.addEventListener("load", () => {
-          backdrop.style.setProperty("--details-art", `url("${backdropSource}")`);
-          backdrop.classList.add("is-ready");
-        });
-
-        art.src = backdropSource;
+      if (backdropSource) {
+        paintBackdrop([backdropSource]);
       }
     } catch (error) {
       detailsStatus.textContent =

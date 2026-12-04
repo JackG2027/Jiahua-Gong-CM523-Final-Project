@@ -75,24 +75,31 @@
   --radius-control: 0.5rem;
 }
 /* Each vibe also has its own way of moving. The cards deal in, lift
-   and settle with the vibe's timing: amber is smooth, Relaxing drifts
-   slowly, Energetic bounces, Immersive fades up out of a soft blur,
-   and Competitive snaps in sideways. (All of it is switched off for
-   people who ask for reduced motion.) */
+   and settle in the vibe's character: amber rises smoothly, Relaxing
+   drifts up and bobs gently into place like something floating,
+   Energetic bounces in tilted, Immersive fades up out of a soft blur,
+   and Competitive strikes in from the side with a hard stop and a
+   small recoil. The character is in the shape of the motion, not its
+   length (Doherty threshold): every vibe shows its first card within
+   about 400ms and has all three in place by about 800ms. (All of it is
+   switched off for people who ask for reduced motion.) */
 :root {
   --vibe-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --vibe-duration: 480ms;
   --vibe-stagger: 90ms;
+  --vibe-hover: 260ms;
+  --deal-animation: card-deal;
   --deal-from: translateY(1.5rem) rotate(-1.5deg) scale(0.96);
   --deal-blur: 0px;
   --lift: translateY(-4px) rotate(-0.4deg);
 }
 :root[data-mood="relaxing"] {
   --accent: var(--relaxing);
-  --vibe-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
-  --vibe-duration: 760ms;
-  --vibe-stagger: 140ms;
-  --deal-from: translateY(1rem) scale(0.98);
+  --vibe-ease: cubic-bezier(0.37, 0, 0.63, 1);
+  --vibe-duration: 620ms;
+  --vibe-stagger: 90ms;
+  --vibe-hover: 380ms;
+  --deal-animation: card-float;
   --lift: translateY(-3px);
 }
 :root[data-mood="energetic"] {
@@ -100,14 +107,16 @@
   --vibe-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
   --vibe-duration: 440ms;
   --vibe-stagger: 70ms;
+  --vibe-hover: 220ms;
   --deal-from: translateY(2.5rem) rotate(-4deg) scale(0.9);
   --lift: translateY(-6px) rotate(-1deg);
 }
 :root[data-mood="immersive"] {
   --accent: var(--immersive);
   --vibe-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --vibe-duration: 700ms;
-  --vibe-stagger: 120ms;
+  --vibe-duration: 560ms;
+  --vibe-stagger: 90ms;
+  --vibe-hover: 360ms;
   --deal-from: translateY(0.5rem) scale(1.04);
   --deal-blur: 8px;
   --lift: translateY(-4px);
@@ -115,9 +124,10 @@
 :root[data-mood="competitive"] {
   --accent: var(--competitive);
   --vibe-ease: cubic-bezier(0.2, 0, 0, 1);
-  --vibe-duration: 280ms;
-  --vibe-stagger: 50ms;
-  --deal-from: translateX(-2rem) skewX(-4deg);
+  --vibe-duration: 340ms;
+  --vibe-stagger: 60ms;
+  --vibe-hover: 120ms;
+  --deal-animation: card-strike;
   --lift: translateY(-5px);
 }
 /* Once a vibe is chosen its colour reaches the room itself: every
@@ -712,14 +722,14 @@ button:disabled {
    visible when the keyboard focus ring is drawn around the card. */
 .quiz-option:hover {
   border-color: var(--option-colour);
-  background: color-mix(in srgb, var(--option-colour) 5%, transparent);
+  background: color-mix(in srgb, var(--option-colour) 5%, var(--glass-fill));
 }
 .quiz-option:hover input[type="radio"] {
   border-color: var(--option-colour);
 }
 .quiz-option:has(input:checked) {
   border-color: var(--option-colour);
-  background: color-mix(in srgb, var(--option-colour) 12%, transparent);
+  background: color-mix(in srgb, var(--option-colour) 12%, var(--glass-fill));
   box-shadow: inset 0 0 0 1px var(--option-colour);
 }
 .quiz-option:has(input:checked) .option-selected {
@@ -843,13 +853,15 @@ button:disabled {
 .game-details-page {
   padding-block: var(--space-16);
 }
-/* A soft wash of the game's world behind the top of the page. It is
-   the gallery's first screenshot (already downloaded at that size), so
-   it shows real detail at no extra cost: lightly blurred, darkened,
-   and faded into the background further down. Text that sits straight
-   on it (title, fit line, back link) is kept readable by a darker
-   veil at the top; the description and facts sit on a glass panel. */
-.game-details-page {
+/* ===== ART BACKDROPS AND GLASS ===== */
+/* Every page shows the games in play behind its top, and the art grows
+   more specific as you go: one game per vibe on the homepage and the
+   info pages, your vibe's games in the quiz, your top pick on results,
+   and the game itself on its details page (scripts.js picks the art).
+   The pictures are blurred, darkened and faded into the background
+   further down. --backdrop-strength is set so muted text sitting
+   straight on the veil keeps 4.5:1 even over pure white art. */
+#main {
   position: relative;
 }
 body {
@@ -857,51 +869,104 @@ body {
      sideways scrollbar where scrollbars take up width. */
   overflow-x: clip;
 }
-.details-backdrop {
+.page-backdrop {
+  --backdrop-height: 40rem;
+  --backdrop-strength: 0.65;
   position: absolute;
   top: 0;
   left: calc(50% - 50vw);
   z-index: -1;
   width: 100vw;
-  height: 48rem;
+  height: var(--backdrop-height);
   overflow: hidden;
   pointer-events: none;
 }
-.details-backdrop::before,
-.details-backdrop::after {
-  content: "";
-  position: absolute;
+.home-page .page-backdrop {
+  --backdrop-height: 46rem;
 }
-.details-backdrop::before {
+.content-page .page-backdrop {
+  --backdrop-strength: 0.5;
+}
+/* The details art is one screenshot, calmer than a row of covers, and
+   the text on it is checked at this strength. */
+.game-details-page .page-backdrop {
+  --backdrop-height: 48rem;
+  --backdrop-strength: 0.8;
+}
+/* Several covers sit side by side; a new set fades in over the old. */
+.backdrop-art {
+  position: absolute;
   inset: -2rem;
-  background: var(--details-art, none) center / cover no-repeat;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   filter: blur(12px) saturate(0.9) brightness(0.7);
   opacity: 0;
-  transition: opacity 600ms ease-out;
+  /* A short, front-loaded fade: most of the art is there within about
+     150ms (inside the 400ms Doherty threshold), and the last of it
+     eases in so the picture never pops on. */
+  transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.details-backdrop.is-ready::before {
-  opacity: 0.8;
+.backdrop-art.is-shown {
+  opacity: var(--backdrop-strength);
 }
-.details-backdrop::after {
+.backdrop-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-backdrop::after {
+  content: "";
+  position: absolute;
   inset: 0;
   background: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--background) 65%, transparent),
     color-mix(in srgb, var(--background) 50%, transparent) 30%,
-    color-mix(in srgb, var(--background) 55%, transparent) 65%,
+    color-mix(in srgb, var(--background) 55%, transparent) 55%,
+    /* An eased tail, so the wash melts away with no visible edge. */
+    color-mix(in srgb, var(--background) 70%, transparent) 72%,
+    color-mix(in srgb, var(--background) 86%, transparent) 86%,
+    color-mix(in srgb, var(--background) 96%, transparent) 95%,
     var(--background)
   );
 }
 @media (max-width: 768px) {
-  .details-backdrop {
-    height: 30rem;
+  .page-backdrop,
+  .home-page .page-backdrop,
+  .game-details-page .page-backdrop {
+    --backdrop-height: 30rem;
   }
 }
 
-/* Glass: one frosted panel holds the description and the facts beside
-   the gallery, so the art can show through more while every line of
-   text keeps a dark, steady backing. Only where the two columns sit
-   side by side; on phones the text stacks under the wash's fade. */
+/* Glass: frosted panels only where text and controls sit over the art,
+   so the picture shows through while every line keeps a dark, steady
+   backing. One recipe everywhere. */
+:root {
+  --glass-fill: color-mix(in srgb, var(--background) 62%, transparent);
+  --glass-edge: color-mix(in srgb, var(--accent) 30%, rgb(255 255 255 / 0.18));
+  --glass-blur: blur(12px) saturate(1.2);
+  --glass-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.5);
+}
+.stage-map,
+.quiz-option {
+  border-color: var(--glass-edge);
+  background-color: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.stage-map {
+  box-shadow: var(--glass-shadow);
+}
+/* The quiz cards are a little more solid: their labels are colored,
+   and the cards not picked fade back. */
+.quiz-option {
+  --glass-fill: color-mix(in srgb, var(--background) 70%, transparent);
+}
+
+/* On the details page, one frosted panel holds the description and the
+   facts beside the gallery. Only where the two columns sit side by
+   side; on phones the text stacks under the wash's fade. */
 @media (min-width: 769px) {
   .game-details-layout {
     isolation: isolate;
@@ -912,45 +977,60 @@ body {
     grid-column: about-start / about-end;
     grid-row: about-start / info-end;
     margin: calc(-1 * var(--space-6));
-    border: 1px solid
-      color-mix(in srgb, var(--accent) 25%, rgb(255 255 255 / 0.08));
+    border: 1px solid var(--glass-edge);
     border-radius: var(--radius-card);
-    background: color-mix(in srgb, var(--background) 62%, transparent);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.06),
-      0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.5);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
-    backdrop-filter: blur(18px) saturate(1.2);
+    background: var(--glass-fill);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
   }
-  /* Browsers without frosted glass get a solid panel instead. */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .game-details-layout::before {
-      background: var(--surface);
-    }
+  /* The panel already groups the description with the facts, so the
+     divider between them gives way to space. */
+  .game-details-layout .game-facts {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+/* Browsers without frosted glass get solid panels instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  .quiz-option {
+    --glass-fill: var(--surface);
   }
 }
 
-/* People who ask for less transparency or use high-contrast colors get
-   the plain background and a solid panel. */
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  .details-backdrop {
-    display: none;
+/* "Reduce transparency" (Mac) and "Transparency effects" off (Windows,
+   which many PCs switch off for speed) ask for fewer see-through
+   surfaces. The art itself is a solid picture, so it stays; the glass
+   turns solid instead of frosted. */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  .quiz-option {
+    --glass-fill: var(--surface);
+    --glass-blur: none;
   }
-  .game-details-layout::before,
   .details-fit {
     background: var(--surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
+/* High-contrast mode uses the system's own colors, so the art goes. */
 @media (forced-colors: active) {
+  .page-backdrop {
+    display: none;
+  }
+  .stage-map,
+  .quiz-option,
   .game-details-layout::before {
     border-color: CanvasText;
     background: Canvas;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .details-backdrop::before {
+  .backdrop-art {
     transition: none;
   }
 }
@@ -2390,15 +2470,16 @@ body {
      vibe's own timing. "backwards" only holds the starting pose during
      each card's delay, then lets go so hover can move the card. */
   .game-grid .game-card {
-    animation: card-deal var(--vibe-duration) var(--vibe-ease) backwards;
+    animation: var(--deal-animation) var(--vibe-duration) var(--vibe-ease)
+      backwards;
     animation-delay: calc(var(--deal-index, 0) * var(--vibe-stagger));
   }
   /* The 4/4 score pops in as its card lands. */
   .game-card .game-match-score {
     display: inline-block;
-    animation: score-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation: score-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
     animation-delay: calc(
-      var(--deal-index, 0) * var(--vibe-stagger) + var(--vibe-duration) * 0.6
+      var(--deal-index, 0) * var(--vibe-stagger) + var(--vibe-duration) * 0.5
     );
   }
   /* Buttons give a little under a press, so a tap feels like one. */
@@ -2428,8 +2509,8 @@ body {
   .game-grid .game-card,
   .home-preview-card img {
     transition:
-      transform 260ms var(--vibe-ease),
-      box-shadow 260ms ease;
+      transform var(--vibe-hover) var(--vibe-ease),
+      box-shadow var(--vibe-hover) ease;
   }
   .game-grid > li:has(.game-details-link:focus-visible) .game-card {
     transform: var(--lift);
@@ -2456,6 +2537,37 @@ body {
     opacity: 0;
     transform: var(--deal-from);
     filter: blur(var(--deal-blur));
+  }
+}
+/* Relaxing: drifts up with a slight sway, rises just past its place
+   and settles back, like something bobbing on calm water. Soft in and
+   soft out, never a hard stop. */
+@keyframes card-float {
+  0% {
+    opacity: 0;
+    transform: translate(-0.5rem, 1.75rem) rotate(-1deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(0.125rem, -0.25rem) rotate(0.3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+/* Competitive: a fast strike in from the right, leaning into it, that
+   overshoots and recoils once, like a fighter entering the ring. */
+@keyframes card-strike {
+  0% {
+    opacity: 0;
+    transform: translateX(4rem) skewX(-12deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(-0.5rem) skewX(3deg);
+  }
+  100% {
+    transform: none;
   }
 }
 @keyframes score-pop {
