@@ -1021,7 +1021,9 @@ body {
     /* The grid sets its items to the top (align-items: start), which
        would leave this empty box with no height; it fills its rows. */
     align-self: stretch;
-    margin: calc(-1 * var(--space-6));
+    /* Flush with the gallery top and bottom, so the two columns share
+       one top edge and one bottom edge; the text is inset instead. */
+    margin: 0 calc(-1 * var(--space-6));
     border: 1px solid var(--glass-edge);
     border-radius: var(--radius-card);
     background: var(--glass-fill);
@@ -1034,6 +1036,12 @@ body {
   .game-details-layout .game-facts {
     padding-top: 0;
     border-top: 0;
+  }
+  .game-details-layout > .game-description {
+    padding-top: var(--space-6);
+  }
+  .game-details-layout > .game-info {
+    padding-bottom: var(--space-6);
   }
 }
 /* Browsers without frosted glass get solid panels instead. */
