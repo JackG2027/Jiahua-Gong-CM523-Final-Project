@@ -1314,10 +1314,18 @@ button:disabled {
 .game-facts > div {
   min-width: 0;
 }
+/* Labels read as small, tracked capitals tinted with the vibe, so the
+   eye finds "Steam price" or "Developer" at a glance and lands on the
+   value beneath. Tinted, not full accent: the accent itself stays for
+   the fit score and the buttons. */
 .game-facts dt {
-  margin-bottom: var(--space-1);
-  color: var(--muted);
-  font-size: 0.875rem;
+  margin-bottom: var(--space-2);
+  color: color-mix(in srgb, var(--accent) 60%, var(--muted));
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 .game-facts dd {
   margin: 0;
