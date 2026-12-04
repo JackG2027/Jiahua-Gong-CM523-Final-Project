@@ -1015,6 +1015,9 @@ body {
     z-index: -1;
     grid-column: about-start / about-end;
     grid-row: about-start / info-end;
+    /* The grid sets its items to the top (align-items: start), which
+       would leave this empty box with no height; it fills its rows. */
+    align-self: stretch;
     margin: calc(-1 * var(--space-6));
     border: 1px solid var(--glass-edge);
     border-radius: var(--radius-card);
