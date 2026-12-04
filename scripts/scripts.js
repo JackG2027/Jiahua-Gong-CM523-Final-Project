@@ -603,25 +603,98 @@ function getEffortMatches(game, answers) {
   );
 }
 
+// ===== REVIEW STRENGTH (TIE-BREAKS) =====
+
+const reviewRanks = {
+  "Overwhelmingly Positive": 4,
+  "Very Positive": 3,
+  "Mostly Positive": 2,
+  Positive: 1
+};
+
+function getReviewRank(game) {
+  return reviewRanks[game.reviewLabel] ?? 0;
+}
+
 // ===== MATCH EXPLANATIONS =====
+// Each reason describes the game itself (its full range of session
+// lengths, party sizes, and difficulty), so two 4/4 games read
+// differently, and a 3/4 game says exactly what doesn't fit.
+
+const sessionPhrases = {
+  quick: "sessions under 30 minutes",
+  hour: "about an hour a session",
+  long: "long sessions",
+  "quick hour": "sessions up to an hour",
+  "hour long": "sessions of an hour or more",
+  "quick hour long": "any session length"
+};
+
+const partyPhrases = {
+  solo: "single-player",
+  duo: "made for two",
+  group: "made for a squad",
+  "solo duo": "solo or with a friend",
+  "duo group": "co-op for two or more",
+  "solo duo group": "solo or with friends"
+};
+
+const effortPhrases = {
+  low: "easy to pick up",
+  medium: "normal difficulty",
+  high: "demanding",
+  "low medium": "easy to normal difficulty",
+  "medium high": "normal to hard difficulty",
+  "low medium high": "any difficulty"
+};
+
+const effortLevels = ["low", "medium", "high"];
+const effortNames = { low: "Easy", medium: "Normal", high: "Hard" };
+const timeLimits = { quick: "30 minutes", hour: "90 minutes" };
+
+// Tags in a fixed order, so ["hour", "quick"] reads like ["quick", "hour"].
+function getTagKey(tags, order) {
+  return order.filter((tag) => tags.includes(tag)).join(" ");
+}
 
 function getMatchExplanation(game, answers) {
-  const timeMatches = getTimeMatches(game, answers);
-  const effortMatches = getEffortMatches(game, answers);
+  const fits = [];
+  const misses = [];
 
-  if (timeMatches && effortMatches) {
-    return "Fits all four picks.";
+  const session =
+    sessionPhrases[getTagKey(game.time, sessionLengths)];
+  const party =
+    partyPhrases[getTagKey(game.company, ["solo", "duo", "group"])];
+  const effort =
+    effortPhrases[getTagKey(game.effort, effortLevels)];
+
+  if (getTimeMatches(game, answers)) {
+    fits.push(session);
+  } else {
+    misses.push(`sessions run past ${timeLimits[answers.time]}`);
   }
 
-  if (timeMatches) {
-    return "Fits your vibe, party, and session; difficulty differs.";
+  fits.push(party);
+
+  if (getEffortMatches(game, answers)) {
+    fits.push(effort);
+  } else {
+    const easiest = Math.min(
+      ...game.effort.map((level) => effortLevels.indexOf(level))
+    );
+    const comparison =
+      easiest > effortLevels.indexOf(answers.effort) ? "harder" : "easier";
+
+    misses.push(`it's ${comparison} than ${effortNames[answers.effort]}`);
   }
 
-  if (effortMatches) {
-    return "Fits your vibe, party, and difficulty; sessions run longer than your time.";
-  }
+  // Leave out any phrase the data has no wording for.
+  const sentence = fits.filter(Boolean).join(", ");
+  const reason = misses.length
+    ? `${sentence}, but ${misses.join(" and ")}`
+    : sentence;
 
-  return "Fits your vibe and party; sessions run longer and difficulty differs.";
+  return `${reason.charAt(0).toUpperCase()}${reason.slice(1)}.`;
 }
 
 // ===== MATCH SCORING =====
@@ -811,7 +884,8 @@ if (resultsList) {
     return cachedGames;
   }
 
-  function buildCard(game, index) {
+  // isLead marks the first card of the first set: the best fit of all.
+  function buildCard(game, index, isLead = false) {
     const card = cardTemplate.content.cloneNode(true);
     const image = card.querySelector(".game-image");
 
@@ -835,6 +909,16 @@ if (resultsList) {
     }
 
     card.querySelector(".game-title").textContent = game.name;
+
+    // A badge on the cover art. It follows the title in reading order,
+    // so screen readers hear the game's name first.
+    if (isLead) {
+      const badge = document.createElement("span");
+      badge.className = "game-top-pick";
+      badge.textContent = "Top pick";
+      card.querySelector("li").classList.add("is-lead");
+      card.querySelector(".game-title").after(badge);
+    }
     card.querySelector(".game-summary").textContent = game.summary;
 
     // Random picks were never matched, so they carry no score.
@@ -926,6 +1010,22 @@ if (resultsList) {
           return sessionDifference;
         }
 
+        // Then the best-reviewed games: review rating first, then how
+        // many players reviewed it, so the top pick is a sure thing.
+        const ratingDifference =
+          getReviewRank(secondGame) - getReviewRank(firstGame);
+
+        if (ratingDifference !== 0) {
+          return ratingDifference;
+        }
+
+        const reviewDifference =
+          secondGame.reviewCount - firstGame.reviewCount;
+
+        if (reviewDifference !== 0) {
+          return reviewDifference;
+        }
+
         const nameDifference =
           firstGame.name.localeCompare(secondGame.name);
 
@@ -969,7 +1069,9 @@ if (resultsList) {
       resultsList.replaceChildren();
 
       displayedGames.forEach((game, index) => {
-        resultsList.append(buildCard(game, index));
+        resultsList.append(
+          buildCard(game, index, currentSet === 1 && index === 0)
+        );
       });
 
       // The top pick of each set sets the art behind the page.
