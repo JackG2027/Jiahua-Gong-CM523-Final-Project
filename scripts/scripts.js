@@ -877,7 +877,7 @@ if (resultsList) {
   // Picks come in sets of three: every game that fits all four answers
   // first, then the close matches (one answer off). A set never mixes
   // the two, and the close-match sets carry their own label.
-  const closeLabel = document.querySelector("#close-matches-label");
+  const groupLabel = document.querySelector("#results-group");
   const setNavigation = document.querySelector("#results-pagination");
   const previousSetButton = document.querySelector("#previous-set");
   const nextSetButton = document.querySelector("#next-set");
@@ -977,16 +977,65 @@ if (resultsList) {
 
     if (firstTitle) {
       firstTitle.tabIndex = -1;
-      // Focus without the browser's own scroll (which would hide the
-      // card art above the title); if the new set starts above the
-      // screen, bring its top (art first) into view.
+      // Focus without the browser's own scroll, so the page stays put
+      // under the set buttons. Only if the first title is above the
+      // screen does the set's heading come back into view.
       firstTitle.focus({ preventScroll: true });
 
-      if (resultsList.getBoundingClientRect().top < 0) {
-        resultsList.scrollIntoView({ block: "start" });
+      if (firstTitle.getBoundingClientRect().top < 0) {
+        groupLabel.scrollIntoView({ block: "start" });
       }
     }
   }
+
+  // ===== STEADY SET BUTTONS =====
+  // At three across, every set is a single row, but its height follows
+  // the longest title, summary and reason in it. The grid holds the
+  // height of the tallest set, so the buttons below stay in place from
+  // set to set. Each set is laid out once, out of sight, to measure it,
+  // without its images, so none of them download.
+  const oneRow = window.matchMedia("(min-width: 980px)");
+
+  function holdGridHeight() {
+    resultsList.style.minHeight = "";
+
+    if (!oneRow.matches || resultSets.length <= 1) {
+      return;
+    }
+
+    const probe = document.createElement("ul");
+
+    probe.className = resultsList.className;
+    probe.setAttribute("aria-hidden", "true");
+    probe.inert = true;
+    Object.assign(probe.style, {
+      position: "absolute",
+      top: "-100000px",
+      left: "0",
+      width: `${resultsList.offsetWidth}px`,
+      visibility: "hidden"
+    });
+    resultsList.after(probe);
+
+    let tallest = 0;
+
+    resultSets.forEach((set) => {
+      probe.replaceChildren(
+        ...set.games.map((game, index) => buildCard(game, index, false, 3, true))
+      );
+      tallest = Math.max(tallest, probe.offsetHeight);
+    });
+
+    probe.remove();
+    resultsList.style.minHeight = `${tallest}px`;
+  }
+
+  let resizeTimer;
+
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(holdGridHeight, 150);
+  });
 
   // ===== GAME DATA AND CARDS =====
 
@@ -1013,7 +1062,13 @@ if (resultsList) {
   // isLead marks the first card of all: the best fit. Close matches sit
   // under their own "Close matches" heading, so their titles step down
   // a level.
-  function buildCard(game, index, isLead = false, headingLevel = 2) {
+  function buildCard(
+    game,
+    index,
+    isLead = false,
+    headingLevel = 2,
+    isMeasuring = false
+  ) {
     const card = cardTemplate.content.cloneNode(true);
     const image = card.querySelector(".game-image");
 
@@ -1037,10 +1092,12 @@ if (resultsList) {
       image.fetchPriority = "high";
     }
 
-    if (game.headerImage) {
-      image.src = game.headerImage;
-    } else {
+    // Cards laid out only to be measured never fetch their image: the
+    // empty image box keeps its size from its aspect ratio (styles.css).
+    if (!game.headerImage) {
       image.hidden = true;
+    } else if (!isMeasuring) {
+      image.src = game.headerImage;
     }
 
     card.querySelector(".game-title").textContent = game.name;
@@ -1146,7 +1203,7 @@ if (resultsList) {
     const set = resultSets[currentSet - 1];
 
     if (!set) {
-      closeLabel.hidden = true;
+      groupLabel.hidden = true;
       setNavigation.hidden = true;
       resultsList.replaceChildren();
       resultsStatus.textContent =
@@ -1157,14 +1214,21 @@ if (resultsList) {
     const isClose = set.kind === "close";
     const nextSet = resultSets[currentSet];
 
-    closeLabel.hidden = !isClose;
+    groupLabel.hidden = false;
+    document.querySelector("#results-group-title").textContent = isClose
+      ? "Close matches"
+      : "Full matches";
+    document.querySelector("#results-group-note").textContent = isClose
+      ? "One answer doesn't fit. Each card says which."
+      : "Each fits all four of your answers.";
+
     resultsList.replaceChildren(
       ...set.games.map((game, index) => {
         return buildCard(
           game,
           index,
           currentSet === 1 && !isClose && index === 0,
-          isClose ? 3 : 2
+          3
         );
       })
     );
@@ -1179,7 +1243,7 @@ if (resultsList) {
         ? "Close matches →"
         : "Next set →";
     setCount.textContent =
-      `${isClose ? "Close matches" : "4/4 matches"} · set ${set.number} of ${set.total}`;
+      `${isClose ? "Close matches" : "Full matches"} · set ${set.number} of ${set.total}`;
 
     const range =
       set.games.length === 1
@@ -1288,6 +1352,9 @@ if (resultsList) {
       ];
       currentSet = Math.max(1, Math.min(currentSet, resultSets.length));
       showSet();
+      holdGridHeight();
+      // Measure again once the web fonts are in: they set the wrapping.
+      document.fonts?.ready.then(holdGridHeight);
     } catch (error) {
       resultsStatus.textContent =
         "Game information could not be loaded. Please try refreshing the page.";

@@ -120,10 +120,12 @@
         </a>
       </p>
 
-      <!-- Shown above the cards when the set holds close matches. -->
-      <div class="results-group" id="close-matches-label" hidden>
-        <h2>Close matches</h2>
-        <p>One answer doesn't fit. Each card says which.</p>
+      <!-- Names the kind of set showing ("Full matches" or "Close
+           matches"). Every set has one, so the cards below never move
+           when the kind changes. -->
+      <div class="results-group" id="results-group" hidden>
+        <h2 id="results-group-title"></h2>
+        <p id="results-group-note"></p>
       </div>
 
       <!-- Sets of three: games that fit all four answers first, then

@@ -1233,8 +1233,8 @@ body {
 .game-grid > li {
   min-width: 0;
 }
-/* Close-match titles are h3s under their "Close matches" heading;
-   they read the same size as the h2 titles of the full matches. */
+/* Card titles are h3s under their set's heading (h2s on the surprise
+   page); they read the same size either way. */
 .game-grid .game-title {
   font-size: 1.5rem;
 }
@@ -1409,7 +1409,7 @@ body {
   background: var(--accent);
   color: var(--background);
 }
-/* Close-match sets: a label above the cards says what they are. */
+/* Every set has a label above its cards: full or close matches. */
 .results-group {
   margin-bottom: var(--space-6);
 }
@@ -1428,10 +1428,18 @@ body {
   gap: var(--space-4);
   margin-top: var(--space-8);
 }
+/* Both buttons share one width (wide enough for "Close matches →"),
+   so neither moves when its label changes, and the count between
+   them stays centred. */
+.results-pagination button {
+  min-width: 12rem;
+}
 .results-set-count {
+  flex: 1;
   color: var(--muted);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 /* A set button with nowhere to go looks switched off, not just
    greyer: a dashed, faded outline. */
